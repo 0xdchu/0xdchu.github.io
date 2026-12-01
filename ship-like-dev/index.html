@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Ship like Dev · Đừng vibe-coding tào lao nữa</title>
@@ -10,14 +11,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fbfaf7;--surface:#ffffff;--soft:#f2efe8;--fg:#17150f;--muted:#5f5a50;--line:#e4dfd3;
-  --accent:#1f5eff;--accent-ink:#ffffff;--warn:#b4380e;--ok:#11734b;
-  --radius:14px;--max:1080px;
+  --bg:#0b0b0c;--surface:#141416;--soft:#1b1b1e;--fg:#f4f2ee;--muted:#9c978f;--line:#26262a;
+  --accent:#ff6b1a;--accent2:#ffb020;--accent-ink:#140a02;--warn:#ff7a2e;--ok:#ff8f3a;
+  --radius:16px;--max:1080px;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f0f10;--surface:#17171a;--soft:#1e1e22;--fg:#f3f1ec;--muted:#a7a29a;--line:#2c2c31;
-  --accent:#6d93ff;--accent-ink:#0b0b0c;--warn:#ff8a5c;--ok:#4fd19a;}}
-:root[data-theme="dark"]{--bg:#0f0f10;--surface:#17171a;--soft:#1e1e22;--fg:#f3f1ec;--muted:#a7a29a;--line:#2c2c31;--accent:#6d93ff;--accent-ink:#0b0b0c;--warn:#ff8a5c;--ok:#4fd19a;}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
@@ -70,16 +67,40 @@ details p{color:var(--muted);margin:10px 0 0}
 .ba-head>div{border-top:0;font:500 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
 .ba-head>div:last-child{color:var(--ok)}
 @media (max-width:560px){.ba-row{grid-template-columns:1fr}.ba-row>div:first-child{border-top:1px solid var(--line)}.ba-head{display:none}.ba-row>div:first-child::before{content:"Trước: ";font-weight:700}.ba-row>div:last-child{border-top:0}.ba-row>div:last-child::before{content:"Sau: ";color:var(--ok);font-weight:700}}
+
+.bar{background:linear-gradient(90deg,var(--accent),var(--accent2));color:var(--accent-ink);text-align:center;font-weight:700;font-size:14px;padding:8px 16px}
+header.hero{position:relative;text-align:center;background:radial-gradient(60% 55% at 50% 0%,rgba(255,107,26,.28),transparent 70%)}
+header.hero .lead{margin:0 auto}
+header.hero .cta{justify-content:center}
+header.hero h1{font-size:clamp(48px,10vw,112px);letter-spacing:-.04em;line-height:.95}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-block;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted);margin-bottom:22px}
+.btn{box-shadow:0 8px 30px rgba(255,107,26,.35)}
+.btn.ghost{box-shadow:none}
+.card,.tier,ol.sessions li{background:linear-gradient(180deg,var(--surface),#101012)}
+.kicker{color:var(--accent)}
+.ba-head>div:last-child,.ba-row>div:last-child{background:linear-gradient(90deg,rgba(255,107,26,.10),transparent)}
+.meter{height:6px;border-radius:99px;background:#2a2a2e;margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px}
+.ba-row>div:first-child .meter i{background:#55555c}
+.ba-row>div:last-child .meter i{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.ba-foot{display:grid;grid-template-columns:1fr 1fr}
+.ba-foot>div{padding:16px 20px;font-weight:700}
+.ba-foot>div:last-child{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:560px){.ba-foot{grid-template-columns:1fr}}
+.tagline{color:var(--fg)}
 footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 @media (max-width:560px){.instructor{grid-template-columns:1fr}section{padding:56px 0}}
 </style>
 </head>
 <body>
 
+<div class="bar">Bootcamp 4 buổi · Mở đăng ký</div>
 <header class="hero">
   <div class="wrap">
+    <span class="pill">Vibe-coding có phương pháp</span>
     <p class="tagline">Đừng vibe-coding tào lao nữa...</p>
-    <h1>SHIP LIKE DEV</h1>
+    <h1>SHIP LIKE <span class="grad">DEV</span></h1>
     <p class="lead">Bạn dựng app bằng Cursor, Claude, ChatGPT. Nó chạy trên máy bạn. Rồi một lần sửa làm mất cả tuần công, một mật khẩu bị lộ ra ngoài, hoặc app sập khi có người dùng thật. 4 buổi này sửa đúng những chỗ đó, trên chính dự án của bạn.</p>
     <div class="cta">
       <a class="btn" href="#dang-ky">Giữ chỗ</a>
@@ -105,15 +126,16 @@ footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var
 <section>
   <div class="wrap">
     <div class="kicker">Đầu ra sau bootcamp</div>
-    <h2>Trước và sau 4 buổi</h2>
+    <h2>Vibe-code <span style="color:var(--muted)">vs</span> <span class="grad">Ship like Dev</span></h2>
     <p class="lead">Kết thúc buổi 4, bạn có những thứ này trên chính app của mình. Không phải lý thuyết.</p>
     <div class="ba">
-      <div class="ba-row ba-head"><div>Trước</div><div>Sau 4 buổi</div></div>
-      <div class="ba-row"><div>Lỡ để AI sửa hỏng là mất vài ngày, có khi mất luôn app.</div><div>Quay lại bản chạy tốt gần nhất trong vài giây.</div></div>
-      <div class="ba-row"><div>Gặp lỗi thì dán nguyên cho AI rồi cầu may, sửa chỗ này hỏng chỗ kia.</div><div>Đọc được lỗi nói gì, chỉ cho AI đúng chỗ cần sửa.</div></div>
-      <div class="ba-row"><div>App chỉ chạy trên máy mình, muốn cho người khác xem phải quay video.</div><div>App có link thật, gửi cho khách hay đồng nghiệp dùng ngay.</div></div>
-      <div class="ba-row"><div>Mật khẩu, khóa truy cập nằm lẫn trong code, không biết đã lộ chưa.</div><div>Mật khẩu và khóa nằm đúng chỗ, không lộ ra ngoài.</div></div>
-      <div class="ba-row"><div>Không biết app mình còn lỗ hổng gì cho tới khi có chuyện.</div><div>Có bảng chẩn đoán app của chính mình: chỗ nào ổn, chỗ nào phải sửa trước.</div></div>
+      <div class="ba-row ba-head"><div>Vibe-code kiểu cầu may</div><div>Vibe-code kiểu Dev</div></div>
+      <div class="ba-row"><div>Lỡ để AI sửa hỏng là mất vài ngày, có khi mất luôn app.<div class="meter"><i style="width:15%"></i></div></div><div>Quay lại bản chạy tốt gần nhất trong vài giây.<div class="meter"><i style="width:95%"></i></div></div></div>
+      <div class="ba-row"><div>Gặp lỗi thì dán nguyên cho AI rồi cầu may, sửa chỗ này hỏng chỗ kia.<div class="meter"><i style="width:25%"></i></div></div><div>Đọc được lỗi nói gì, chỉ cho AI đúng chỗ cần sửa.<div class="meter"><i style="width:95%"></i></div></div></div>
+      <div class="ba-row"><div>App chỉ chạy trên máy mình, muốn cho người khác xem phải quay video.<div class="meter"><i style="width:10%"></i></div></div><div>App có link thật, gửi cho khách hay đồng nghiệp dùng ngay.<div class="meter"><i style="width:95%"></i></div></div></div>
+      <div class="ba-row"><div>Mật khẩu, khóa truy cập nằm lẫn trong code, không biết đã lộ chưa.<div class="meter"><i style="width:20%"></i></div></div><div>Mật khẩu và khóa nằm đúng chỗ, không lộ ra ngoài.<div class="meter"><i style="width:95%"></i></div></div></div>
+      <div class="ba-row"><div>Không biết app mình còn lỗ hổng gì cho tới khi có chuyện.<div class="meter"><i style="width:10%"></i></div></div><div>Có bảng chẩn đoán app của chính mình: chỗ nào ổn, chỗ nào phải sửa trước.<div class="meter"><i style="width:95%"></i></div></div></div>
+      <div class="ba-foot"><div>AI viết code, bạn cầu may.</div><div>AI viết code, bạn làm chủ.</div></div>
     </div>
   </div>
 </section>
@@ -178,7 +200,6 @@ footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var
           <li>4 buổi Zoom</li>
           <li>Làm trên dự án của chính bạn</li>
           <li>Bảng kiểm chẩn đoán app</li>
-          <li>Tối đa 200 chỗ</li>
           <li>Hoàn tiền sau buổi 1, không cần lý do</li>
         </ul>
         <a class="btn" href="#"><span>Giữ chỗ</span></a>
