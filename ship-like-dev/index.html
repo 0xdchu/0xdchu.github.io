@@ -9,7 +9,7 @@
 <meta name="description" content="AI viết được app. Không ai viết phần giữ cho app sống. Bootcamp 4 buổi qua Zoom.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#f7f5f0;--cream-2:#ece6da;--paper:#fffdf8;--ink:#141414;--ink-2:rgba(20,20,20,.72);
@@ -17,7 +17,7 @@
   --display:"Anton",Impact,"Arial Narrow Bold",Arial,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-  --hand:"Caveat","Segoe Print",cursive;
+  --hand:"Dancing Script","Segoe Print",cursive;
   --bw:3px;--shadow:6px 6px 0 var(--ink);--shadow-sm:4px 4px 0 var(--ink);
   --max:1100px;
 }
@@ -42,15 +42,16 @@ section{padding:clamp(64px,9vw,112px) 0}
 .chip{font:700 11px/1 var(--mono);letter-spacing:.1em;background:var(--blue);color:var(--cream);border:2px solid var(--ink);border-radius:8px;padding:5px 8px;box-shadow:2px 2px 0 var(--ink)}
 
 /* type */
-.hand{font:700 clamp(24px,3vw,34px)/1 var(--hand);color:var(--blue);display:inline-block;transform:rotate(-2deg)}
+.hand{font:700 clamp(24px,3vw,34px)/1.25 var(--hand);color:var(--blue);display:inline-block;transform:rotate(-2deg);margin-bottom:14px}
 .dark .hand{color:var(--yellow)}
 h1{font:400 clamp(56px,11vw,132px)/.95 var(--display);text-transform:uppercase;letter-spacing:.005em}
-h2{font:400 clamp(34px,5vw,60px)/1.02 var(--display);text-transform:uppercase}
+h2{font:400 clamp(34px,5vw,60px)/1.3 var(--display);text-transform:uppercase;text-wrap:balance}
 h3{font:700 clamp(19px,1.8vw,22px)/1.25 var(--body)}
-.hl{background:var(--blue);color:var(--cream);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.nw{white-space:nowrap}
+.hl{background:var(--blue);color:var(--cream);padding:0 .14em;line-height:1.3;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hl-y{background:var(--yellow);color:var(--ink);padding:0 .14em}
 .lead{font-size:clamp(17px,1.6vw,20px);max-width:660px;margin-top:18px}
-.strike{display:inline-block;font:400 clamp(20px,2.4vw,28px)/1.1 var(--display);text-transform:uppercase;text-decoration:line-through;text-decoration-thickness:3px;color:var(--blue)}
+.strike{display:inline-block;margin-bottom:6px;font:400 clamp(20px,2.4vw,28px)/1.1 var(--display);text-transform:uppercase;text-decoration:line-through;text-decoration-thickness:3px;color:var(--blue)}
 .dark .strike{color:var(--cream-dim)}
 .step{display:inline-grid;place-items:center;width:44px;height:44px;border:2px solid currentColor;border-radius:50%;font:700 italic 20px/1 var(--hand);margin-right:12px;vertical-align:middle}
 
@@ -97,7 +98,7 @@ h3{font:700 clamp(19px,1.8vw,22px)/1.25 var(--body)}
 .vs-row>div:last-child .meter i{background:var(--yellow)}
 .vs-foot>div{font:400 22px/1.1 var(--display);text-transform:uppercase}
 .vs-foot>div:last-child{background:var(--yellow)}
-@media (max-width:640px){.vs-row{grid-template-columns:1fr}.vs-row>div:first-child{border-right:0}.vs-head{display:none}.vs-row>div:first-child::before{content:"Kiểu cầu may: ";font-weight:700;color:var(--ink)}.vs-row>div:last-child{border-top:1px dashed var(--ink)}.vs-row>div:last-child::before{content:"Kiểu Dev: ";color:var(--blue);font-weight:800}}
+@media (max-width:640px){.vs-row{grid-template-columns:1fr}.vs-row>div:first-child{border-right:0}.vs-head{display:none}.vs-row>div:first-child::before{content:"Kiểu cầu may: ";font-weight:700;color:var(--ink)}.vs-row>div:last-child{border-top:1px dashed var(--ink)}.vs-row>div:last-child::before{content:"Kiểu Dev: ";color:var(--blue);font-weight:800}.vs-foot>div::before{content:none!important}}
 
 /* why split */
 .split{display:grid;grid-template-columns:1fr 220px;gap:32px;align-items:center}
@@ -160,7 +161,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="hero">
   <div class="wrap">
-    <span class="hand">Đừng vibe-coding tào lao nữa...</span>
+    <span class="hand">Đừng <span class="nw">vibe-coding</span> tào lao nữa...</span>
     <h1>Ship like <span class="hl">Dev</span></h1>
     <p class="lead">Bạn dựng app bằng Cursor, Claude, ChatGPT. Nó chạy trên máy bạn. Rồi một lần sửa làm mất cả tuần công, một mật khẩu bị lộ ra ngoài, hoặc app sập khi có người dùng thật. 4 buổi này sửa đúng những chỗ đó, trên chính dự án của bạn.</p>
     <div class="prompt"><b>&gt;</b> làm app của tôi chạy thật, không mất, không lộ</div>
@@ -205,7 +206,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="dark">
   <div class="wrap">
     <span class="hand">đầu ra sau bootcamp</span>
-    <h2>Vibe-code <span class="hl-y">vs</span> Ship like Dev</h2>
+    <h2><span class="nw">Vibe-code</span> <span class="hl-y">vs</span> Ship like Dev</h2>
     <p class="lead muted">Kết thúc buổi 4, bạn có những thứ này trên chính app của mình. Không phải lý thuyết.</p>
     <div class="vs">
       <div class="vs-row vs-head"><div>Kiểu cầu may</div><div>Kiểu Dev</div></div>
@@ -316,7 +317,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="end">
   <div class="wrap">
     <img src="assets/salute.webp" width="268" height="286" alt="Linh vật giơ tay chào" style="width:150px;margin:0 auto 18px">
-    <h2>Vibe-coding cũng được, nhưng hãy <span class="hl">vibe-coding giống Dev</span></h2>
+    <h2><span class="nw">Vibe-coding</span> cũng được, nhưng hãy <span class="hl"><span class="nw">vibe-coding</span> giống Dev</span></h2>
     <p class="lead">Đừng vibe-code kiểu code xong khấn nữa ...</p>
     <div class="cta"><a class="btn" href="#dang-ky">Giữ chỗ</a></div>
   </div>
