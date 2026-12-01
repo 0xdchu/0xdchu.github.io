@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ship like Dev · Đừng vibe-coding tào lao nữa</title>
+<meta name="description" content="AI viết được app. Không ai viết phần giữ cho app sống. Bootcamp 4 buổi qua Zoom, 499.000đ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7;--surface:#ffffff;--soft:#f2efe8;--fg:#17150f;--muted:#5f5a50;--line:#e4dfd3;
+  --accent:#1f5eff;--accent-ink:#ffffff;--warn:#b4380e;--ok:#11734b;
+  --radius:14px;--max:1080px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f0f10;--surface:#17171a;--soft:#1e1e22;--fg:#f3f1ec;--muted:#a7a29a;--line:#2c2c31;
+  --accent:#6d93ff;--accent-ink:#0b0b0c;--warn:#ff8a5c;--ok:#4fd19a;}}
+:root[data-theme="dark"]{--bg:#0f0f10;--surface:#17171a;--soft:#1e1e22;--fg:#f3f1ec;--muted:#a7a29a;--line:#2c2c31;--accent:#6d93ff;--accent-ink:#0b0b0c;--warn:#ff8a5c;--ok:#4fd19a;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h1,h2,h3{line-height:1.2;margin:0 0 12px}
+h1{font-size:clamp(34px,6vw,60px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:700}
+.kicker{font:500 13px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.lead{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:720px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card p{margin:0;color:var(--muted)}
+.num{font:500 13px "JetBrains Mono",monospace;color:var(--accent);margin-bottom:8px}
+.tagline{font-size:clamp(17px,2vw,20px);color:var(--muted);margin:0 0 10px;font-weight:500}
+header.hero{padding:88px 0 72px}
+.hero .meta{margin-top:22px;color:var(--muted);font-size:15px}
+.stats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:28px}
+.stat b{display:block;font-size:44px;font-weight:800;color:var(--warn);line-height:1}
+.stat small{color:var(--muted)}
+blockquote{margin:0;font-size:18px}
+.instructor{display:grid;gap:24px;grid-template-columns:120px 1fr;align-items:start}
+.avatar{width:120px;height:120px;border-radius:50%;background:var(--soft);border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:12px;text-align:center;padding:8px}
+.todo{background:#fff4c2;color:#5a4500;border-radius:6px;padding:1px 6px;font-size:.85em}
+.tiers{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
+.tier.hi{border:2px solid var(--accent)}
+.price{font-size:40px;font-weight:800;margin:6px 0}
+.price s{font-size:20px;color:var(--muted);font-weight:500;margin-left:8px}
+.tier ul{padding-left:20px;margin:12px 0 20px;color:var(--muted)}
+.tier .btn{margin-top:auto;text-align:center}
+.tag{display:inline-block;font:500 12px "JetBrains Mono",monospace;background:var(--soft);border-radius:999px;padding:4px 10px;color:var(--muted)}
+ol.sessions{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ol.sessions li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+ol.sessions li b{display:block}
+ol.sessions li span{color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin:10px 0 0}
+.ba{margin-top:24px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.ba-row{display:grid;grid-template-columns:1fr 1fr}
+.ba-row>div{padding:16px 20px;border-top:1px solid var(--line)}
+.ba-row>div:first-child{background:var(--soft);color:var(--muted)}
+.ba-row>div:last-child{background:var(--surface);font-weight:500}
+.ba-head>div{border-top:0;font:500 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
+.ba-head>div:last-child{color:var(--ok)}
+@media (max-width:560px){.ba-row{grid-template-columns:1fr}.ba-row>div:first-child{border-top:1px solid var(--line)}.ba-head{display:none}.ba-row>div:first-child::before{content:"Trước: ";font-weight:700}.ba-row>div:last-child{border-top:0}.ba-row>div:last-child::before{content:"Sau: ";color:var(--ok);font-weight:700}}
+footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:560px){.instructor{grid-template-columns:1fr}section{padding:56px 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="tagline">Đừng vibe-coding tào lao nữa, code có học vào.</p>
+    <h1>SHIP LIKE DEV</h1>
+    <p class="lead">Bạn dựng app bằng Cursor, Claude, ChatGPT. Nó chạy trên máy bạn. Rồi một lần sửa làm mất cả tuần công, một mật khẩu bị lộ ra ngoài, hoặc app sập khi có người dùng thật. 4 buổi này sửa đúng những chỗ đó, trên chính dự án của bạn.</p>
+    <div class="cta">
+      <a class="btn" href="#dang-ky">Giữ chỗ 499.000đ</a>
+      <a class="btn ghost" href="#noi-dung">Xem 4 buổi học gì</a>
+    </div>
+    <p class="meta">Tối đa 200 chỗ · Học qua Zoom · Không cần biết code trước · Hoàn tiền sau buổi 1 nếu bạn muốn</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Học xong 4 buổi bạn có</div>
+    <h2>Kết quả cầm được sau mỗi buổi</h2>
+    <div class="grid" style="margin-top:24px">
+      <div class="card"><div class="num">Buổi 1</div><h3>Code không bao giờ mất nữa</h3><p>Mọi phiên bản app đều được lưu. Lỡ sửa hỏng, bạn quay lại bản chạy tốt trong vài giây, không mất công sức nào.</p></div>
+      <div class="card"><div class="num">Buổi 2</div><h3>Đọc được lỗi</h3><p>Biết lỗi nói gì, hỏi AI đúng chỗ, thoát vòng "sửa cái này hỏng cái kia".</p></div>
+      <div class="card"><div class="num">Buổi 3</div><h3>App có link thật</h3><p>App chạy trên mạng, gửi link cho người khác dùng được. Mật khẩu và dữ liệu không bị lộ.</p></div>
+      <div class="card"><div class="num">Buổi 4</div><h3>Biết app mình còn hở ở đâu</h3><p>Chẩn đoán app của bạn theo một bảng kiểm, xem chữa trực tiếp các app tiêu biểu trong lớp.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Đầu ra sau bootcamp</div>
+    <h2>Trước và sau 4 buổi</h2>
+    <p class="lead">Kết thúc buổi 4, bạn có những thứ này trên chính app của mình. Không phải lý thuyết.</p>
+    <div class="ba">
+      <div class="ba-row ba-head"><div>Trước</div><div>Sau 4 buổi</div></div>
+      <div class="ba-row"><div>Lỡ để AI sửa hỏng là mất vài ngày, có khi mất luôn app.</div><div>Quay lại bản chạy tốt gần nhất trong vài giây.</div></div>
+      <div class="ba-row"><div>Gặp lỗi thì dán nguyên cho AI rồi cầu may, sửa chỗ này hỏng chỗ kia.</div><div>Đọc được lỗi nói gì, chỉ cho AI đúng chỗ cần sửa.</div></div>
+      <div class="ba-row"><div>App chỉ chạy trên máy mình, muốn cho người khác xem phải quay video.</div><div>App có link thật, gửi cho khách hay đồng nghiệp dùng ngay.</div></div>
+      <div class="ba-row"><div>Mật khẩu, khóa truy cập nằm lẫn trong code, không biết đã lộ chưa.</div><div>Mật khẩu và khóa nằm đúng chỗ, không lộ ra ngoài.</div></div>
+      <div class="ba-row"><div>Không biết app mình còn lỗ hổng gì cho tới khi có chuyện.</div><div>Có bảng chẩn đoán app của chính mình: chỗ nào ổn, chỗ nào phải sửa trước.</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Vì sao cần</div>
+    <h2>"Chạy được" chưa phải "dùng được"</h2>
+    <p class="lead">Code AI viết ra nhanh, nhưng phần an toàn và vận hành thì không tự có.</p>
+    <div class="stats">
+      <div class="card stat"><b>45%</b><small>mẫu code do hơn 100 mô hình AI viết không qua kiểm thử bảo mật, có lỗ hổng bảo mật phổ biến. Nguồn: <a href="https://www.veracode.com/blog/genai-code-security-report/">Veracode, 2025 GenAI Code Security Report</a></small></div>
+      <div class="card stat"><b>2.000+</b><small>lỗ hổng nghiêm trọng và rò rỉ dữ liệu tìm thấy trong các app dựng bằng nền tảng vibe coding. Nguồn: <a href="https://escape.tech/state-of-security-of-vibe-coded-apps">Escape.tech</a></small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Dành cho ai</div>
+    <h2>Nếu bạn làm app bằng AI, bạn ở đâu đó trong danh sách này</h2>
+    <div class="grid" style="margin-top:24px">
+      <div class="card"><h3>Người chưa từng học code</h3><p>Bạn có ý tưởng, AI viết code giúp, nhưng chưa biết làm sao cho app chạy ổn và an toàn.</p></div>
+      <div class="card"><h3>Chủ doanh nghiệp nhỏ</h3><p>Bạn tự dựng công cụ nội bộ và sợ một ngày nó mất dữ liệu.</p></div>
+      <div class="card"><h3>Freelancer làm cho khách</h3><p>Bạn giao app cho khách và cần nó chạy ổn sau khi bàn giao.</p></div>
+      <div class="card"><h3>Người làm sản phẩm, marketing</h3><p>Bạn dựng prototype bằng AI và muốn biết đưa lên thật cần những gì.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="noi-dung">
+  <div class="wrap">
+    <div class="kicker">Chương trình</div>
+    <h2>Hai chặng: thấy kết quả trước, làm bài bản sau</h2>
+    <h3 style="margin-top:28px">Chặng 1 · Bootcamp 4 buổi</h3>
+    <ol class="sessions">
+      <li><b>1. Không bao giờ mất công sức</b><span>Lưu mọi phiên bản app, quay lại bản chạy tốt bất kỳ lúc nào.</span></li>
+      <li><b>2. Đọc lỗi và hỏi AI đúng cách</b><span>Đọc thông báo lỗi, khoanh vùng nguyên nhân, viết câu hỏi cho AI.</span></li>
+      <li><b>3. App lên mạng, an toàn</b><span>App có link cho người khác dùng, mật khẩu và khóa truy cập không bị lộ.</span></li>
+      <li><b>4. Chẩn đoán app thật</b><span>Bảng kiểm bảo mật, dữ liệu, chi phí, kiểm thử. Chữa trực tiếp app tiêu biểu.</span></li>
+    </ol>
+    <h3 style="margin-top:32px">Chặng 2 · Chương trình 12 buổi</h3>
+    <ol class="sessions">
+      <li><b>Khối 1 · App không hỏng ngầm</b><span>App tự kiểm tra các chức năng chính, lỗi được bắt trước khi người dùng thấy.</span></li>
+      <li><b>Khối 2 · Sửa app không sợ vỡ</b><span>Mỗi thay đổi được kiểm tra tự động và xem lại trước khi lên bản chính.</span></li>
+      <li><b>Khối 3 · App chạy ổn khi có người dùng</b><span>Thử trước khi tung ra, biết ngay khi app gặp sự cố, không bị cháy tiền AI và máy chủ.</span></li>
+      <li><b>Khối 4 · Dữ liệu an toàn, bàn giao được</b><span>Bảo vệ tài khoản và dữ liệu người dùng, người khác tiếp quản app được, demo trên dự án thật.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="dang-ky">
+  <div class="wrap">
+    <div class="kicker">Học phí</div>
+    <h2>Bắt đầu với 4 buổi</h2>
+    <div class="tiers" style="margin-top:24px">
+      <div class="tier">
+        <span class="tag">Chặng 1</span>
+        <h3 style="margin-top:12px">Bootcamp 4 buổi</h3>
+        <div class="price">499.000đ</div>
+        <ul>
+          <li>4 buổi Zoom</li>
+          <li>Làm trên dự án của chính bạn</li>
+          <li>Bảng kiểm chẩn đoán app</li>
+          <li>Tối đa 200 chỗ</li>
+          <li>Hoàn tiền sau buổi 1, không cần lý do</li>
+        </ul>
+        <a class="btn" href="#"><span>Giữ chỗ</span></a>
+      </div>
+      <div class="tier hi">
+        <span class="tag">Chặng 2 · chỉ mở cho học viên chặng 1</span>
+        <h3 style="margin-top:12px">Chương trình 12 buổi</h3>
+                <ul>
+          <li>4 khối, mỗi khối có kết quả riêng</li>
+          <li>Code của bạn được xem và góp ý hằng tuần</li>
+          <li>Demo đồ án trên dự án thật</li>
+          <li>Chỉ mở cho học viên đã học chặng 1</li>
+        </ul>
+        <a class="btn ghost" href="#noi-dung">Xem chương trình</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Câu hỏi thường gặp</div>
+    <h2>Trước khi đăng ký</h2>
+    <details><summary>Tôi chưa từng học code, có theo được không?</summary><p>Có. Lớp bắt đầu từ con số không, làm trên chính app bạn đang dựng bằng AI.</p></details>
+    <details><summary>Tôi cần chuẩn bị gì?</summary><p>Một máy tính, Zoom, và một dự án bạn đang làm bằng AI. Chưa có dự án thì dùng dự án mẫu của lớp.</p></details>
+    <details><summary>Nếu học xong thấy không hợp thì sao?</summary><p>Sau buổi 1, bạn yêu cầu là được hoàn tiền, không cần nêu lý do.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="text-align:center">
+    <h2>Vibe-coding cũng được, nhưng hãy vibe-coding giống Dev</h2>
+    <p class="lead" style="margin:0 auto">Đừng vibe-code giống mấy người làm thì ít, bán khoá học thì nhiều.</p>
+    <div class="cta" style="justify-content:center"><a class="btn" href="#dang-ky">Giữ chỗ 499.000đ</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Ship like Dev</div></footer>
+
+</body>
+</html>
