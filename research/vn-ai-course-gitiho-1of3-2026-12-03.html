@@ -1,0 +1,2234 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gitiho: khoá học AI, nội dung công bố (phần 1/3) (2026-12-03)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--bg:#fff;--accent:#1d4ed8;--soft:#f6f7f9;--col-odd:#faf8f5;--col-even:#ffffff;--th-odd:#f1ede6;--th-even:#e8edf5}
+@media (prefers-color-scheme:dark){:root{--fg:#e8e8e8;--muted:#9a9a9a;--line:#333;--bg:#121212;--accent:#7aa2ff;--soft:#1c1c1c;--col-odd:#1a1917;--col-even:#121212;--th-odd:#24221f;--th-even:#1c2026}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:24px 18px 80px}
+a{color:var(--accent)}
+h1{font-size:1.7rem;line-height:1.3;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:1.8em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4em 0 .4em}
+p,li{max-width:75ch}
+code{font:.88em "JetBrains Mono",ui-monospace,monospace;background:var(--soft);padding:.1em .35em;border-radius:4px}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow:auto}
+pre code{background:none;padding:0}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block;margin:1em 0;background:#fff}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+th:last-child,td:last-child{border-right:none}
+td:nth-child(odd){background:var(--col-odd)}
+td:nth-child(even){background:var(--col-even)}
+th{position:sticky;top:0;font-weight:600}
+th:nth-child(odd){background:var(--th-odd)}
+th:nth-child(even){background:var(--th-even)}
+tr:last-child td{border-bottom:none}
+blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--accent);background:var(--soft)}
+.top{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.src{font-size:.85rem;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+.list li{margin:.35em 0}
+.date{color:var(--muted);font-size:.85rem;margin-left:.4em}
+.group{margin-top:1.6em}
+</style></head><body><main><div class="top"><a href="../index.html">← Tất cả báo cáo</a></div><h1>Gitiho: khoá học AI, nội dung công bố (phần 1/3) (2026-12-03)</h1>
+<ul>
+<li>Phạm vi: chỉ hiển thị nội dung đã công bố trên trang khoá của Gitiho; không phân tích. Chia 3 phần theo chủ đề; phần này: Công cụ AI cho công việc: ChatGPT, Claude, Gemini, Copilot, NotebookLM, AI Agent, n8n, Antigravity, Codex.</li>
+<li>Ngày đọc: 2026-12-03. Nguồn chính: https://gitiho.com/category/203-ung-dung-ai-trong-cong-viec (70 khoá, 3 trang), https://gitiho.com/sitemap/sitemap-courses.xml, trang từng khoá (https://gitiho.com/khoa-hoc/<slug>). Cách đọc: tải trực tiếp HTML (trang khoá render sẵn phía server, không cần bậc read-blocked).</li>
+<li>Nhãn tin: A = đọc trực tiếp trang khoá của Gitiho. Số học viên, đánh giá là tự công bố.</li>
+<li>Đơn vị này có tổng 64 khoá AI công khai; report này gồm 22 khoá (mục 1-22 bên dưới).</li>
+</ul>
+<h2>Giới thiệu đơn vị</h2>
+<ul>
+<li>Gitiho: nền tảng học trực tuyến của Công ty Cổ phần Công nghệ Giáo dục Gitiho Việt Nam, văn phòng Hà Nội (địa chỉ ghi ở chân trang). Bán lẻ từng khoá và gói Hội viên (trang ghi: 800+ khoá, 12 tháng, từ 140,000đ/tháng, tự công bố). Nguồn: trang khoá, đọc 2026-12-03.</li>
+</ul>
+<h2>Bảng tổng quan</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:905px"><colgroup><col style="width:52px"><col style="width:220px"><col style="width:179px"><col style="width:220px"><col style="width:144px"><col style="width:90px"></colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Khoá</th>
+<th>Quy mô</th>
+<th>Giá niêm yết -&gt; bán (VND)</th>
+<th>Giảng viên</th>
+<th>Tin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://gitiho.com/khoa-hoc/thu-thuat-huan-luyen-chatgpt-cho-cong-viec">Thủ thuật huấn luyện và sử dụng ChatGPT</a></td>
+<td>2 Chương, 9 bài giảng, 1h 39m giờ học</td>
+<td>niêm yết 199,000đ -&gt; bán 99,000đ (trang ghi tiết kiệm 50%)</td>
+<td>Lương Minh Thanh Jovis</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://gitiho.com/khoa-hoc/but-pha-cung-agentic-ai-2026">Claude Đối Thủ Số 1 Của ChatGPT Và Gemini - Lựa Chọn Hàng Đầu Cho Dân Văn Phòng 2026</a></td>
+<td>19 Chương, 106 bài giảng, 10h 57m giờ học</td>
+<td>niêm yết 999,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 40%)</td>
+<td>Nguyễn Hải Nam</td>
+<td>A</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://gitiho.com/khoa-hoc/ung-dung-gemini-vao-cong-viec-thuc-te-toi-uu-nang-suat">Gemini AI: Ứng dụng vào công việc thực tế để tối ưu năng suất cá nhân</a></td>
+<td>7 Chương, 61 bài giảng, 10h 04m giờ học</td>
+<td>niêm yết 999,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 40%)</td>
+<td>Lương Minh Thanh Jovis</td>
+<td>A</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://gitiho.com/khoa-hoc/ung-dung-chatgpt-vao-cong-viec-toi-uu-hieu-qua-nang-cao-nang-suat-sang-tao">Khóa học ChatGPT ứng dụng: Tối ưu công việc, nâng cao năng suất và sáng tạo</a></td>
+<td>8 Chương, 77 bài giảng, 11h 48m giờ học</td>
+<td>niêm yết 990,000đ -&gt; bán 499,000đ (trang ghi tiết kiệm 49%)</td>
+<td>Lương Minh Thanh Jovis</td>
+<td>A</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://gitiho.com/khoa-hoc/claude-nhap-mon-cho-nguoi-di-lam-3-gio-dau-tien">Claude nhập môn cho người đi làm - 3 giờ đầu tiên</a></td>
+<td>7 Chương, 25 bài giảng, 2h 23m giờ học</td>
+<td>bán Miễn phí; niêm yết không hiển thị (trang ghi tiết kiệm 100%)</td>
+<td>Nguyễn Hải Nam</td>
+<td>A</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://gitiho.com/khoa-hoc/ung-dung-ai-generative-ai-cho-nguoi-lam-van-phong-2026">ỨNG DỤNG GENERATIVE AI - cho người làm văn phòng 2026</a></td>
+<td>10 Chương, 59 bài giảng, 9h 18m giờ học</td>
+<td>niêm yết 1,000,000đ -&gt; bán 649,000đ (trang ghi tiết kiệm 35%)</td>
+<td>Nguyễn Hữu Đạt</td>
+<td>A</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://gitiho.com/khoa-hoc/lam-chu-claude-ai-2026-ung-dung-thuc-chien-cho-dan-van-phong">Khóa Học Claude AI 2026: Ứng Dụng Thực Chiến Cho Dân Văn Phòng</a></td>
+<td>13 Chương, 44 bài giảng, 4h 37m giờ học</td>
+<td>niêm yết 898,500đ -&gt; bán 549,000đ (trang ghi tiết kiệm 38%)</td>
+<td>Bạch Cảnh Kỳ</td>
+<td>A</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://gitiho.com/khoa-hoc/gemini-nhap-mon-danh-cho-doanh-nghiep">Gemini nhập môn dành cho Doanh nghiệp</a></td>
+<td>5 Chương, 17 bài giảng, 2h 18m giờ học</td>
+<td>bán Miễn phí; niêm yết không hiển thị (trang ghi tiết kiệm 100%)</td>
+<td>Lương Minh Thanh Jovis</td>
+<td>A</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://gitiho.com/khoa-hoc/copilot-pro-office-tang-toc-cong-viec-voi-ai">Copilot Pro Office: Tăng tốc và tối ưu công việc văn phòng với AI</a></td>
+<td>4 Chương, 25 bài giảng, 0h 48m giờ học</td>
+<td>niêm yết 599,000đ -&gt; bán 499,000đ (trang ghi tiết kiệm 16%)</td>
+<td>Trung Trần</td>
+<td>A</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://gitiho.com/khoa-hoc/tuyet-dinh-ung-dung-notebooklm-tu-zero-to-hero-khoa-hoc-mien-phi-tang-tron-bo-ebook">Tuyệt đỉnh ứng dụng NotebookLM từ Zero to Hero (tặng trọn bộ Ebook kèm khóa)</a></td>
+<td>8 Chương, 66 bài giảng, 7h 07m giờ học</td>
+<td>bán 499,000đ; niêm yết không hiển thị (trang ghi tiết kiệm 100%)</td>
+<td>Lương Minh Thanh Jovis</td>
+<td>A</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://gitiho.com/khoa-hoc/ai-mastery-cong-cu-dot-pha-cho-cong-viec-hang-ngay">AI Mastery: Ứng dụng công cụ đột phá để tối ưu công việc hằng ngày</a></td>
+<td>9 Chương, 88 bài giảng, 17h 59m giờ học</td>
+<td>niêm yết 1,099,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 45%)</td>
+<td>Lương Minh Thanh Jovis</td>
+<td>A</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://gitiho.com/khoa-hoc/tuyet-dinh-ai-agent-ung-dung-ai-agent-vao-cong-viec-thuc-tien">Tuyệt đỉnh AI Agent và Vibe Coding vào công việc thực tiễn</a></td>
+<td>5 Chương, 53 bài giảng, 6h 23m giờ học</td>
+<td>niêm yết 999,000đ -&gt; bán 699,000đ (trang ghi tiết kiệm 30%)</td>
+<td>Lương Minh Thanh Jovis</td>
+<td>A</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://gitiho.com/khoa-hoc/claude-ai-toan-dien-cho-nguoi-lam-van-phong">CLAUDE AI TOÀN DIỆN CHO NGƯỜI LÀM VĂN PHÒNG</a></td>
+<td>7 Chương, 112 bài giảng, 14h 08m giờ học</td>
+<td>niêm yết 799,000đ -&gt; bán 799,000đ (trang ghi tiết kiệm 0%)</td>
+<td>Nguyễn Hữu Đạt</td>
+<td>A</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://gitiho.com/khoa-hoc/test-13123123318">GOOGLE GEMINI THỰC CHIẾN - Làm chủ AI cho người làm văn phòng</a></td>
+<td>8 Chương, 63 bài giảng, 7h 36m giờ học</td>
+<td>bán 649,000đ; niêm yết không hiển thị (trang ghi tiết kiệm 100%)</td>
+<td>Nguyễn Hữu Đạt</td>
+<td>A</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://gitiho.com/khoa-hoc/nhap-mon-n8n-ai-agents-tu-dong-hoa-cong-viec-mot-cach-de-dang">Nhập môn N8N AI Agents: Tự động hóa công việc một cách dễ dàng</a></td>
+<td>4 Chương, 29 bài giảng, 1h 52m giờ học</td>
+<td>niêm yết 1,490,000đ -&gt; bán 499,000đ (trang ghi tiết kiệm 66%)</td>
+<td>Trung Trần</td>
+<td>A</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://gitiho.com/khoa-hoc/ung-dung-notebooklm-gemini-notebook-ai-thuc-chien-cho-dan-van-phong">Ứng Dụng NotebookLM (Gemini Notebook) AI Thực Chiến Cho Dân Văn Phòng</a></td>
+<td>9 Chương, 28 bài giảng, 3h 45m giờ học</td>
+<td>niêm yết 748,500đ -&gt; bán 499,000đ (trang ghi tiết kiệm 33%)</td>
+<td>Bạch Cảnh Kỳ</td>
+<td>A</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://gitiho.com/khoa-hoc/bi-kip-tang-nang-suat-x2-voi-ai-tu-dong-hoa-cong-viec-van-phong-a-z">Tăng x2 năng suất làm việc với AI cho tác vụ văn phòng và digital marketing</a></td>
+<td>8 Chương, 65 bài giảng, 10h 24m giờ học</td>
+<td>bán 2,099,000đ; niêm yết không hiển thị (trang ghi tiết kiệm 100%)</td>
+<td>Bùi Gia Tuân</td>
+<td>A</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="https://gitiho.com/khoa-hoc/lam-chu-copilot-ai-trong-he-sinh-thai-microsoft-365">Làm chủ Copilot AI trong hệ sinh thái Microsoft 365</a></td>
+<td>7 Chương, 22 bài giảng, 1h 44m giờ học</td>
+<td>bán 399,000đ; niêm yết không hiển thị (trang ghi tiết kiệm 100%)</td>
+<td>Nguyễn Hải Nam</td>
+<td>A</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="https://gitiho.com/khoa-hoc/tuyet-dinh-ung-dung-chatgpt-work-va-codex-ai-agent-trong-cong-viec-thuc-te">Tuyệt đỉnh ứng dụng ChatGPT Work và Codex AI Agent trong công việc thực tế</a></td>
+<td>9 Chương, 86 bài giảng, 10h 20m giờ học</td>
+<td>niêm yết 999,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 40%)</td>
+<td>Lương Minh Thanh Jovis</td>
+<td>A</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="https://gitiho.com/khoa-hoc/tuyet-dinh-copilot-trong-doanh-nghiep-tu-nen-tang-ai-bao-mat-den-agent-copilot-chuyen-trach-trong-doanh-nghiep">Ứng dụng Copilot bảo mật trong Doanh nghiệp - Từ nền tảng AI bảo mật đến Agent Copilot chuyên trách trong doanh nghiệp</a></td>
+<td>5 Chương, 37 bài giảng, 4h 18m giờ học</td>
+<td>niêm yết 1,000,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 40%)</td>
+<td>Lương Minh Thanh Jovis</td>
+<td>A</td>
+</tr>
+<tr>
+<td>21</td>
+<td><a href="https://gitiho.com/khoa-hoc/ung-dung-ai-agent-voi-antigravity-tu-dong-hoa-cong-viec-va-quy-trinh-doanh-nghiep">Ứng dụng AI Agent với Antigravity: Tự động hóa công việc và quy trình doanh nghiệp</a></td>
+<td>7 Chương, 29 bài giảng, 3h 30m giờ học</td>
+<td>niêm yết 748,500đ -&gt; bán 599,000đ (trang ghi tiết kiệm 19%)</td>
+<td>Bạch Cảnh Kỳ</td>
+<td>A</td>
+</tr>
+<tr>
+<td>22</td>
+<td><a href="https://gitiho.com/khoa-hoc/xay-dung-he-thong-tro-ly-ai-tu-dong-hoa-cong-viec-van-phong-toan-dien">Xây Dựng Hệ Thống Trợ Lý AI &amp; Tự Động Hóa Công Việc Văn Phòng Toàn Diện</a></td>
+<td>7 Chương, 14 bài giảng, 2h 35m giờ học</td>
+<td>niêm yết 599,000đ -&gt; bán 499,000đ (trang ghi tiết kiệm 16%)</td>
+<td>Partner Alobase</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Khoá chi tiết</h2>
+<h3>1. Thủ thuật huấn luyện và sử dụng ChatGPT</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/thu-thuat-huan-luyen-chatgpt-cho-cong-viec (đọc 2026-12-03, tin A)</li>
+<li>Giới thiệu ngắn trên trang: Thủ thuật để sử dụng ChatGPT tốt hơn cho công việc và Kinh doanh</li>
+<li>Giảng viên: Lương Minh Thanh Jovis</li>
+<li>Giá: niêm yết 199,000đ -&gt; bán 99,000đ (trang ghi tiết kiệm 50%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 05/03/26; học viên đăng ký (tự công bố): 5,583</li>
+<li>Đối tượng (trang ghi): Người tìm hiểu AI ChatGPT Ứng dụng cho công việc / Người làm kinh doanh / Người làm văn phòng</li>
+<li>Học được gì (trang ghi): Ứng dụng ChatGPT để phát triển bản thân và tối ưu công việc văn phòng của bạn / Ứng dụng ChatGPT để phát triển công việc kinh doanh của bạn</li>
+<li>Gồm: Video 1h 39m giờ học Article 0 bài viết chuyên môn Material 4 tài liệu đính kèm Exam questions 1 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 2 Chương, 9 bài giảng, 1h 39m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Thủ thuật Huấn luyện ChatGPT trở thành Trợ lý ảo</strong> (9 bài giảng, 1 giờ 39 phút)<ul>
+<li>Giới thiệu giảng viên và chương trình [01:58] (xem thử)</li>
+<li>Đăng nhập và cài đặt quan trọng trên ChatGPT [12:23]</li>
+<li>Thủ thuật cá nhân hóa ChatGPT [09:23]</li>
+<li>Thủ thuật tìm kiếm thông tin xác thực với ChatGPT [08:45]</li>
+<li>Thủ thuật giải thích dễ hiểu theo đúng đối tượng [12:07]</li>
+<li>Thủ thuật học hỏi - đóng vai - phân nhánh khi phân tích dữ liệu [13:47]</li>
+<li>Thủ thuật chuẩn hóa câu lệnh [06:32]</li>
+<li>Thủ thuật hướng dẫn chi tiết theo từng bước - chuyển đổi word hàng loạt [08:05]</li>
+<li>Thủ thuật tối ưu Excel VBA với ChatGPT [26:13]</li>
+</ul>
+</li>
+<li><strong>TỔNG KẾT KHÓA HỌC</strong> (1 bài giảng, 0 phút)<ul>
+<li>Thủ thuật huấn luyện và sử dụng ChatGPT</li>
+</ul>
+</li>
+</ol>
+<h3>2. Claude Đối Thủ Số 1 Của ChatGPT Và Gemini - Lựa Chọn Hàng Đầu Cho Dân Văn Phòng 2026</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/but-pha-cung-agentic-ai-2026 (đọc 2026-12-03, tin A)</li>
+<li>Giới thiệu ngắn trên trang: Theo Medium.com Tháng 4 năm 2026 Claude AI chính thức vượt ChatGPT về doanh thu toàn cầu với 30 tỷ USD, được 70% tập đoàn thuộc Fortune 100 và cộng đồng chuyên gia tin dùng. Khóa học giúp dân văn phòng Việt Nam làm</li>
+<li>Giảng viên: Nguyễn Hải Nam</li>
+<li>Giá: niêm yết 999,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 40%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 16/10/26; học viên đăng ký (tự công bố): 4,623</li>
+<li>Đối tượng (trang ghi): Người đã dùng Claude hoặc ChatGPT nhưng kết quả chỉ ở mức tạm được — biết công cụ này mạnh hơn những gì mình đang khai thác, nhưng không biết mình đang thiếu gì / Nhân viên văn phòng dành hàng tiếng mỗi ngày cho công việc lặp lại — soạn email, tổng hợp báo cáo, chuẩn bị tài liệu — và biết rõ đây không phải thứ tạo ra giá trị thật / Chủ doanh nghiệp vừa và nhỏ muốn tự động hóa quy trình mà không cần đội IT, hay học N8N, Make / Lãnh đạo - quản lý cần công cụ AI chuyên nghiệp xử lý tài liệu khắt khe / Cán bộ tập đoàn, ngân hàng yêu cầu quy trình chuẩn, kết quả chính xác</li>
+<li>Học được gì (trang ghi): Làm chủ Claude từ nền tảng đến chuyên sâu Hiểu Claude hoạt động theo nguyên lý nào để ra lệnh đúng thứ mình cần. Toàn bộ hệ sinh thái — Claude Project, Claude Cowork, Claude Design — không bỏ sót tính năng nào có giá trị thực tế / Xây hệ thống làm việc với trí tuệ nhân tạo — không phải dùng thử từng lần Cách xây dựng ngữ cảnh, quản lý dự án dài hạn, tạo quy trình lặp lại được. Trí tuệ nhân tạo không chỉ giúp bạn một lần — mà giúp bạn mỗi ngày / Ứng dụng thẳng vào công việc văn phòng thực tế Mỗi tính năng gắn với một bài toán thật — soạn thảo, phân tích dữ liệu, thuyết trình, nghiên cứu, quản lý dự án. Học xong áp dụng được ngay / Xử lý file Word, Excel, PowerPoint nhanh và chuẩn xác hơn ChatGPT, Gemini nhiều lần / Làm chủ tâm lý học tập — phần không khoá học nào có Công cụ tâm lý cụ thể để vượt qua nản giữa chừng, so sánh với người khác, mất động lực khi chưa thấy kết quả. Được xây từ nền tảng triết học thực hành nghìn năm tuổi — dịch sang ngôn ngữ người đi làm hiện đại / Thiết lập mục đích học tập bền vững Bài học cuối hỏi một câu mà hầu hết người học chưa từng tự hỏi: mình đang học để làm gì — thật sự. Người trả lời được — biết cách tiếp tục học bất kỳ thứ gì tiếp theo trong thế giới thay đổi liên tục / Kết nối Claude với các Gmail, Drive, Google Calender, Outlook, Power BI tự động hoá hàng trăm workflow công việc, / Cài đặt Claude Cowork để tự động hoá hàng chục quy trình trên máy tính cá nhân như: tìm và phục hồi file đã mất, sắp xếp lại dữ liệu, gộp excel hàng loạt, tải và cài đặt phần mềm</li>
+<li>Gồm: Video 10h 57m giờ học Article 0 bài viết chuyên môn Material 22 tài liệu đính kèm Exam questions 1 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 19 Chương, 106 bài giảng, 10h 57m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Giới thiệu về khoá học</strong> (4 bài giảng, 14 phút)<ul>
+<li>Giới thiệu về khoá học [05:07] (xem thử)</li>
+<li>Hướng dẫn vào nhóm zalo lớp học để được hỗ trợ liên tục, kịp thời</li>
+<li>Hướng dẫn đăng ký và giới thiệu tính năng các phiên bản Claude [06:52]</li>
+<li>Hướng dẫn đổi ngôn ngữ về giao diện tiếng anh ( nếu giao diện bị mặc định tiếng [02:18]</li>
+</ul>
+</li>
+<li><strong>Bắt đầu học với mục đích đúng</strong> (1 bài giảng, 6 phút)<ul>
+<li>Bắt đầu học với mục đích đúng [06:11]</li>
+</ul>
+</li>
+<li><strong>Giới thiệu các ứng dụng phổ biến của Claude giúp x3 hiệu suất công việc</strong> (8 bài giảng, 48 phút)<ul>
+<li>Cách để giải quyết nhanh các vấn đề gặp phải khi học [06:09]</li>
+<li>Tải tài liệu</li>
+<li>Nên mua gói tài khoản Claude nào là hợp lý [10:00]</li>
+<li>Hướng dẫn mua và huỷ tài khoản pro [03:32]</li>
+<li>Demo Ứng dụng Claude AI làm slide [13:48] (xem thử)</li>
+<li>Qùa tặng Tài liệu hướng dẫn sử dụng AI Tư Pháp và Bảo mật dữ liệu với AI</li>
+<li>Hướng dẫn chuyển ngữ cảnh từ GPT-Gemini sang Claude [10:25]</li>
+<li>Phương pháp ra câu lệnh hiệu quả bằng giọng nói với Claude [04:13]</li>
+</ul>
+</li>
+<li><strong>Kỹ thuật viết câu lệnh tự động, hiệu qủa (Prompting)</strong> (4 bài giảng, 25 phút)<ul>
+<li>Kỹ thuật viết câu lệnh RTAIOC [08:13]</li>
+<li>Tạo skill viết câu lệnh tự động cho AI (RTAIOC) [06:25] (xem thử)</li>
+<li>Tăng chất lượng prompt nằng kỹ thuật để AI hỏi lại. [05:15]</li>
+<li>Câu lệnh để giải quyết vấn đề mà chưa biết bắt đầu từ đâ [06:00]</li>
+</ul>
+</li>
+<li><strong>Hướng dẫn sử dụng các tính năng và cài đặt trong Claude cơ bản</strong> (15 bài giảng, 1 giờ 37 phút)<ul>
+<li>Cài đặt tổng quan trong Claude cho người mới [03:30]</li>
+<li>Hướng dẫn cài đặt câu lệnh 15 mục cá nhân hoá cho Claude (instructions) [05:18] (xem thử)</li>
+<li>Bảo mật dữ liệu riêng tư của bạn - Privacy [02:41]</li>
+<li>Cài đặt năng lực cho tài khoản Claude - Capabilities [07:16]</li>
+<li>Cài đặt trí nhớ để Claude hiểu mình hơn - Memory [05:32]</li>
+<li>Tối ưu công việc vơi Reflect và Time Focus [04:31]</li>
+<li>Hết hạn mức sử dụng miễn phí tôi phải làm sao ? [07:36]</li>
+<li>Skill ví dụ về tạo văn bản [09:31] (xem thử)</li>
+<li>Skill chi tiết : Nơi lưu trữ, cách tải skill của người khác, tắt/ bật skil p1 [08:44] (xem thử)</li>
+<li>Skill chi tiết: Chế độ gọi tự động, ràng buộc, quy trình, code p2 [11:58]</li>
+<li>Hết hạn mức sử dụng miễn phí tôi phải làm sao ? [07:36]</li>
+<li>Hạn mức miễn phí là gì, làm gì để tối ưu [05:04]</li>
+<li>Cách tạo skill để ghi lại một quy trình chi tiết, tái sử dụng nhiều lần [07:18]</li>
+<li>Chế độ nghiên cứu chuyên sâu ( Research Mode) [05:28]</li>
+<li>Giới thiệu tổng quan, toàn diện về giao diện của ô chat [05:22]</li>
+</ul>
+</li>
+<li><strong>Tạo quy trình tự động bằng kết nối Claude với ứng dụng bên ngoài</strong> (11 bài giảng, 1 giờ 8 phút)<ul>
+<li>Giới thiệu connector: Gmail, Drive, Calender, Canva... p1 [08:54]</li>
+<li>Chi tiết về connector: Tắt/ bật, Phân quyền, Phối hợp các kết nối p2 [05:38]</li>
+<li>Lưu ý về kết nối với microsoft 365 Connectors [01:51]</li>
+<li>Viết gửi email hàng loạt đòi công nợ Excel - Gmail [13:46]</li>
+<li>Tổng hợp email hàng ngày thành file Google sheet có phân loại. [06:28]</li>
+<li>Lọc lịch hẹn trong Gmail và tạo lịch trên Calender [02:41]</li>
+<li>So sánh các lịch trong tuần với plan đầu tuần [06:24]</li>
+<li>Biến tài liệu phức tạp thành sơ đồ tư duy sinh động với xmind [04:24]</li>
+<li>Biến file word thành sơ đồ quy trình đẹp trong nháy mắt với miro [08:23]</li>
+<li>Làm slide nhanh và đẹp với canva connector [06:45] (xem thử)</li>
+<li>Lên kế hoạch du lịch, công tác với trivago [03:05]</li>
+</ul>
+</li>
+<li><strong>Bình thản trước biến động học tập</strong> (2 bài giảng, 8 phút)<ul>
+<li>Hãy chú ý đến người hoạ sĩ vẽ tranh [03:52]</li>
+<li>Bình thản trước biến động học tập [04:56]</li>
+</ul>
+</li>
+<li><strong>Phương pháp tối ưu TIỀN tiêu trong AI đơn giản và hiệu quả</strong> (8 bài giảng, 29 phút)<ul>
+<li>Khái niệm token và cách theo dõi trong claude. [05:48]</li>
+<li>Nén ngữ cảnh [03:15]</li>
+<li>Kiểm soát thời điểm tạo file [02:54]</li>
+<li>Chọn Model và Effort phù hợp [06:37]</li>
+<li>Hoàn thiện Instruction thường xuyên [01:44]</li>
+<li>Yêu cầu AI hỏi mình thật nhiều trước khi làm [04:22]</li>
+<li>Chọn giờ dùng AI [02:13]</li>
+<li>Phương pháp 2 tài khoản pro [02:55]</li>
+</ul>
+</li>
+<li><strong>Tạo phần mềm hỗ trợ công việc với Artifact</strong> (6 bài giảng, 39 phút)<ul>
+<li>Giới thiệu về làm website, viết tài liệu với Artifact [06:21]</li>
+<li>Tạo dashboard doanh số đẹp từ file excel [08:13] (xem thử)</li>
+<li>Hoàn thiện dashboard thêm tính năng vạch mục tiêu [04:59]</li>
+<li>Tạo skill cập nhật dashboard tự động [04:23]</li>
+<li>Nâng cấp lên Dashboard tự động với AppScrypt p1 [07:34]</li>
+<li>Nâng cấp lên Dashboard tự động với AppScrypt p2 [08:04] (xem thử)</li>
+</ul>
+</li>
+<li><strong>Quản trị công việc theo dự án với Claude Project ( Bản web)</strong> (6 bài giảng, 47 phút)<ul>
+<li>Giới thiệu bản chất và cơ chế vận hành của Project [06:53]</li>
+<li>Khi nào doanh nghiệp nên thiết lập dự án, quy trình chuẩn tạo dự án [07:47]</li>
+<li>Những vấn đề gặp phải khi làm việc với dự án trung - dài hạn với AI [08:06]</li>
+<li>Phương pháp quản trị ngữ cảnh dự án (phần 1) [08:47]</li>
+<li>Phương pháp quản trị ngữ cảnh dự án (phần 2) [11:16]</li>
+<li>Nguyên tắc vận hành mẫu quản trị bối cảnh [04:17]</li>
+</ul>
+</li>
+<li><strong>Claude Cowork chuyên sâu</strong> (10 bài giảng, 58 phút)<ul>
+<li>Tổng quan về Claude Cowork [03:17] (xem thử)</li>
+<li>Ví dụ cào thông tin từ Google Calender về làm báo cáo [05:24]</li>
+<li>Những việc Claude Cowork có thể làm cho bạn [04:22]</li>
+<li>Giới thiệu Claude Desktop và Ứng dụng cào tin trên facebook [03:51] (xem thử)</li>
+<li>Tác vụ định kỳ (Scheduled tasks) Biến AI thành trợ lý tự động [09:50] (xem thử)</li>
+<li>Plugin trong Claude Cowork là gì? [11:02]</li>
+<li>Xác thực kỹ năng (Validating Skills) [07:16]</li>
+<li>Project trong Cowork tại Claude Desktop khác gì Project Trên bản web của Claude [03:53]</li>
+<li>Chia sẻ và Duy trì Plugin trong Doanh nghiệp [04:55]</li>
+<li>Cơ chế tích luỹ hiệu suất của Claude Cowork [04:53]</li>
+</ul>
+</li>
+<li><strong>Claude Design</strong> (5 bài giảng, 28 phút)<ul>
+<li>Giới thiệu về giao diện Claude Design và tạo Design System Ver 2.0 [07:04]</li>
+<li>Design System : Đồng bộ hoá toàn bộ thiết kế web,word, excel, slide của bạn [06:11]</li>
+<li>Phương pháp chỉnh sửa slide nhàn tênh mà lại đẹp [09:48]</li>
+<li>Tạo video siêu đẹp với Animation ver 2.0 [05:40] (xem thử)</li>
+<li>Xem các ví dụ hấp dẫn khác của Claude Design tại đây (xem thử)</li>
+</ul>
+</li>
+<li><strong>Nhập môn Claude in Excel cho Tài chính - Kế Toán</strong> (7 bài giảng, 50 phút)<ul>
+<li>Tải bảng dữ liệu demo</li>
+<li>Skill đầu tiên với Claude in Excel [07:53] (xem thử)</li>
+<li>Cấu trúc Skill đầu tiên trong Excel [07:54]</li>
+<li>Cài đặt chi tiết trong Claude in Excel [04:23]</li>
+<li>Khái niệm Plugins và cài đặt Plugins Data và Finance cho Excel [09:29]</li>
+<li>Làm sạch số liệu nhanh với /analyze — (p1) [09:27]</li>
+<li>Làm sạch số liệu nhanh với /analyze — (p2) [10:55]</li>
+</ul>
+</li>
+<li><strong>Nhập môn Claude in Excel cho HR -Lọc CV thông minh</strong> (4 bài giảng, 39 phút)<ul>
+<li>Tải CV mẫu + JD+ Tài liệu ban đầu</li>
+<li>Chuẩn hoá dữ liệu bảng trích lục hồ sơ ứng viên (p1) [13:52] (xem thử)</li>
+<li>Chuẩn hoá dữ liệu bảng trích lục hồ sơ ứng viên (p2) [12:00]</li>
+<li>Phân Loại, chấm điểm CV Ứng Viên [13:52]</li>
+</ul>
+</li>
+<li><strong>Nhập môn Claude Code nâng tầm hiệu suất công việc lên tầm cao mới</strong> (6 bài giảng, 59 phút)<ul>
+<li>Tạo website giới thiệu bản thân nhanh và đẹp p1 [10:26] (xem thử)</li>
+<li>Tạo website giới thiệu bản thân nhanh và đẹp p2 [13:24]</li>
+<li>Phân biệt Skill và Sub Agent p1 [09:32]</li>
+<li>Phân biệt Skill và Sub Agent p2 [06:16]</li>
+<li>Nên dùng Claude Cowork hay Claude Code [14:41]</li>
+<li>Giới thiệu xây dựng bộ não thứ 2 với AI [05:30]</li>
+</ul>
+</li>
+<li><strong>Mục đích học tập AI chân chính cho bây giờ và mãi mãi về sau</strong> (3 bài giảng, 15 phút)<ul>
+<li>Câu chuyện bà lão và đồng 20 xu [03:53]</li>
+<li>Câu truyện triệu phú trải vàng đầy đất [04:35]</li>
+<li>Tứ vô lượng tâm trong học AI [06:34]</li>
+</ul>
+</li>
+<li><strong>Bài kiểm tra cuối khoá</strong> (1 bài giảng, 0 phút)<ul>
+<li>Bài kiểm tra cuối khoá</li>
+</ul>
+</li>
+<li><strong>Q&amp;A</strong> (5 bài giảng, 8 phút)<ul>
+<li>Khi connect với ứng dụng và hiện QR code thì tôi phải làm sao? [00:49]</li>
+<li>Khi dán câu lệnh vào ô chat mà lại thành ảnh và không sửa được [01:08]</li>
+<li>sự cố khi cài đặt Add-in Claude in excel [02:23]</li>
+<li>Tôi không cài được Add-in Excel như hướng dẫn thì sao ? [01:15]</li>
+<li>Hướng dẫn huỷ gói trả phí GPT, Gemini [02:33]</li>
+</ul>
+</li>
+<li><strong>Cập nhật mới nhất</strong> (1 bài giảng, 11 phút)<ul>
+<li>Cập nhật mới nhất 10/7/2026 Fable 5 - Cowork [11:37] (xem thử)</li>
+<li>9 phần nữa</li>
+</ul>
+</li>
+</ol>
+<h3>3. Gemini AI: Ứng dụng vào công việc thực tế để tối ưu năng suất cá nhân</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/ung-dung-gemini-vao-cong-viec-thuc-te-toi-uu-nang-suat (đọc 2026-12-03, tin A)</li>
+<li>Giới thiệu ngắn trên trang: Ứng dụng Gemini vào công việc thực tế – Tối ưu năng suất Khóa thực tiễn đưa Gemini AI vào công việc lặp lại hàng ngày của bạn để giúp bạn tăng năng suất lao động. Từ đó bạn sẽ có thêm nhiều thời gian hơn cho các công việc sáng tạo, có nhiều thời gian để phục vụ khách hàng hơn. Giúp bạn có 1 công việ</li>
+<li>Giảng viên: Lương Minh Thanh Jovis</li>
+<li>Giá: niêm yết 999,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 40%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 28/06/26; học viên đăng ký (tự công bố): 3,411</li>
+<li>Đối tượng (trang ghi): Nhân viên văn phòng / Nhân sự phòng HR, phòng Sales, phòng Marketing, CS/Operations / Nhân sự các phòng Tài chính/Kế toán / Trưởng nhóm và chủ DN vừa &amp; nhỏ / Người làm nội dung, báo cáo, nghiên cứu, đào tạo nội bộ, chăm sóc khách hàng / Bất kỳ ai mong muốn ứng dụng AI vào công việc để tối ưu hóa và nâng cao năng suất</li>
+<li>Học được gì (trang ghi): Rút ngắn ≥30% thời gian Soạn thảo &amp; email với văn phong của Doanh nghiệp so với cách làm cũ / Nghiên cứu có kiểm chứng kỹ thông tin, trích dẫn nguồn thông tin / Tạo các tài sản truyền thông - key visual cho doanh nghiệp / Xây dựng thành công các trợ lý ảo phục vụ công việc / Những kỹ thuật đặt câu lệnh từ cơ bản tới chuyên sâu / Thấu hiểu An toàn &amp; tuân thủ về đạo đức khi ứng dụng AI trong Doanh nghiệp / Báo cáo &amp; trình bày thông tin trực quan, chuyên nghiệp</li>
+<li>Gồm: Video 10h 04m giờ học Article 0 bài viết chuyên môn Material 16 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 7 Chương, 61 bài giảng, 10h 04m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Chương 1: Khởi động &amp; tư duy ứng dụng Gemini</strong> (12 bài giảng, 1 giờ 45 phút)<ul>
+<li>Tham gia nhóm ứng dụng Gemini chuyên sâu</li>
+<li>Thiết lập tài khoản, quyền Workspace, bật Extensions [07:43] (xem thử)</li>
+<li>Update - Sức mạnh của sự kết nối Gemini cùng hệ sinh thái Google [04:47]</li>
+<li>Update - Hoàn thành kết nối Gemini với hệ sinh thái Google Workspace [03:47]</li>
+<li>So sánh chi tiết Gemini bản Free vs Advanced và cách lựa chọn phù hợp [13:50] (xem thử)</li>
+<li>Update - Cá nhân hóa với Gemini [08:29]</li>
+<li>03 lưu ý quan trọng trước khi bắt đầu khai thác Gemini [09:00] (xem thử)</li>
+<li>Cấu trúc Prompt từ Google giúp khai thác tốt Gemini [16:29]</li>
+<li>Lưu cấu trúc câu lệnh vào bộ nhớ dài hạn của Gemini [04:47] (xem thử)</li>
+<li>Thực hành toàn diện một hội thoại với Gemini và kiểm chứng thông tin [12:50]</li>
+<li>BẮT BUỘC - QUY TẮC SỬ DỤNG GEMINI AN TOÀN [22:13]</li>
+<li>Bài kiểm tra Quy tắc sử dụng Gemini an toàn trong Doanh nghiệp [01:46]</li>
+</ul>
+</li>
+<li><strong>Chương 2: Soạn thảo &amp; cộng tác với Gemini AI</strong> (10 bài giảng, 1 giờ 29 phút)<ul>
+<li>Soạn email mới nhanh với Gemini [12:34] (xem thử)</li>
+<li>HOT - Viết nội dung theo chuẩn văn phong Doanh nghiệp [07:47]</li>
+<li>Cập nhật, tóm tắt thông tin mới nhất từ mail trực tiếp trên Gemini [06:40]</li>
+<li>HOT - Chuẩn hóa văn bản theo chuẩn form văn bản hành chính - hợp đồng pháp luật [06:50]</li>
+<li>Hoàn thiện chuẩn hóa theo form hành chính pháp luật - hợp đồng [14:51]</li>
+<li>Tạo bảng tính Google nhanh với Gemini [04:06]</li>
+<li>Tạo nhanh các check list và quản lý công việc trên Google Keep với Gemini [06:52]</li>
+<li>Tạo các FAQ phản hồi nội bộ hoặc phản hồi khách hàng [05:41]</li>
+<li>Dịch thuật, tóm tắt &amp; nội địa hóa đa ngôn ngữ trên Youtube [09:53]</li>
+<li>Tạo SOP quy định nội bộ và chỉnh sửa với Canvas, tạo bài kiểm tra Google Form [13:54]</li>
+</ul>
+</li>
+<li><strong>Chương 3: Báo cáo dữ liệu trực quan với Google Sheets và Deep Research, Canvas</strong> (6 bài giảng, 1 giờ 30 phút)<ul>
+<li>Giới thiệu chương học và lưu ý quan trọng [02:54]</li>
+<li>Xử lý, làm sạch toàn bộ dữ liệu trong bảng với sự hỗ trợ của Gemini [39:17]</li>
+<li>Tạo biểu đồ từ bảng dữ liệu với Gemini [03:28]</li>
+<li>Phân tích Insight, câu hỏi quan trọng và hoàn thành Dashboard mini [16:06]</li>
+<li>HOT - Nghiên cứu chuyên sâu và trực quan với tính năng Deep Research [17:29]</li>
+<li>HOT - Chỉnh sửa trực tuyến với tính năng Canvas [10:55]</li>
+</ul>
+</li>
+<li><strong>Chương 4: Tạo hình ảnh, storybook, Gem trợ lý &amp; tự động hóa hệ sinh thái Google</strong> (11 bài giảng, 2 giờ 56 phút)<ul>
+<li>Thực hành tạo câu chuyện Storybook trên Gemini [15:20]</li>
+<li>Thực hành Storybook trong công việc thực tế [22:10]</li>
+<li>Tạo ảnh Profile cá nhân chuyên nghiệp với Gemini [19:17]</li>
+<li>Tạo trợ lý ảo miễn phí với Gem của Gemini [11:09]</li>
+<li>Hiểu rõ về 1 trợ lý ảo [06:50]</li>
+<li>8 yếu tố hiệu quả cho phần chỉ dẫn [12:36]</li>
+<li>Phân tích chi tiết 08 nội dung chỉ dẫn [11:43]</li>
+<li>Phân biệt định dạng Markdown và YAML [08:40]</li>
+<li>Thực hành viết chỉ dẫn cho trợ lý GEM [24:15]</li>
+<li>Bí quyết bổ sung tri thức cho GEM [34:47]</li>
+<li>Hoàn thiện huấn luyện trợ lý GEM [09:21]</li>
+</ul>
+</li>
+<li><strong>Chương 5: Tạo trợ lý GEM + NotebookLM chuyên sâu</strong> (13 bài giảng, 1 giờ 15 phút)<ul>
+<li>Tài liệu chương học</li>
+<li>Thấu hiểu 1 trợ lý tối ưu công việc (case Marketing) [01:52]</li>
+<li>Tại sao lại chọn xây dựng trợ lý GEM [05:24]</li>
+<li>Phân biệt và bắt đầu thiết lập 1 GEM [04:29]</li>
+<li>Phân tích và thiết kế System Prompt [08:58]</li>
+<li>Bắt đầu thiết lập cơ sở tri thức cho GEM [04:48]</li>
+<li>Tìm hiểu NotebookLM nâng cao [05:46]</li>
+<li>Đọc hiểu nguồn tri thức Marketing nội bộ [12:21]</li>
+<li>Cấu hình cho trợ lý và trò chuyện đánh giá [06:03]</li>
+<li>Tạo Output đầu ra từ Studio [01:46]</li>
+<li>Tạo chatbot từ NotebookLM [02:27]</li>
+<li>Kết nối NotebookLM với trợ lý GEM [01:05]</li>
+<li>Kiểm tra hoạt động GEM [20:20]</li>
+</ul>
+</li>
+<li><strong>Chương 6: Update - Trợ lý tra cứu văn bản pháp lý và chuẩn hóa văn bản</strong> (8 bài giảng, 1 giờ 5 phút)<ul>
+<li>Tài liệu thực hành chương học</li>
+<li>Xây dựng trợ lý tra cứu văn bản pháp trực tiếp trên Gemini [08:57]</li>
+<li>Phân tích và tùy chỉnh cho trợ lý tra cứu văn bản pháp lý [09:17]</li>
+<li>Phân tích bộ hồ sơ chào thầu của một công ty [05:58]</li>
+<li>Thực hành tra cứu chuyên sâu với bộ hồ sơ đấu thầu (mô phỏng thực tế) [22:27]</li>
+<li>Hot - Thấu hiểu về Skill [05:41]</li>
+<li>Quà tặng - Tải Plug-in chứa skill chuẩn hóa hàng loạt văn bản [04:07]</li>
+<li>Hoàn thiện chuẩn hóa văn bản theo chuẩn NĐ30/CP [08:56]</li>
+</ul>
+</li>
+<li><strong>Chương 7: Tổng kết</strong> (1 bài giảng, 2 phút)<ul>
+<li>Tổng kết chương trình [02:16]</li>
+</ul>
+</li>
+</ol>
+<h3>4. Khóa học ChatGPT ứng dụng: Tối ưu công việc, nâng cao năng suất và sáng tạo</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/ung-dung-chatgpt-vao-cong-viec-toi-uu-hieu-qua-nang-cao-nang-suat-sang-tao (đọc 2026-12-03, tin A)</li>
+<li>Giới thiệu ngắn trên trang: Ứng dụng ChatGPT vào công việc: Tối ưu hiệu quả, nâng cao năng suất và sáng tạo Tuyệt đỉnh ChatGPT - Ứng dụng toàn diện để phát triển. Đây là khóa học ChatGPT ứng dụng tốt nhất dành cho bạn. Nội dung xuyên suốt trong khóa học sẽ hướng dẫn bạn tạo ra những nội dung chất lượng để phục vụ học tập, công</li>
+<li>Giảng viên: Lương Minh Thanh Jovis</li>
+<li>Giá: niêm yết 990,000đ -&gt; bán 499,000đ (trang ghi tiết kiệm 49%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 17/04/26; học viên đăng ký (tự công bố): 4,072</li>
+<li>Đối tượng (trang ghi): Nhà kinh doanh, khởi nghiệp muốn phát triển công việc kinh doanh tận dụng sức mạnh của công nghệ / Các Giám đốc muốn sử dụng ChatGPT để lãnh đạo các nhóm hiệu quả hơn / Giáo viên muốn ứng dụng ChatGPT để biện soạn tài liệu, phát triển công việc đào tạo / Học sinh, sinh viên muốn ứng dụng ChatGPT phục vụ học tập, dịch thuật, tiểu luận và phát triển bản thân / Những nhà sáng tạo nội dung, nhà tiếp thị nội dung truyền thông / Những người muốn tận dụng Cuộc cách mạng AI và tận dụng lợi thế của công nghệ để để phát triển cá nhân và doanh nghiệp / Những người làm công việc văn phòng muốn ứng dụng ChatGPT để tối ưu hóa và nâng cao hiệu suất công việc</li>
+<li>Học được gì (trang ghi): Ứng dụng ChatGPT để phát triển bản thân và tối ưu công việc văn phòng của bạn / Ứng dụng ChatGPT để phát triển công việc kinh doanh của bạn / Các kỹ thuật dành cho ChatGPT để tạo ra content Youtube thu hút / Các kỹ thuật để đánh giá và cải thiện chất lượng nội dung từ ChatGPT / Cách Tính toán và quản lý bảng tính Excel chuyên nghiệp cùng ChatGPT / Sử dụng ChatGPT để hoàn thành bài tập về nhà và tóm tắt bài luận, học Tiếng Anh và phát triển kỹ năng cá nhân / Cách để xây dựng nội dung website và sáng tạo nội dung landing page từ ChatGPT / Khám phá kiến thức nhân loại được đúc rút và giải thích vô cùng dễ hiểu / Và còn nhiều ứng dụng tuyệt vời khác từ ChatGPT đang chờ bạn khám phá / Cập nhật liên tục kiến thức và ứng dụng mới từ ChatGPT dành riêng cho bạn</li>
+<li>Gồm: Video 11h 48m giờ học Article 0 bài viết chuyên môn Material 16 tài liệu đính kèm Exam questions 5 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 8 Chương, 77 bài giảng, 11h 48m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Công nghệ tuyệt vời mang tên ChatGPT</strong> (16 bài giảng, 1 giờ 52 phút)<ul>
+<li>Giới thiệu về ChatGPT [03:22] (xem thử)</li>
+<li>Tham gia ngay nhóm học tập chuyên sâu về AI</li>
+<li>Thay đổi góc nhìn của cá nhân và doanh nghiệp về AI (update) [10:48] (xem thử)</li>
+<li>Giải thích dễ hiểu về AI-GenAI-AI Agent [12:04] (xem thử)</li>
+<li>Thực hành ví dụ dễ hiểu về AI-GenAI-AI Agent [12:22]</li>
+<li>Cách hoạt động của các mô hình ngôn ngữ lớn và hạn chế [04:18]</li>
+<li>Hiểu rõ về đơn vị từ - TOKEN [06:03]</li>
+<li>Phân tích điểm mạnh và chưa mạnh của ChatGPT (update) [07:49]</li>
+<li>Thiết lập tài khoản ChatGPT và cài đặt quan trọng [10:20]</li>
+<li>Biến ChatGPT trở thành trợ lý ảo của bạn [01:45] (xem thử)</li>
+<li>Update 2026 - Thực hành cá nhân hóa ChatGPT [08:18]</li>
+<li>Hướng dẫn chi tiết cài đặt App ChatGPT (update) [04:45]</li>
+<li>So sánh chi tiết bản Free và bản Plus ChatGPT [13:10]</li>
+<li>So sánh tìm kiếm thông tin giữa ChatGPT và Google [02:52]</li>
+<li>Hiện tượng "ẢO GIÁC" của AI và cách hạn chế [08:45]</li>
+<li>Workflow mà chúng ta không bao giờ quên [06:14]</li>
+</ul>
+</li>
+<li><strong>Kỹ thuật đặt câu lệnh từ căn bản tới nâng cao</strong> (13 bài giảng, 1 giờ 39 phút)<ul>
+<li>90% người dùng chưa biết cách khai thác ChatGPT hiệu quả [03:21]</li>
+<li>Thực hành nguyên tắc vàng đầu tiên khi thiết lập PROMPT [13:58]</li>
+<li>Thực hành nguyên tắc vàng thứ hai [08:35]</li>
+<li>Thực hành nguyên tắc vàng thứ ba [04:28]</li>
+<li>HOT - Hệ thống Prompt Framework AIxThanh [07:00]</li>
+<li>HOT - Tìm hiểu về bộ nhớ (Memory) của ChatGPT [07:00]</li>
+<li>Giới thiệu hệ thống Shortcut giúp tối ưu nhanh công việc [03:08]</li>
+<li>Thực hành lưu hệ thống Shortcut vào bộ nhớ ChatGPT [14:42]</li>
+<li>HOT - Chúng ta tự tạo ra hệ thống shortcut cho riêng mình [14:38]</li>
+<li>Quản lý bộ nhớ dài hạn trong ChatGPT [02:14]</li>
+<li>Kỹ thuật đặt câu lệnh tò mò [05:24]</li>
+<li>Thực hành kỹ thuật đặt câu lệnh tò mò với case study Marketing [10:15]</li>
+<li>Giới thiệu kỹ thuật đặt câu lệnh tối ưu [04:42]</li>
+</ul>
+</li>
+<li><strong>Ứng dụng ChatGPT để tối ưu công việc văn phòng của bạn</strong> (13 bài giảng, 2 giờ 58 phút)<ul>
+<li>Soạn thảo các văn bản và chuyển đổi đúng FORMAT [20:20]</li>
+<li>Chuyển đổi hàng loạt File Word sang PDF cùng VBA + ChatGPT [08:05]</li>
+<li>Viết báo cáo với ChatGPT [20:05]</li>
+<li>Chuyển đổi báo cáo thành nội dung thuyết trình [06:34]</li>
+<li>HOT - Bí quyết thiết kế chuyên nghiệp cùng Gamma + ChatGPT [17:58]</li>
+<li>Tối ưu hóa hiệu suất công việc cùng VBA + ChatGPT [12:31]</li>
+<li>Tách sheet và gộp nhiều sheet sang PDF cùng VBA + ChatGPT [16:55]</li>
+<li>HOT - Tối ưu bài toán Excel phức tạp và nhiều bước với VBA [26:13]</li>
+<li>Chinh phục Excel cùng ChatGPT (báo cáo bằng Pivot Table) [19:03]</li>
+<li>Lưu kỹ thuật đặt câu lệnh tối ưu theo ACTUAL [09:43]</li>
+<li>Soạn bài phát biểu với công thức ACTUAL [09:13]</li>
+<li>Viết bài truyền thông theo AIDA và ACTUAL [11:42]</li>
+<li>Kiểm tra cuối chương 2</li>
+</ul>
+</li>
+<li><strong>UPDATE 2026 - Áp dụng Python làm sạch, chuẩn hóa và trực quan dữ liệu</strong> (9 bài giảng, 1 giờ 43 phút)<ul>
+<li>Giới thiệu chương trình và sản phẩm tạo ra sau module học [01:24] (xem thử)</li>
+<li>Tài nguyên thực hành</li>
+<li>Ẩn danh dữ liệu với VBA + AI [14:30]</li>
+<li>Thực hành ẩn danh dữ liệu với VBA + ChatGPT [15:55]</li>
+<li>Làm sạch, chuẩn hóa toàn bộ dữ liệu với ChatGPT + Python [23:54]</li>
+<li>Thực hành làm sạch và chuẩn hóa toàn bộ dữ liệu với ChatGPT [15:37]</li>
+<li>Đọc hiểu các chỉ số quan trọng trong File [06:59]</li>
+<li>Phân tích dữ liệu với Python [14:25]</li>
+<li>Trực quan hóa dữ liệu phức tạp với thư viện Python [10:57]</li>
+</ul>
+</li>
+<li><strong>Ứng dụng ChatGPT để phục vụ việc học tập và phát triển bản thân (học sinh – sinh viên)</strong> (7 bài giảng, 53 phút)<ul>
+<li>Bắt đầu ngày mới với những câu nói truyền cảm hứng cùng ChatGPT [04:05] (xem thử)</li>
+<li>Gia sư Tiếng Anh miễn phí tại nhà cùng ChatGPT (phần 1) [08:07]</li>
+<li>Tạo bảng biểu quản lý thời gian cá nhân cùng ChatGPT [04:23]</li>
+<li>Khai thác nguồn cảm hứng và tài nguyên thiết kế cùng ChatGPT [16:00]</li>
+<li>Hoàn thành bài luận cùng ChatGPT [07:41]</li>
+<li>Phát triển kỹ năng mềm (kỹ năng giao tiếp) cùng ChatGPT [13:21]</li>
+<li>Kiểm tra cuối chương 3</li>
+</ul>
+</li>
+<li><strong>Ứng dụng ChatGPT để phát triển kinh doanh - Marketing của bạn</strong> (10 bài giảng, 1 giờ 43 phút)<ul>
+<li>Viết bài Blog cùng ChatGPT [12:32]</li>
+<li>Tạo dựng Website cùng ChatGPT [10:21]</li>
+<li>Sáng tạo nội dung video Youtube cùng ChatGPT [20:07]</li>
+<li>Xây dựng kế hoạch kinh doanh cùng ChatGPT [12:36]</li>
+<li>Tạo bài post trên mạng xã hội cùng ChatGPT [09:26]</li>
+<li>Xây dựng thương hiệu cá nhân qua Profile (CV) chuyên nghiệp [12:01]</li>
+<li>HOT - Tạo video nhân vật AI nói tự động cùng ChatGPT [15:59] (xem thử)</li>
+<li>HOT - Xây dựng Video Viral từ ChatGPT và Canva [04:23]</li>
+<li>Kiểm tra cuối chương 4</li>
+<li>Ý tưởng về một món quà [06:25]</li>
+</ul>
+</li>
+<li><strong>BIG UPDATE - Huấn luyện ChatGPT trở thành trợ lý ảo</strong> (7 bài giảng, 53 phút)<ul>
+<li>05 phương pháp huấn luyện ChatGPT [01:49] (xem thử)</li>
+<li>Phương pháp chủ động hỏi [18:25]</li>
+<li>Phương pháp đóng vai [11:52]</li>
+<li>Phương pháp chia nhỏ [07:24]</li>
+<li>Phương pháp học hỏi [09:31]</li>
+<li>Phương pháp gợi nhớ [04:25]</li>
+<li>Kiểm tra cuối chương 6</li>
+</ul>
+</li>
+<li><strong>Tổng kết</strong> (2 bài giảng, 2 phút)<ul>
+<li>Video cuối cùng! [02:53]</li>
+<li>Kiểm tra cuối khóa</li>
+</ul>
+</li>
+</ol>
+<h3>5. Claude nhập môn cho người đi làm - 3 giờ đầu tiên</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/claude-nhap-mon-cho-nguoi-di-lam-3-gio-dau-tien (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên: Nguyễn Hải Nam</li>
+<li>Giá: bán Miễn phí; niêm yết không hiển thị (trang ghi tiết kiệm 100%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 16/10/26; học viên đăng ký (tự công bố): 1,611</li>
+<li>Đối tượng (trang ghi): Người đã dùng Claude hoặc ChatGPT nhưng kết quả chỉ ở mức tạm được — biết công cụ này mạnh hơn những gì mình đang khai thác, nhưng không biết mình đang thiếu gì / Nhân viên văn phòng dành hàng tiếng mỗi ngày cho công việc lặp lại — soạn email, tổng hợp báo cáo, chuẩn bị tài liệu — và biết rõ đây không phải thứ tạo ra giá trị thật / Chủ doanh nghiệp vừa và nhỏ muốn tự động hóa quy trình mà không cần đội IT, hay học N8N, Make / Lãnh đạo - quản lý cần công cụ AI chuyên nghiệp xử lý tài liệu khắt khe / Cán bộ tập đoàn, ngân hàng yêu cầu quy trình chuẩn, kết quả chính xác</li>
+<li>Học được gì (trang ghi): Làm chủ Claude từ nền tảng đến chuyên sâu Hiểu Claude hoạt động theo nguyên lý nào để ra lệnh đúng thứ mình cần. Toàn bộ hệ sinh thái — Claude Project, Claude Cowork, Claude Design — không bỏ sót tính năng nào có giá trị thực tế / Ứng dụng thẳng vào công việc văn phòng thực tế Mỗi tính năng gắn với một bài toán thật — soạn thảo, phân tích dữ liệu, thuyết trình, nghiên cứu, quản lý dự án. Học xong áp dụng được ngay / Xử lý file Word, Excel, PowerPoint nhanh và chuẩn xác hơn ChatGPT, Gemini nhiều lần / Làm chủ tâm lý học tập — phần không khoá học nào có Công cụ tâm lý cụ thể để vượt qua nản giữa chừng, so sánh với người khác, mất động lực khi chưa thấy kết quả. Được xây từ nền tảng triết học thực hành nghìn năm tuổi — dịch sang ngôn ngữ người đi làm hiện đại / Cài đặt Claude Cowork để tự động hoá hàng chục quy trình trên máy tính cá nhân như: tìm và phục hồi file đã mất, sắp xếp lại dữ liệu, gộp excel hàng loạt, tải và cài đặt phần mềm</li>
+<li>Gồm: Video 2h 23m giờ học Article 0 bài viết chuyên môn Material 0 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 7 Chương, 25 bài giảng, 2h 23m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Khởi động</strong> (4 bài giảng, 14 phút)<ul>
+<li>Giới thiệu tổng quan về Claude [05:07]</li>
+<li>Hướng dẫn vào nhóm Zalo để nhận hỗ trợ liên tục kịp thời</li>
+<li>Hướng dẫn đăng ký và giới thiệu tính năng các phiên bản Claude [06:52]</li>
+<li>Hướng dẫn đổi ngôn ngữ về giao diện tiếng anh ( nếu giao diện bị mặc định tiếng [02:18]</li>
+</ul>
+</li>
+<li><strong>Tâm thế học AI hiệu quả bền vững</strong> (1 bài giảng, 6 phút)<ul>
+<li>Bắt đầu với mục đích đúng [06:11]</li>
+</ul>
+</li>
+<li><strong>Làm hợp đồng, đề xuất, slide, báo cáo nhanh và hiệu quả với Claude</strong> (7 bài giảng, 1 giờ 10 phút)<ul>
+<li>Cách để giải quyết nhanh các vấn đề gặp phải khi học [06:09]</li>
+<li>Tải tài liệu</li>
+<li>Ứng dụng Claude làm hợp đồng, đề xuất,báo cáo ( Zoom Records) [26:51]</li>
+<li>Nên mua gói tài khoản Claude nào là hợp lý [10:00]</li>
+<li>Hướng dẫn mua và huỷ tài khoản pro [03:32]</li>
+<li>Demo Ứng dụng Claude AI làm slide [13:48]</li>
+<li>Hướng dẫn chuyển ngữ cảnh từ GPT-Gemini sang Claude [10:25]</li>
+</ul>
+</li>
+<li><strong>Giới thiệu các tính năng và cài đặt trong Claude cơ bản</strong> (3 bài giảng, 20 phút)<ul>
+<li>Giới thiệu các khái niệm cốt lõi trong Claude [04:41]</li>
+<li>Tổng quan các khái niệm trong Claude bản web [08:49]</li>
+<li>Hướng dẫn cài đặt Privacy,Usage [06:51]</li>
+</ul>
+</li>
+<li><strong>Phương pháp tối ưu token đơn giản và hiệu quả</strong> (3 bài giảng, 13 phút)<ul>
+<li>Khái niệm token và cách theo dõi trong claude. [05:48]</li>
+<li>Kiểm soát thời điểm tạo file [02:54]</li>
+<li>Yêu cầu AI hỏi mình thật nhiều trước khi làm [04:22]</li>
+</ul>
+</li>
+<li><strong>Xây trợ lý AI hỗ trợ toàn diện với Claude Cowork</strong> (3 bài giảng, 13 phút)<ul>
+<li>Tổng quan về Claude Cowork [03:17]</li>
+<li>Ví dụ cào thông tin từ Google Calender về làm báo cáo [05:24]</li>
+<li>Những việc Claude Cowork có thể làm cho bạn [04:22]</li>
+</ul>
+</li>
+<li><strong>Q&amp;A</strong> (4 bài giảng, 5 phút)<ul>
+<li>Khi connect với ứng dụng và hiện QR code thì tôi phải làm sao? [00:49]</li>
+<li>Khi dán câu lệnh vào ô chat mà lại thành ảnh và không sửa được [01:08]</li>
+<li>sự cố khi cài đặt Add-in Claude in excel [02:23]</li>
+<li>Tôi không cài được Add-in Excel như hướng dẫn thì sao ? [01:15]</li>
+</ul>
+</li>
+</ol>
+<h3>6. ỨNG DỤNG GENERATIVE AI - cho người làm văn phòng 2026</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/ung-dung-ai-generative-ai-cho-nguoi-lam-van-phong-2026 (đọc 2026-12-03, tin A)</li>
+<li>Giới thiệu ngắn trên trang: Hướng dẫn sử dụng các công cụ AI mới nhất cho người làm văn phòng</li>
+<li>Giảng viên: Nguyễn Hữu Đạt</li>
+<li>Giá: niêm yết 1,000,000đ -&gt; bán 649,000đ (trang ghi tiết kiệm 35%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 09/11/26; học viên đăng ký (tự công bố): 916</li>
+<li>Đối tượng (trang ghi): Nhân viên văn phòng muốn ứng dụng AI để hỗ trợ công việc hằng ngày / Người làm hành chính, nhân sự, kế toán, marketing, kinh doanh / Sinh viên hoặc người mới đi làm muốn nâng cao kỹ năng làm việc với AI / Những ai chưa có nền tảng công nghệ nhưng muốn học cách sử dụng AI hiệu quả</li>
+<li>Học được gì (trang ghi): Hiểu cách sử dụng các công cụ Generative AI như ChatGPT trong công việc / Biết cách viết prompt để tạo nội dung, email, báo cáo nhanh và hiệu quả / Ứng dụng AI để tóm tắt tài liệu, lên ý tưởng và hỗ trợ xử lý thông tin / Tăng năng suất làm việc và tiết kiệm thời gian trong các tác vụ văn phòng</li>
+<li>Gồm: Video 9h 18m giờ học Article 0 bài viết chuyên môn Material 2 tài liệu đính kèm Exam questions 5 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 10 Chương, 59 bài giảng, 9h 18m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>GIỚI THIỆU KHÓA HỌC &amp; TÀI LIỆU HỌC TẬP</strong> (3 bài giảng, 0 phút)<ul>
+<li>Giới thiệu khóa học (xem thử)</li>
+<li>Link tài liệu học tập</li>
+<li>Nhóm Zalo hỗ trợ học viên</li>
+</ul>
+</li>
+<li><strong>HIỂU VÀ VIẾT PROMPT NHƯ CHUYÊN GIA AI</strong> (9 bài giảng, 50 phút)<ul>
+<li>Link tài liệu Module</li>
+<li>AI hiểu ngôn ngữ như thế nào? [06:15] (xem thử)</li>
+<li>Thực hành với 1 câu lệnh chung chung [03:51] (xem thử)</li>
+<li>Thực hành với 1 câu lệnh rõ ràng [04:56] (xem thử)</li>
+<li>Cá nhân hóa ChatGPT theo người dùng [08:14] (xem thử)</li>
+<li>Giới thiệu mô hình R-G-C-F-A (Phần 1) [10:48] (xem thử)</li>
+<li>Giới thiệu mô hình R-G-C-F-A (Phần 2) [05:09] (xem thử)</li>
+<li>Sử dụng mô hình R-G-C-F-A xây dựng nội dung [10:53] (xem thử)</li>
+<li>Bài kiểm tra cuối Module 1</li>
+</ul>
+</li>
+<li><strong>TẠO HÌNH ẢNH, LỒNG TIẾNG, TẠO NHẠC &amp; LÀM BÁO CÁO</strong> (8 bài giảng, 55 phút)<ul>
+<li>Link tài liệu Module</li>
+<li>Tạo ảnh AI với CHATGPT &amp; GEMINI [09:13]</li>
+<li>Thực hành lồng tiếng với Vbee AI [10:31]</li>
+<li>Tạo nhạc với SUNO AI [13:20]</li>
+<li>Tạo báo cáo với CHATGPT [08:48]</li>
+<li>Tinh chỉnh báo cáo với chức năng CANVAS CHATGPT [06:25]</li>
+<li>Xuất báo cáo thành định dạng WORD [07:22]</li>
+<li>Bài kiểm tra cuối Module 2</li>
+</ul>
+</li>
+<li><strong>THIẾT KẾ TÀI LIỆU THUYẾT TRÌNH SIÊU TỐC</strong> (9 bài giảng, 44 phút)<ul>
+<li>Link tài liệu Module</li>
+<li>Nguyên tắc thiết kế slide với AI [08:12]</li>
+<li>CANVA AI - Tạo slide siêu tốc [04:12]</li>
+<li>GAMMA AI: Phần 1 - Đăng ký tài khoản [02:24]</li>
+<li>GAMMA AI: Phần 2 - Chuẩn bị dữ liệu &amp; nhập dữ liệu [05:46]</li>
+<li>GAMMA AI: Phần 3 - Thiết lập quan trọng &amp; Tạo slide [07:50]</li>
+<li>GAMMA AI: Phần 4 - Tinh chỉnh thành phần &amp; Xuất file Power Point [07:50]</li>
+<li>AGNES AI: Hướng dẫn tạo bài thuyết trình siêu tốc [08:01]</li>
+<li>Bài kiểm tra cuối Module 3</li>
+</ul>
+</li>
+<li><strong>XỬ LÝ CONTENT TOÀN DIỆN VỚI NOTEBOOKLM</strong> (9 bài giảng, 35 phút)<ul>
+<li>Link tài liệu Module</li>
+<li>Giới thiệu giao diện NOTEBOOKLM [03:17]</li>
+<li>Chức năng MINDMAP: Tạo mục lục động cho mọi tài liệu [09:32]</li>
+<li>Chức năng tạo AUDIO &amp; tạo VIDEO từ tài liệu [05:30]</li>
+<li>Chức năng REPORT: tạo báo cáo theo cách mong muốn [02:14]</li>
+<li>Chức năng FLASH CARD &amp; QUIZ: tạo câu hỏi kiểm tra [05:20]</li>
+<li>Chức năng INFOGRAPHIC, SLIDE &amp; DATA TABLE [05:36]</li>
+<li>Chia sẻ để biến NOTEBOOKLM thành Chatbot [03:45]</li>
+<li>Bài kiểm tra cuối Module 4</li>
+</ul>
+</li>
+<li><strong>XÂY DỰNG CHATBOT TÙY BIẾN CHO CÔNG VIỆC</strong> (7 bài giảng, 38 phút)<ul>
+<li>Link tài liệu Module</li>
+<li>Giới thiệu về Chatbot tùy biến [05:12]</li>
+<li>Tạo CHATBOT đơn giản: Phần 1 - Xây dựng chatbot [08:24]</li>
+<li>Tạo CHATBOT đơn giản: Phần 2 - Tinh chỉnh Chatbot &amp; Chia sẻ [05:04]</li>
+<li>Tạo CHATBOT chuyên sâu: Phần 1 - Xây dựng sơ đồ tư duy [10:02]</li>
+<li>Tạo CHATBOT chuyên sâu: Phần 2 - Thử nghiệm, cải tiến &amp; chia sẻ [10:11]</li>
+<li>Bài kiểm tra cuối Module 5</li>
+</ul>
+</li>
+<li><strong>WORKSHOP ỨNG DỤNG AI CHO MARKETING</strong> (4 bài giảng, 1 giờ 28 phút)<ul>
+<li>Link tài liệu Module</li>
+<li>Thu thập - Phân tích - Tổng hợp siêu nhanh với AI [35:16]</li>
+<li>Phân tích thị trường với AI [21:37]</li>
+<li>Tối ưu việc sáng tạo nội dung [31:28]</li>
+</ul>
+</li>
+<li><strong>WORKSHOP ỨNG DỤNG AI CHO LOGISTIC</strong> (4 bài giảng, 1 giờ 37 phút)<ul>
+<li>Link tài liệu Module</li>
+<li>Nghiên cứu thị trường Logistic [38:12]</li>
+<li>Đọc - phân tích - Tổng hợp tài liệu [31:35]</li>
+<li>Phân tích dữ liệu [27:25]</li>
+</ul>
+</li>
+<li><strong>WORKSHOP ỨNG DỤNG AI CHO HUMAN RESOURCES</strong> (6 bài giảng, 1 giờ 30 phút)<ul>
+<li>Link tài liệu Module 8</li>
+<li>Ứng dụng N8N lọc CV (Phần 1) [28:04]</li>
+<li>Ứng dụng N8N lọc CV (Phần 2) [18:25]</li>
+<li>Ứng dụng Gemini trong HR [21:09]</li>
+<li>Ứng dụng Gemini trong HR (phần 2) [12:48]</li>
+<li>Giới thiệu Chatbot tùy biến của thầy Đạt [10:18]</li>
+</ul>
+</li>
+<li><strong>CẬP NHẬT BÀI TẬP AI THEO YÊU CẦU 2026</strong> (5 bài giảng, 58 phút)<ul>
+<li>Tài liệu hướng dẫn</li>
+<li>Bài 1. Thực hành tìm kiếm thông tin với GOOGLE AI MODE [15:03]</li>
+<li>Bài 2. Tạo kế hoạch với AI Gemini [15:55]</li>
+<li>Bài 3. Tạo slide theo mẫu với Google Gemini [09:53]</li>
+<li>Bài 4. Phân tích dữ liệu siêu tốc với Gemini / Claude AI [17:12]</li>
+</ul>
+</li>
+</ol>
+<h3>7. Khóa Học Claude AI 2026: Ứng Dụng Thực Chiến Cho Dân Văn Phòng</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/lam-chu-claude-ai-2026-ung-dung-thuc-chien-cho-dan-van-phong (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên: Bạch Cảnh Kỳ</li>
+<li>Giá: niêm yết 898,500đ -&gt; bán 549,000đ (trang ghi tiết kiệm 38%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 18/11/26; học viên đăng ký (tự công bố): 901</li>
+<li>Đối tượng (trang ghi): Nhân viên văn phòng muốn dùng AI để làm việc nhanh hơn mà không cần biết lập trình / Người đã nghe về Claude AI nhưng chưa biết bắt đầu từ đâu / Ai đang dùng ChatGPT nhưng muốn thử công cụ mạnh hơn, thông minh hơn / Người thường xuyên xử lý file PDF, Excel, Word và muốn tiết kiệm ít nhất 2 giờ/ngày / Nhân viên kế toán, marketing, nhân sự muốn có trợ lý AI hiểu đúng công việc của mình / Quản lý và trưởng nhóm muốn chuẩn hóa quy trình làm việc của đội ngũ thông qua việc xây dựng, chia sẻ bộ kỹ năng tự động hóa (Claude Skills) an toàn / Nhân viên văn phòng, kế toán, và chuyên viên Data Ops thường xuyên phải xử lý lượng lớn dữ liệu thô và muốn tối ưu hóa thời gian làm báo cáo hàng ngày</li>
+<li>Học được gì (trang ghi): Sử dụng thành thạo Claude AI để xử lý email, báo cáo, file Excel ngay trong tuần đầu / Tạo Projects cá nhân — biến Claude thành trợ lý AI hiểu đúng công việc của riêng bạn / Xây dựng Claude Skills để tự động hóa tác vụ lặp lại — tạo 1 lần, dùng mãi không cần làm lại / Nghiên cứu thị trường và phân tích đối thủ nhanh hơn 10 lần so với tìm kiếm thủ công / Bảo mật dữ liệu công ty đúng cách khi làm việc với AI — tránh rủi ro rò rỉ thông tin / Dùng Claude Cowork xử lý hàng chục file cùng lúc — không cần viết code, không cần kỹ thuật</li>
+<li>Gồm: Video 4h 37m giờ học Article 0 bài viết chuyên môn Material 3 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 13 Chương, 44 bài giảng, 4h 37m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>GIỚI THIỆU TỔNG QUAN KHÓA HỌC</strong> (2 bài giảng, 1 phút)<ul>
+<li>Giới thiệu giảng viên [01:39]</li>
+<li>Tham gia cộng đồng học tập và hỗ trợ sau khóa học</li>
+</ul>
+</li>
+<li><strong>THIẾT LẬP CLAUDE AI CHO NGƯỜI MỚI</strong> (5 bài giảng, 30 phút)<ul>
+<li>Claude AI khác gì ChatGPT và Gemini? [04:39]</li>
+<li>Thiết lập tài khoản Claude và bắt đầu sử dụng [03:59]</li>
+<li>Có nên nâng cấp Claude Pro hay không? [05:06]</li>
+<li>Khám phá giao diện làm việc trên Claude [08:21]</li>
+<li>Cá nhân hóa Claude để trở thành trợ lý công việc riêng [08:15]</li>
+</ul>
+</li>
+<li><strong>HIỂU CÁCH CLAUDE SUY NGHĨ ĐỂ LÀM VIỆC HIỆU QUẢ</strong> (3 bài giảng, 19 phút)<ul>
+<li>Claude ghi nhớ thông tin như thế nào? [07:09]</li>
+<li>Token và giới hạn sử dụng cần biết [06:39]</li>
+<li>Context Window và cách tránh mất ngữ cảnh khi làm việc [05:15]</li>
+</ul>
+</li>
+<li><strong>PHẦN 4. KỸ NĂNG RA LỆNH CHO AI</strong> (3 bài giảng, 22 phút)<ul>
+<li>Những lỗi phổ biến khiến AI trả lời không đúng ý [07:02]</li>
+<li>Công thức viết Prompt dành cho dân văn phòng [08:14]</li>
+<li>Tự Xây Dựng Thư viện Prompt cho Marketing, Nhân sự, Kế toán và Quản lý [07:10]</li>
+</ul>
+</li>
+<li><strong>XỬ LÝ TÀI LIỆU VÀ DỮ LIỆU VỚI CLAUDE</strong> (4 bài giảng, 31 phút)<ul>
+<li>Nguyên tắc bảo mật dữ liệu khi làm việc với AI [09:40]</li>
+<li>Phân tích PDF, Word và Excel bằng Claude [07:07]</li>
+<li>Ứng dụng Claude xử lý dữ liệu Excel thực tế [07:42]</li>
+<li>Kết nối Email và Google Drive để tăng hiệu suất làm việc [07:19]</li>
+</ul>
+</li>
+<li><strong>NGHIÊN CỨU THÔNG TIN VÀ PHÂN TÍCH THỊ TRƯỜNG</strong> (3 bài giảng, 10 phút)<ul>
+<li>Tìm kiếm thông tin mới nhất bằng Claude [02:59]</li>
+<li>Phân tích khách hàng và đối thủ cạnh tranh bằng AI [04:29]</li>
+<li>Khai thác Deep Research để nghiên cứu chuyên sâu [03:14]</li>
+</ul>
+</li>
+<li><strong>XÂY DỰNG KHÔNG GIAN LÀM VIỆC AI RIÊNG</strong> (3 bài giảng, 23 phút)<ul>
+<li>Projects là gì và cách ứng dụng trong doanh nghiệp [06:46]</li>
+<li>Xây dựng trợ lý AI chuyên biệt cho từng công việc [11:22]</li>
+<li>Mô hình triển khai AI Project theo từng phòng ban [04:55]</li>
+</ul>
+</li>
+<li><strong>TẠO QUY TRÌNH TỰ ĐỘNG HÓA VỚI CLAUDE SKILLS</strong> (5 bài giảng, 47 phút)<ul>
+<li>Claude Skills giúp tiết kiệm thời gian như thế nào? [08:48]</li>
+<li>Tạo Skills đầu tiên cho công việc văn phòng [13:00]</li>
+<li>Chuẩn hóa slide và tài liệu doanh nghiệp bằng Skills [06:25]</li>
+<li>Thiết kế Custom Skill chuyên nghiệp từ A-Z [14:12]</li>
+<li>Quản lý và nâng cấp hệ thống Skills [05:16]</li>
+</ul>
+</li>
+<li><strong>HƯỚNG DẪN LÀM VIDEO AI VỚI CLAUDE CODE</strong> (1 bài giảng, 9 phút)<ul>
+<li>Hướng Dẫn Tạo Video Bằng AI Với Claude Code – Thực Hành Từ A–Z [09:18]</li>
+</ul>
+</li>
+<li><strong>AI AGENT THỰC CHIẾN VỚI CLAUDE COWORK</strong> (6 bài giảng, 32 phút)<ul>
+<li>AI Agent và xu hướng làm việc mới trong doanh nghiệp [03:05]</li>
+<li>Thiết lập Claude Cowork cho công việc hàng ngày [03:03]</li>
+<li>Tự động xử lý hàng loạt file Excel bằng AI Agent [07:25]</li>
+<li>Tổ chức và quản lý tài liệu thông minh với Claude Cowork [06:49]</li>
+<li>Scheduled Tasks: Lên Lịch Tự Động Hóa Công Việc Với Claude [09:10]</li>
+<li>Kết Nối Gmail, Google Drive và Chrome vào Cowork [02:52]</li>
+</ul>
+</li>
+<li><strong>ĐƯA CLAUDE AI VÀO CÔNG VIỆC HẰNG NGÀY</strong> (5 bài giảng, 30 phút)<ul>
+<li>Làm Quen Claude Extension Qua 2 Tình Huống Thực Tế [09:10]</li>
+<li>Biến Claude Thành Nhân Viên AI Của Riêng Bạn [05:29]</li>
+<li>Tích Hợp Claude Với Word &amp; Excel [01:42]</li>
+<li>Ứng Dụng Claude Phân Tích Dữ Liệu Trong Excel [05:21]</li>
+<li>Xây Dựng Nhân Viên Marketing AI Hoạt Động 24/7 [09:10]</li>
+</ul>
+</li>
+<li><strong>Claude Code – Xây Dựng Website Không Cần Viết Code</strong> (2 bài giảng, 17 phút)<ul>
+<li>Cài Đặt Node.js, Git &amp; GitHub Từ A–Z Cho Claude Code [08:56]</li>
+<li>Tạo Website Đầu Tiên Với Claude Code – Không Cần Biết Lập Trình [08:31]</li>
+</ul>
+</li>
+<li><strong>Tổng kết &amp; Quà Tặng</strong> (2 bài giảng, 0 phút)<ul>
+<li>Tổng kết [00:40]</li>
+<li>Món quà bí mật dành riêng cho bạn</li>
+<li>3 phần nữa</li>
+</ul>
+</li>
+</ol>
+<h3>8. Gemini nhập môn dành cho Doanh nghiệp</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/gemini-nhap-mon-danh-cho-doanh-nghiep (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên: Lương Minh Thanh Jovis</li>
+<li>Giá: bán Miễn phí; niêm yết không hiển thị (trang ghi tiết kiệm 100%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 16/09/26; học viên đăng ký (tự công bố): 861</li>
+<li>Đối tượng (trang ghi): Nhân sự khối văn phòng tại doanh nghiệp / Nhân sự các phòng Nhân sự, Kinh doanh, Marketing, Kế toán – Tài chính, Chăm sóc khách hàng, Hành chính – Vận hành / Quản lý muốn hiểu cách đội ngũ có thể sử dụng Gemini trong công việc hằng ngày / Người đã từng dùng ChatGPT, Gemini hoặc các công cụ AI nhưng chủ yếu mới dừng ở mức hỏi – đáp đơn giản / Doanh nghiệp muốn xây dựng mặt bằng năng lực AI nền tảng chung trước khi triển khai các chương trình AI chuyên sâu hoặc AI Agent</li>
+<li>Học được gì (trang ghi): Thiết lập và làm quen với Gemini trong hệ sinh thái Google phục vụ công việc / Biết cách cá nhân hóa Gemini để AI hiểu tốt hơn nhu cầu và bối cảnh sử dụng / Viết Prompt có cấu trúc rõ ràng, cung cấp đủ bối cảnh và yêu cầu đầu ra / Biết cách kiểm chứng, đối chiếu và đánh giá thông tin AI tạo ra, thay vì sao chép kết quả một cách máy móc / Ứng dụng Gemini ngay vào các công việc phổ biến như soạn email, viết nội dung doanh nghiệp, tóm tắt thông tin, tạo bảng, lập checklist và xây dựng FAQ / Nhận biết dữ liệu nào có thể sử dụng với AI, dữ liệu nào cần ẩn danh và dữ liệu nào không nên đưa lên AI / Làm quen với Deep Research để nghiên cứu và tổng hợp thông tin chuyên sâu hơn / Làm quen với tính năng học có hướng dẫn để tìm hiểu về thông tin và phương pháp thực hiện / Tự tạo một Gem – trợ lý AI cá nhân ở mức nhập môn và hiểu vì sao một trợ lý AI tốt cần được thiết kế bài bản / Xác định được cấp độ năng lực AI hiện tại của bản thân và lộ trình tiếp theo từ Người dùng cơ bản → Người tối ưu công việc → Người kiến tạo trợ lý AI</li>
+<li>Gồm: Video 2h 18m giờ học Article 0 bài viết chuyên môn Material 1 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 5 Chương, 17 bài giảng, 2h 18m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Chương 1 — Khởi động với Gemini trong doanh nghiệp</strong> (8 bài giảng, 1 giờ 2 phút)<ul>
+<li>Nhập môn Gemini dành cho Doanh nghiệp [03:28]</li>
+<li>Tại sao chọn hệ sinh thái Google AI và Gemini [04:55]</li>
+<li>Phân tích và so sánh các gói của hệ sinh thái Google AI [09:51]</li>
+<li>Tài liệu thực hành khóa học</li>
+<li>Giải thích dễ hiểu về AI - Gen AI _ AI Agent [10:06]</li>
+<li>Lấy ví dụ về AI - Gen AI - AI Agent [16:07]</li>
+<li>Thiết lập Gemini và kết nối hệ sinh thái Google [07:01]</li>
+<li>An toàn thông tin và một số cách để bảo mật dữ liệu nội bộ [11:07]</li>
+</ul>
+</li>
+<li><strong>Chương 2 — Giao việc đúng cho Gemini</strong> (3 bài giảng, 27 phút)<ul>
+<li>Cá nhân hóa Gemini cho công việc của bạn [10:48]</li>
+<li>Cấu trúc một Prompt hiệu quả và thực chiến với bài toán thực tế [12:03]</li>
+<li>Hoàn thiện bài tập thực chiến [04:37]</li>
+</ul>
+</li>
+<li><strong>Chương 3 — 5 việc có thể làm ngay với Gemini</strong> (3 bài giảng, 24 phút)<ul>
+<li>Kiểm tra email quan trọng và tóm tắt tài liệu dài [04:26]</li>
+<li>Viết lại nội dung theo văn phong doanh nghiệp [06:29]</li>
+<li>Bí mật 95% người dùng bỏ qua với tính năng tự học cùng Gemini [13:45]</li>
+</ul>
+</li>
+<li><strong>Chương 4 — Thử sức với sức mạnh nâng cao của Gemini</strong> (2 bài giảng, 22 phút)<ul>
+<li>Deep Research: khi nào nên dùng? [12:14]</li>
+<li>Bắt đầu xây dựng trợ lý xử lý dữ liệu [10:13]</li>
+</ul>
+</li>
+<li><strong>Chương 6 — Tổng kết và lộ trình tiếp theo</strong> (1 bài giảng, 1 phút)<ul>
+<li>Tổng kết: [01:29]</li>
+</ul>
+</li>
+</ol>
+<h3>9. Copilot Pro Office: Tăng tốc và tối ưu công việc văn phòng với AI</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/copilot-pro-office-tang-toc-cong-viec-voi-ai (đọc 2026-12-03, tin A)</li>
+<li>Giới thiệu ngắn trên trang: AI cho văn phòng: Ứng dụng Copilot Pro trên Excel, PowerPoint, Word Khóa học giúp bạn thành thạo Copilot Pro trên Excel, Word, PowerPoint để tăng tốc công việc, tạo báo cáo, thuyết trình và soạn thảo chuyên nghiệp chỉ trong vài cú nhấp chuột.</li>
+<li>Giảng viên: Trung Trần</li>
+<li>Giá: niêm yết 599,000đ -&gt; bán 499,000đ (trang ghi tiết kiệm 16%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 26/07/25; học viên đăng ký (tự công bố): 733</li>
+<li>Đối tượng (trang ghi): Nhân viên văn phòng muốn nâng cao hiệu suất công việc bằng công cụ AI hiện đại / Quản lý, trưởng nhóm cần tối ưu hóa báo cáo, thuyết trình và tài liệu nhanh chóng, chuyên nghiệp hơn / Người mới tiếp cận Copilot Pro hoặc Microsoft 365 AI, muốn học từ cơ bản đến ứng dụng thực tiễn / Người bận rộn cần tiết kiệm thời gian soạn thảo văn bản, làm slide và xử lý dữ liệu trên Excel</li>
+<li>Học được gì (trang ghi): Hiểu rõ cách hoạt động của Copilot Pro trong Excel, Word và PowerPoint – không cần kiến thức lập trình / Thực hành các tình huống thực tế như tạo báo cáo nhanh, tóm tắt tài liệu, phân tích dữ liệu và thiết kế slide chuyên nghiệp chỉ với vài câu lệnh / Nắm được cách viết prompt hiệu quả, giúp AI hiểu đúng và hỗ trợ tối ưu công việc / Tăng tốc công việc hằng ngày, tiết kiệm hàng giờ mỗi tuần với các thao tác tự động và gợi ý thông minh / Cập nhật tư duy làm việc mới thời AI – nhanh, chính xác và chuyên nghiệp hơn / File bài tập &amp; tài nguyên thực hành để ứng dụng ngay sau mỗi bài học</li>
+<li>Gồm: Video 0h 48m giờ học Article 0 bài viết chuyên môn Material 3 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 4 Chương, 25 bài giảng, 0h 48m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Giới thiệu khóa học Copilot Pro</strong> (3 bài giảng, 7 phút)<ul>
+<li>Giới thiệu về khóa học và các nội dung chính sẽ học [01:06] (xem thử)</li>
+<li>Lưu ý khi tham gia khóa học [01:14] (xem thử)</li>
+<li>Hướng dẫn đăng ký Copilot Pro [05:26]</li>
+</ul>
+</li>
+<li><strong>Ứng dụng Copilot trên Word</strong> (8 bài giảng, 24 phút)<ul>
+<li>Giới thiệu ứng dụng Copilot trên Word [01:41] (xem thử)</li>
+<li>Tạo bài viết mới trên Word bằng AI [04:02]</li>
+<li>Tóm tắt văn bản có sẵn trên Word bằng Copilot [04:55]</li>
+<li>Chuyển văn bảng dạng text thành dạng bảng [01:51]</li>
+<li>Tạo hình ảnh minh họa bằng AI [01:59]</li>
+<li>Dịch văn bản tự động trên Word bằng AI [03:31]</li>
+<li>Sử dụng thư viện prompt có sẵn trên Copilot [04:56]</li>
+<li>Tổng kết bài học ứng dụng Copilot trên Word [01:24]</li>
+</ul>
+</li>
+<li><strong>Ứng dụng Copilot trên Excel</strong> (8 bài giảng, 9 phút)<ul>
+<li>Giới thiệu Copilot ứng dụng trên Excel [02:01] (xem thử)</li>
+<li>Định dạng bảng và đếm số lượng giá trị [01:18]</li>
+<li>Tạo Pivot table bằng AI [01:22]</li>
+<li>Tạo biểu đồ cột bằng AI [00:59]</li>
+<li>Tạo cột mới kèm công thức tính toán bằng AI [00:40]</li>
+<li>Ghép nhiều cột bằng AI [01:02]</li>
+<li>Tạo biểu đồ tròn bằng AI [00:49]</li>
+<li>Tổng kết bài học ứng dụng Copilot trên Excel [00:59]</li>
+</ul>
+</li>
+<li><strong>Ứng dụng Copilot trên PowerPoint</strong> (6 bài giảng, 7 phút)<ul>
+<li>Giới thiệu về Copilot trên PowerPoint [00:40] (xem thử)</li>
+<li>Tự động tạo bài thuyết trình mới bằng AI [02:29]</li>
+<li>Tóm tắt nội dung bài thuyết trình đã có sẵn [00:50]</li>
+<li>Thêm slide mới cho bài thuyết trình bằng AI [01:20]</li>
+<li>Lưu ý để xem bài giảng hiệu quả [00:39]</li>
+<li>Tóm tắt bài học và gợi ý sử dụng thư viện Prompt [01:21]</li>
+</ul>
+</li>
+</ol>
+<h3>10. Tuyệt đỉnh ứng dụng NotebookLM từ Zero to Hero (tặng trọn bộ Ebook kèm khóa)</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/tuyet-dinh-ung-dung-notebooklm-tu-zero-to-hero-khoa-hoc-mien-phi-tang-tron-bo-ebook (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên: Lương Minh Thanh Jovis</li>
+<li>Giá: bán 499,000đ; niêm yết không hiển thị (trang ghi tiết kiệm 100%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 10/11/26; học viên đăng ký (tự công bố): 721</li>
+<li>Đối tượng (trang ghi): Người đi làm và quản lý muốn dùng AI để đọc, tóm tắt và khai thác tài liệu, báo cáo / Marketer và người làm nội dung cần nghiên cứu nhanh và biến tài liệu thành sản phẩm / Giảng viên, sinh viên và người nghiên cứu làm việc nhiều với giáo trình, tài liệu / Chủ doanh nghiệp nhỏ và freelancer muốn dựng trợ lý tri thức từ tài liệu của mình</li>
+<li>Học được gì (trang ghi): Hiểu NotebookLM là gì, khác gì ChatGPT hay Gemini thường và khi nào nên dùng / Tạo notebook và nạp nguồn từ PDF, Google Docs, trang web và video YouTube / Hỏi đáp trực tiếp với tài liệu và đọc câu trả lời luôn kèm trích dẫn nguồn / Tạo nhanh bản tóm tắt, FAQ, study guide và briefing từ hàng trăm trang tài liệu / Tạo Audio Overview, bản podcast tự động từ chính tài liệu của bạn</li>
+<li>Gồm: Video 7h 07m giờ học Article 0 bài viết chuyên môn Material 12 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 8 Chương, 66 bài giảng, 7h 07m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Chương 1: Giới thiệu chương trình và tham gia nhóm cộng đồng</strong> (4 bài giảng, 3 phút)<ul>
+<li>Giới thiệu chương trình đầy tâm huyết [03:13] (xem thử)</li>
+<li>Quà tặng sách Ebook version 01: Cẩm nang NotebookLM từ Zero tới Hero</li>
+<li>Quà tặng sách Ebook Version 02: Cẩm nang NotebookLM thực chiến 24 case study</li>
+<li>Tham gia cộng đồng cùng ứng dụng NotebookLM và hệ sinh thái Google AI</li>
+</ul>
+</li>
+<li><strong>Chương 2: Để ứng dụng NotebookLM hiệu quả</strong> (11 bài giảng, 58 phút)<ul>
+<li>Thông điệp của toàn khóa học [07:30]</li>
+<li>Giao diện Notebook có thể thay đổi nhưng tư duy không đổi [03:09] (xem thử)</li>
+<li>Truy cập và thiết đặt để sử dụng NotebookLM hiệu quả [06:33] (xem thử)</li>
+<li>Tư duy IPO và giao diện 3 vùng Nguồn, Chat, Studio [07:45] (xem thử)</li>
+<li>Bắt đầu nghiên cứu chủ đề về Human Skills với NotebookLM [07:00] (xem thử)</li>
+<li>NotebookLM cho phép đọc những loại tài liệu nào? [04:35] (xem thử)</li>
+<li>Vì sao NotebookLM hoạt động khác với ChatGPT, Gemini... [07:43] (xem thử)</li>
+<li>Phân loại và gắn nhãn, chọn lọc tài liệu [03:24] (xem thử)</li>
+<li>Truy xuất ngược về nguồn tài liệu gốc [01:13] (xem thử)</li>
+<li>Lưu vào ghi chú và thực hành tư duy Loop theo IPO [01:54] (xem thử)</li>
+<li>Thực hành tra cứu và nghiên cứu thông tin [08:03]</li>
+</ul>
+</li>
+<li><strong>Chương 3: Nâng cao: Biến NotebookLM thành chuyên gia</strong> (13 bài giảng, 1 giờ 18 phút)<ul>
+<li>Tại sao phải huấn luyện NotebookLM? [01:41]</li>
+<li>Phân tích System Prompt: biến NotebookLM thành chuyên gia tra cứu [10:46]</li>
+<li>Cách viết và chuyển hóa 1 System Promp 9 yếu tố nâng cao [19:35]</li>
+<li>Khai thác chuyên sâu NotebookLM [04:40]</li>
+<li>Làm chủ Output (1): Thiết kế Slide chuyên nghiệp [02:41]</li>
+<li>HOT - Quà tặng độc quyền: Website cung cấp và tự thiết kế Prompt cho NotebookLM [06:28]</li>
+<li>Làm thế nào để tự tay tạo Style cho Slide Prompt của riêng bạn [03:32]</li>
+<li>Thành quả Slide chuyên nghiệp của bạn [02:01]</li>
+<li>Bí quyết chỉnh sửa Slide trên NotebookLM [03:51]</li>
+<li>Bí quyết chỉnh sửa Slide chuyên nghiệp với Canva AI [06:12]</li>
+<li>Làm chủ Output (2): Sơ đồ tư duy nâng cao [03:30]</li>
+<li>Làm chủ Output (3): Tạo Flashcard để nhắc nhớ và khai thác sâu thông tin [05:09]</li>
+<li>Tư duy ôn tập và củng cố theo phương pháp RECALL - APPLY - CREATE [07:57]</li>
+</ul>
+</li>
+<li><strong>Chương 4: Thực chiến: Tra cứu văn bản pháp lý và soạn văn bản chuẩn NĐ30/CP</strong> (8 bài giảng, 1 giờ 5 phút)<ul>
+<li>Tài liệu thực hành chương học</li>
+<li>Trợ lý NotebookLM trực tiếp trên Gemini [08:57]</li>
+<li>Phân tích trợ lý Notebook tra cứu văn bản pháp lý [09:17]</li>
+<li>Phân tích bộ hồ sơ thầu của công ty [05:58]</li>
+<li>Thực hành tra cứu chuyên sâu [22:27]</li>
+<li>Thấu hiểu về Skill [05:41]</li>
+<li>Quà tặng Plugin kèm Skill trên Claude để chuẩn hóa văn bản [04:07]</li>
+<li>Hoàn thiện chuẩn hóa văn bản theo NĐ30/CP [08:56]</li>
+</ul>
+</li>
+<li><strong>Chương 5: Tự động hóa công việc với NotebookLM + Gemini + Google App Script</strong> (6 bài giảng, 48 phút)<ul>
+<li>Bộ 3 sức mạnh Gemini Notebook + Gemini + Google App Script [04:06]</li>
+<li>Tạo nguồn và huấn luyện trợ lý pháp lý chuyên sâu [05:36]</li>
+<li>Tạo câu hỏi trắc nghiệm về Luật [11:24]</li>
+<li>Bí quyết Vibe coding tạo App Script [12:59]</li>
+<li>Tạo Form trắc nghiệm tự động hóa 100% [12:12]</li>
+<li>Sửa nhanh nếu xảy ra lỗi code [01:52]</li>
+</ul>
+</li>
+<li><strong>Chương 6: Siêu trợ lý với Gemini Notebook kết nối Antigravity</strong> (10 bài giảng, 1 giờ 33 phút)<ul>
+<li>Siêu trợ lý NotebookLM với Antigravity để khai thác tri thức [06:25]</li>
+<li>Cài đặt Antigravity IDE và môi trường để làm việc hiệu quả [16:39]</li>
+<li>Thấu hiểu về MCP [04:28]</li>
+<li>Tìm hiểu về Github và Repo [04:43]</li>
+<li>Nghiên cứu Repo và lập kế hoạch hành động [09:48]</li>
+<li>Thực thi kết nối Antigravity với Notebook và kiểm tra kết nối [21:16]</li>
+<li>Áp dụng skill trên Antigravity để tạo nguồn và hỏi đáp [09:39]</li>
+<li>Soạn và chuẩn hóa văn bản trực tiếp trên Antigravity [03:18]</li>
+<li>Cài Plugin và chuẩn hóa văn bản biên bản họp [07:19]</li>
+<li>Chuyển hóa các sản phẩm từ Studio trên Antigravity [10:08]</li>
+</ul>
+</li>
+<li><strong>Chương 7: Quà tặng Bonus 100 câu lệnh chuyên sâu theo ngành nghề trên NotebookLM</strong> (1 bài giảng, 0 phút)<ul>
+<li>Nhận bộ 100 câu lệnh chuyên sâu cho NotebookLM (4 nhóm)</li>
+</ul>
+</li>
+<li><strong>Chương 8: HOT - Siêu trợ lý Claude kết nối với Gemini Notebook</strong> (13 bài giảng, 1 giờ 20 phút)<ul>
+<li>Tại sao lại là Claude + Gemini Notebook? [02:39]</li>
+<li>Tài tài liệu và bộ quà tặng gần 40 Skill chuyên sâu [08:13]</li>
+<li>Hướng dẫn thiết lập Claude từ A-Z để sẵn sàng điều khiển Notebook [12:15]</li>
+<li>HOT - Tải Skill điều khiển Gemini Notebook lên Claude [05:06]</li>
+<li>Bắt đầu điều khiển Notebook bằng Claude và quản lý sổ Gemini Notebook [13:08]</li>
+<li>Giới thiệu về tính năng Dispatch điều khiển từ xa của Claude [03:59]</li>
+<li>Cùng soi kết quả trả về sau khi điều khiển Gemini Notebook [02:23]</li>
+<li>Thực chiến trên bài toán thực tế của công ty Vân Phong phần 1 [06:26]</li>
+<li>Lưu ý khi nhờ Claude upload tài liệu lên [02:44]</li>
+<li>Thực chiến trên bài toán thực tế của công ty Vân Phong phần 2 [07:01]</li>
+<li>Phân tích hợp đồng và soạn công văn gửi nhà cung cấp Phúc An [07:55]</li>
+<li>Soạn và chuẩn hóa hợp đồng đối ứng với skill dịch song ngữ [05:49]</li>
+<li>Kiểm tra kết quả hợp đồng song ngữ và tổng kết [02:46]</li>
+</ul>
+</li>
+</ol>
+<h3>11. AI Mastery: Ứng dụng công cụ đột phá để tối ưu công việc hằng ngày</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/ai-mastery-cong-cu-dot-pha-cho-cong-viec-hang-ngay (đọc 2026-12-03, tin A)</li>
+<li>Giới thiệu ngắn trên trang: Tuyệt đỉnh ứng dụng AI cho công việc thực tế tại Doanh nghiệp Khóa học "Tuyệt đỉnh ứng dụng AI cho công việc thực tế tại Doanh nghiệp" là chương trình ứng dụng hệ thống AIxThanh PROMPT – một Framework được giảng viên nghiên cứu và thiết kế để giúp bạn đặt câu lệnh - viết Prompt thông minh, có cấu tr</li>
+<li>Giảng viên: Lương Minh Thanh Jovis</li>
+<li>Giá: niêm yết 1,099,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 45%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 10/10/25; học viên đăng ký (tự công bố): 695</li>
+<li>Đối tượng (trang ghi): Nhân viên văn phòng muốn tăng năng suất làm việc nhờ ứng dụng AI / Chuyên viên marketing, nhân sự, tài chính… cần tối ưu hóa công việc hằng ngày bằng các kỹ thuật Prompt / Người quản lý, leader muốn khai thác tiềm năng của AI để hỗ trợ ra quyết định và giao tiếp với phòng ban / Người mới bắt đầu khám phá AI nhưng chưa biết bắt đầu từ đâu / Người làm công tác đào tạo, giáo viên muốn xây dựng chương trình chuyên sâu hơn</li>
+<li>Học được gì (trang ghi): Hiểu rõ cấu trúc và nguyên tắc xây dựng Prompt, cách tương tác với mô hình AI hiệu quả cho các tác vụ công việc thực tế / Ứng dụng hệ thống Prompt mà giảng viên đã nghiên cứu để ứng dụng triển khai công việc hiệu quả / Tự xây dựng được thư viện Prompt cá nhân để tối ưu và tái sử dụng trong giải quyết các tình huống cụ thể: viết email, phân tích dữ liệu, lập kế hoạch, / Đạt được cấp độ 4: Kỹ sư Prompt sau chương trình đào tạo / Biết cách phân loại và ứng dụng các kỹ thuật Prompt từ căn bản tới nâng cao như: Chain of Thought, SC, RCoT, ToT,</li>
+<li>Gồm: Video 17h 59m giờ học Article 0 bài viết chuyên môn Material 33 tài liệu đính kèm Exam questions 1 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 9 Chương, 88 bài giảng, 17h 59m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Xây dựng Mindset về AI (bắt buộc cần học và không được bỏ)</strong> (15 bài giảng, 1 giờ 33 phút)<ul>
+<li>Thông tin về giảng viên [04:49]</li>
+<li>Giới thiệu 1 khóa học đầy tâm huyết [03:16] (xem thử)</li>
+<li>Tham gia nhóm học tập AI chuyên sâu</li>
+<li>Những con số biết nói [07:17]</li>
+<li>Tư duy "AI FIRST" và nguyên tắc 30% [06:25]</li>
+<li>Giải thích dễ hiểu về AI/GenAI/AI Agent [12:04]</li>
+<li>HOT - Ví dụ thực hành ứng dụng AI/GenAI/AI Agent [12:22]</li>
+<li>Thấu hiểu mô hình LLM và 4 thách thức khi ứng dụng [04:18]</li>
+<li>Thấu hiểu về TOKEN và cách khai thác [06:03]</li>
+<li>AI không làm được gì? [07:21]</li>
+<li>Kiểm tra các luồng công việc có thể ứng dụng AI [08:09]</li>
+<li>Cán bộ nhân viên Doanh nghiệp cần lưu ý gì khi ứng dụng AI vào công việc [12:46] (xem thử)</li>
+<li>Chúng ta nên dùng bao nhiêu công cụ AI? [03:35]</li>
+<li>Những công cụ AI nào sẽ ứng dụng trong chương trình này [03:29]</li>
+<li>Chúng ta là kỵ sỹ cưỡi rồng [01:53]</li>
+</ul>
+</li>
+<li><strong>Hệ thống AIxThanh Prompt Framework</strong> (6 bài giảng, 44 phút)<ul>
+<li>Workflow không bao giờ quên để ứng dụng AI [03:30] (xem thử)</li>
+<li>Lựa chọn công cụ nền tảng để ứng dụng vào công việc [04:59]</li>
+<li>Thiết lập quan trọng cho AI [07:35] (xem thử)</li>
+<li>Làm thế nào để cá nhân hóa AI [02:21] (xem thử)</li>
+<li>Bí quyết cá nhân hóa trợ lý ảo AI [13:29]</li>
+<li>Tư duy tương tác với AI và hệ thống PROMPT FRAMEWORK [12:11]</li>
+</ul>
+</li>
+<li><strong>Thực hành viết Prompt gợi mở theo tình huống công việc</strong> (7 bài giảng, 1 giờ 17 phút)<ul>
+<li>Kỹ thuật gợi mở: đặt câu lệnh tò mò [04:37]</li>
+<li>Thực hành với case study trong Marketing [10:15]</li>
+<li>Thực hành với ví dụ trong quản trị [08:11]</li>
+<li>Thực hành với case study trong hành chính nhân sự [09:36]</li>
+<li>Soạn thảo các văn bản và chuyển đổi HTML giữ đúng định dạng [20:20]</li>
+<li>Chuyển đổi hàng loạt File Word sang PDF bằng mã VBA + AI [08:05]</li>
+<li>Tách Sheet, gộp sheet thành 1 hoặc nhiều File PDF bằng VBA + AI [16:55]</li>
+</ul>
+</li>
+<li><strong>Thực hành Prompt tối ưu theo tình huống công việc</strong> (25 bài giảng, 5 giờ 56 phút)<ul>
+<li>Tìm hiểu về Memory của AI [09:39]</li>
+<li>Kỹ thuật Prompt tối ưu nội dung: ACTUAL [01:17]</li>
+<li>Lưu hệ thống Prompt tối ưu nội dung vào bộ nhớ dài hạn [10:41]</li>
+<li>Thực hành viết bài phát biểu với ACTUAL [09:13]</li>
+<li>Thực hành viết bài truyền thông theo AIDA và ACTUAL [11:42]</li>
+<li>Sử dụng shortcut hệ thống tối ưu câu lệnh [05:09] (xem thử)</li>
+<li>Thực hành lưu và áp dụng hệ thống Shortcut Prompt [14:42]</li>
+<li>Thực hành tìm kiếm và nghiên cứu thông tin thời gian thực [08:28]</li>
+<li>Thực hành nghiên cứu cho phòng L&amp;D với PROMPT ACQUIRE [23:43]</li>
+<li>Kiểm tra dẫn nguồn và hoàn thành chuyển báo cáo thành Slide [13:35]</li>
+<li>Tìm hiểu công cụ AI tìm kiếm và dẫn nguồn chuyên sâu [08:21]</li>
+<li>Thiết lập quan trọng cần thực hiện trên Perplexity [08:34]</li>
+<li>Tạo Space trong Perplexity và ứng dụng PROMPT ACQUIRE [23:48]</li>
+<li>Kiểm tra dẫn nguồn và thông tin báo cáo trên Perplexity [13:42]</li>
+<li>Chuẩn bị Slide báo cáo chuyên nghiệp với AI [07:34]</li>
+<li>Thiết lập Theme thương hiệu với Gamma AI [18:16]</li>
+<li>Tạo Slide báo cáo chuyên nghiệp với Gamma AI [16:36]</li>
+<li>Hoàn thành Slide + tư duy thiết kế chuyên nghiệp [32:19]</li>
+<li>Update - Trọn bộ thiết kế với nhận diện Doanh nghiệp [30:02]</li>
+<li>Tạo infographic chuyên nghiệp với Napkin AI [31:05]</li>
+<li>Tìm hiểu về AI NotebookLM [05:05] (xem thử)</li>
+<li>Tóm tắt, trích xuất thông tin chuyên sâu cùng NotebookLM [26:25]</li>
+<li>Tạo Mindmap trực quan thông tin với NotebookLM [05:44]</li>
+<li>Tạo Podcast chuyên sâu giúp trò chuyện giúp nắm bắt thông tin dễ hiểu dễ nhớ [08:25]</li>
+<li>Chuyển đổi Audio Podcast thành Script kịch bản [12:13]</li>
+</ul>
+</li>
+<li><strong>Cá nhân hóa Gemini và phân tích dữ liệu chuyên sâu</strong> (6 bài giảng, 1 giờ 20 phút)<ul>
+<li>Tối ưu và cá nhân hóa trợ lý Gemini [12:10]</li>
+<li>Làm việc sâu với hệ sinh thái của Google [13:44]</li>
+<li>Tìm hiểu về 4 nhóm phân tích chính trong Data Analytics để giải quyết các bài toán công việc [11:59]</li>
+<li>Kỹ thuật Prompt ANALYTICA phân tích dữ liệu chuyên nghiệp [10:06]</li>
+<li>Thực hành phân tích dữ liệu Doanh thu các năm với ANALYTICA [10:56]</li>
+<li>Thực hành tư duy phản biện và kiểm tra chéo mô hình [21:28]</li>
+</ul>
+</li>
+<li><strong>Thực hành Prompt giải quyết vấn đề thực tế</strong> (11 bài giảng, 2 giờ 39 phút)<ul>
+<li>Giới thiệu kỹ thuật Prompt tư duy sâu: CoT, GoT, RCoT, ToT, SC [02:33] (xem thử)</li>
+<li>Tìm hiểu sâu về kỹ thuật Prompt theo CoT [12:49]</li>
+<li>Giải quyết bài toán chiến dịch Marketing bằng kỹ thuật CoT [16:05]</li>
+<li>Tìm hiểu sâu về kỹ thuật Prompt theo GoT [09:29]</li>
+<li>Giải quyết bài toán phức tạp về Sales với GoT [08:28]</li>
+<li>Tìm hiểu chuyên sâu về kỹ thuật Prompt theo RCoT [15:39]</li>
+<li>Thực hành giải quyết bài toán với RCoT [31:53]</li>
+<li>Tìm hiểu chuyên sâu về kỹ thuật Prompt theo ToT [07:07]</li>
+<li>Thực hành giải quyết bài toán với ToT [33:11]</li>
+<li>Tìm hiểu phương pháp SC [12:05]</li>
+<li>So sánh và đối chiếu 5 phương pháp đặt câu lệnh nâng cao [09:54]</li>
+</ul>
+</li>
+<li><strong>Thực hành tạo và quản lý các trợ lý ảo thông minh</strong> (10 bài giảng, 2 giờ 22 phút)<ul>
+<li>Trợ lý ảo AI thực chất là gì? (bản chất) [17:47] (xem thử)</li>
+<li>Tạo trợ lý ảo miễn phí kèm case study Doanh nghiệp thực tế [11:09]</li>
+<li>Hiểu rõ ràng về cách xây dựng 1 trợ lý ảo [06:50]</li>
+<li>HOT - 08 yếu tố hiệu quả ngay khi xây dựng để chỉ dẫn cho trợ lý ảo [12:36]</li>
+<li>HOT - Phân tích chi tiết 08 nội dung chỉ dẫn [11:43]</li>
+<li>HOT - Làm quen với định dạng MARKDOWN, YAML [08:40]</li>
+<li>HOT - Thực hành xây dựng trợ lý ảo [25:14]</li>
+<li>HOT - Bí quyết xây dựng cơ sở tri thức cho trợ lý ảo [34:47]</li>
+<li>HOT - Bí quyết huấn luyện trợ lý ảo để trở nên thông minh hơn [09:21]</li>
+<li>HOT - Lưu ý khi tạo trợ lý ảo trên ChatGPT Plus [04:29]</li>
+</ul>
+</li>
+<li><strong>Thực hành tạo sáng tạo ấn phẩm chuyên nghiệp với AI</strong> (7 bài giảng, 2 giờ 0 phút)<ul>
+<li>Giới thiệu ấn phẩm hình ảnh/poster truyền thông ứng dụng AI [06:50] (xem thử)</li>
+<li>Phân tích sản phẩm mà chúng ta sẽ tạo ra [02:46]</li>
+<li>Quy trình 05 bước thực hiện chuyên nghiệp [04:53]</li>
+<li>Thực hành Prompt và tạo hình ảnh truyện tranh [27:39]</li>
+<li>Sửa lỗi trong khung truyện tranh [02:31]</li>
+<li>HOT - Bí quyết chỉnh sửa ấn phẩm chuyên nghiệp trên Canva (phần 1) [31:05]</li>
+<li>HOT - Bí quyết chỉnh sửa và hoàn thiện ấn phẩm chuyên nghiệp (phần 2) [44:24]</li>
+</ul>
+</li>
+<li><strong>Tổng kết khóa học</strong> (2 bài giảng, 4 phút)<ul>
+<li>Chúng ta đã học được gì sau khóa học - Đôi lời gửi gắm học viên [04:45]</li>
+<li>Kiểm tra tổng kết khóa học</li>
+</ul>
+</li>
+</ol>
+<h3>12. Tuyệt đỉnh AI Agent và Vibe Coding vào công việc thực tiễn</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/tuyet-dinh-ai-agent-ung-dung-ai-agent-vao-cong-viec-thuc-tien (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên: Lương Minh Thanh Jovis</li>
+<li>Giá: niêm yết 999,000đ -&gt; bán 699,000đ (trang ghi tiết kiệm 30%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 14/08/26; học viên đăng ký (tự công bố): 531</li>
+<li>Đối tượng (trang ghi): Máy tính Windows 10/11 hoặc macOS (RAM từ 8GB), có kết nối Internet / Nhân viên văn phòng, CEO/ HR / Hành chính, Sales / Marketing, Kế toán / Tài chính, Giảng viên / Trainer, Quản lý / Team Lead, Freelancer / Biết sử dụng máy tính cơ bản và Google Sheets ở mức cơ bản / Đã từng dùng AI như ChatGPT, Gemini, hoặc Claude ở mức cơ bản / KHÔNG cần biết lập trình — khóa học dạy từ zero bằng Vibe Coding</li>
+<li>Học được gì (trang ghi): Hiểu rõ AI Agent là gì, phân biệt với AI Chatbot, nắm vững mô hình ReAct / Thành thạo kỹ năng giao việc cho AI Agent theo case thực tế / Thành thạo kỹ năng viết Skill chuyên nghiệp cho Agent / Thành thạo kỹ thiết kế khung kiến trúc cho AI Agent / Tự build Agent nhắc việc tự động: email, Calendar, follow-up thông minh, chạy 24/7 / Thành thạo Vibe Coding: build web app hoàn chỉnh bằng AI, không cần biết lập trình / Thành thạo 3 nền tảng AI: Google Antigravity, Claude, Codex</li>
+<li>Gồm: Video 6h 23m giờ học Article 0 bài viết chuyên môn Material 5 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 5 Chương, 53 bài giảng, 6h 23m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Chương 1: Hiểu đúng AI Agent &amp; Cài đặt bộ công cụ</strong> (12 bài giảng, 1 giờ 2 phút)<ul>
+<li>Giới thiệu khóa học [02:01] (xem thử)</li>
+<li>Tham gia cộng đồng cùng học tập AI Agent ngay</li>
+<li>Demo một số sản phẩm Output [05:14] (xem thử)</li>
+<li>Giải thích về AI Agent và phân biệt với Chatbot AI [06:59]</li>
+<li>Giải thích dễ hiểu về Vibe Coding [03:25]</li>
+<li>Top 03 nền tảng ứng dụng AI Agent và Vibe Coding [01:55]</li>
+<li>Cài đặt Google Antigravity và lưu ý quan trọng [06:06] (xem thử)</li>
+<li>Cài đặt nhanh Antigravity và code Python [02:37]</li>
+<li>Cài đặt Claude Coword và Claude Code [03:05]</li>
+<li>Hướng dẫn chi tiết cài đặt Claude Desktop và lưu ý [08:25]</li>
+<li>Cài đặt Codex Open AI và lưu ý [06:23]</li>
+<li>Lý do cần nâng cấp lên các AI Pro - Ví dụ Google AI Pro [16:17]</li>
+</ul>
+</li>
+<li><strong>Chương 2: Giải thích chi tiết, tùy chỉnh và cài các đặt để sẵn sàng ứng dụng</strong> (11 bài giảng, 1 giờ 22 phút)<ul>
+<li>Tài liệu thực hành chương 02</li>
+<li>Tại sao phải cá nhân hóa và thiết lập Rule trên AI Agent? [05:07]</li>
+<li>Tùy chỉnh cá nhân hóa Claude [09:59]</li>
+<li>Giải thích về cấu trúc của 1 AI Agent trên máy tính của bạn [08:13] (xem thử)</li>
+<li>Thiết lập Global Rule để huấn luyện cho Claude Co-work [10:01]</li>
+<li>Thiết lập Rule trong Codex và Antigravity [08:58]</li>
+<li>Phân biệt Rule Global và Rule Workspace [04:25]</li>
+<li>Cài đặt Claude và kết nối với các Connector, Plugin [09:40]</li>
+<li>Hoàn thiện cài đặt Claude [10:44]</li>
+<li>Hoàn thiện cài đặt 1 số Plugin để sẵn sàng ứng dụng Codex [08:48]</li>
+<li>Cài đặt 1 số Extension để sẵn sàng ứng dụng Antigravity [06:57] (xem thử)</li>
+</ul>
+</li>
+<li><strong>Chương 3: Trợ lý văn phòng số tự động hóa dành riêng cho bạn</strong> (25 bài giảng, 2 giờ 21 phút)<ul>
+<li>Tài liệu thực hành chương 3</li>
+<li>Dọn "ổ chuột" Downloads trong 10 phút [08:29] (xem thử)</li>
+<li>Giao việc cho AI Agent theo khung IPO [08:27] (xem thử)</li>
+<li>Từ kế hoạch tới thực thi thành công [07:22] (xem thử)</li>
+<li>Kỹ năng đóng gói quy trình, kinh nghiệm thành Skill [07:42]</li>
+<li>Áp dụng Skill trong bài toán thực tế [07:57]</li>
+<li>Ứng dụng AI Agent để làm việc với dữ liệu [07:01]</li>
+<li>Lập kế hoạch làm sạch cả 5 báo cáo trong 1 lần hỏi [08:11]</li>
+<li>Một số lưu ý khi ứng dụng AI Agent [04:14]</li>
+<li>Kiểm tra kế hoạch trước khi thực thi làm sạch và phân tích dữ liệu [04:04]</li>
+<li>Có nên chạy song song nhiều Project hay không? [02:46]</li>
+<li>Kiểm tra kết quả làm sạch các File dữ liệu [06:37]</li>
+<li>Ghi nhớ nguyên tắc làm việc với dữ liệu qua Benchmark [02:13]</li>
+<li>Đo lường tần suất sử dụng trên Claude [01:58]</li>
+<li>Kiểm tra kết quả sau phân tích dữ liệu [02:38]</li>
+<li>Giao việc cho AI Agent để tạo biểu đồ trực quan [03:13]</li>
+<li>Kiểm tra chất lượng của các biểu đồ đã tạo [05:21]</li>
+<li>Thực hành tương tự trên Antigravity và Codex [06:15]</li>
+<li>Tự tay tạo Skill soạn nội dung chuyên nghiệp theo ngành nghề công việc [17:51]</li>
+<li>Thực hành soạn nội dung thực tế với skill viet-ky-thuat [08:37]</li>
+<li>Thấu hiểu về Plug-in và lưu ý [04:17]</li>
+<li>Kiểm tra kết quả soạn thảo chuyên nghiệp [03:38]</li>
+<li>Cài Plug-in chuẩn hóa và thực chiến chuẩn hóa văn bản thực tế [03:38]</li>
+<li>Nối Agent với thế giới ngoài: MCP và Connector [05:11]</li>
+<li>Trợ lý Calendar tự động: Đặt lịch và chuẩn bị tài liệu tự động [03:46]</li>
+</ul>
+</li>
+<li><strong>Chương 4: Build App quản lý tuyển dụng hoàn chỉnh</strong> (5 bài giảng, 1 giờ 36 phút)<ul>
+<li>Giới thiệu nội dung học phần Vibe Coding và Tool [07:08]</li>
+<li>Demo thực chiến Web App hỗ trợ tuyển dụng [15:49]</li>
+<li>Phân tích nghiệp vụ logic tuyển dụng HR để build web app [12:58]</li>
+<li>[Thực hành] Bắt đầu xây dựng Dashboard và Instruction cho Web app [29:38]</li>
+<li>[Thực hành] Hoàn thiện Web app tuyển dụng [30:49] (xem thử)</li>
+</ul>
+</li>
+<li><strong>Chương 5: Kết thúc</strong> (0 bài giảng, 0 phút)</li>
+</ol>
+<h3>13. CLAUDE AI TOÀN DIỆN CHO NGƯỜI LÀM VĂN PHÒNG</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/claude-ai-toan-dien-cho-nguoi-lam-van-phong (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên: Nguyễn Hữu Đạt</li>
+<li>Giá: niêm yết 799,000đ -&gt; bán 799,000đ (trang ghi tiết kiệm 0%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 16/11/26; học viên đăng ký (tự công bố): 489</li>
+<li>Đối tượng (trang ghi): Nhân viên văn phòng, chuyên viên hành chính, thư ký, trợ lý và những người thường xuyên xử lý văn bản, email, báo cáo, tài liệu và dữ liệu / Cán bộ quản lý, trưởng nhóm, trưởng phòng và nhà quản lý muốn ứng dụng Claude AI để nâng cao hiệu suất điều hành, phân tích thông tin và ra quyết định / Nhân viên kinh doanh, marketing, nhân sự, kế toán và chăm sóc khách hàng muốn tự động hóa các công việc lặp lại, sáng tạo nội dung và tối ưu quy trình nghiệp vụ / Giáo viên, giảng viên, chuyên gia tư vấn, nhà nghiên cứu và người làm công việc tri thức muốn khai thác Claude AI để nghiên cứu, tổng hợp tài liệu, thiết kế bài giảng và xây dựng báo cáo chuyên nghiệp / Chủ doanh nghiệp, nhà khởi nghiệp và những người làm việc tự do muốn tận dụng sức mạnh của AI Agent, Claude Cowork và các công cụ AI hiện đại để tiết kiệm thời gian, giảm chi phí và nâng cao năng suất / Bất kỳ ai mong muốn làm chủ Claude AI, từ những kỹ năng cơ bản đến các ứng dụng nâng cao như xây dựng trợ lý AI cá nhân, tự động hóa quy trình và phát triển hệ thống làm việc thông minh mà không cần chuyên môn lập trình</li>
+<li>Học được gì (trang ghi): Sử dụng thành thạo Claude AI, kỹ thuật Prompt, Projects và phân tích tài liệu để giải quyết các công việc văn phòng hằng ngày / Ứng dụng Claude để xử lý Excel, phân tích dữ liệu, lập báo cáo, tạo biểu đồ và xây dựng bài thuyết trình chuyên nghiệp / Tạo tài liệu Word, slide, hình ảnh, biểu mẫu và ứng dụng AI phục vụ công việc mà không cần kỹ năng lập trình chuyên sâu / Xây dựng trợ lý AI cá nhân, sử dụng Skills, Cowork, Connectors và tự động hóa quy trình làm việc để tiết kiệm thời gian</li>
+<li>Gồm: Video 14h 08m giờ học Article 0 bài viết chuyên môn Material 0 tài liệu đính kèm Exam questions 5 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 7 Chương, 112 bài giảng, 14h 08m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>GIỚI THIỆU KHÓA HỌC &amp; LINK TÀI LIỆU HỌC TẬP</strong> (3 bài giảng, 0 phút)<ul>
+<li>Giới thiệu khóa học [00:30] (xem thử)</li>
+<li>Link tài liệu học tập</li>
+<li>Nhóm Zalo hỗ trợ học viên</li>
+</ul>
+</li>
+<li><strong>NGHỆ THUẬT GIAO VIỆC CHO CLAUDE AI</strong> (26 bài giảng, 3 giờ 5 phút)<ul>
+<li><strong><em>MODULE 1 - HIỂU ĐÚNG VỀ CLAUDE AI</em></strong> (xem thử)</li>
+<li>Tổng quan về CLAUDE AI &amp; 03 giới hạn cần biết [07:34] (xem thử)</li>
+<li>Tạo tài khoản CLAUDE AI [06:24] (xem thử)</li>
+<li>Giới thiệu giao diện (Phần 1) [11:09] (xem thử)</li>
+<li>Giới thiệu giao diện (Phần 2) [07:29] (xem thử)</li>
+<li>CẬP NHẬT: CLAUDE AI đã hỗ trợ giao diện tiếng Việt (trước đó chỉ tiếng Anh) (xem thử)</li>
+<li>Cá nhân hóa AI theo người dùng [06:07] (xem thử)</li>
+<li><strong><em>MODULE 2 - NGHỆ THUẬT GIAO VIỆC VỚI R.I.S.E.N</em></strong> (xem thử)</li>
+<li>Tư duy quản lý AI &amp; cấu trúc câu lệnh R.I.S.E.N [06:13] (xem thử)</li>
+<li>Nghiên cứu thị trường &amp; Xây dựng kế hoạch truyền thông [12:01] (xem thử)</li>
+<li>Hoàn thiện câu lệnh tổng [07:42] (xem thử)</li>
+<li>Kiểm tra kết quả [04:00] (xem thử)</li>
+<li>Xuất báo cáo dạng DOCX - Chuẩn văn bản hành chính Việt Nam [06:04] (xem thử)</li>
+<li>Chống ảo giác AI (AI Hallucination) [11:16]</li>
+<li>Phản biện ngược &amp; tinh chỉnh [07:47]</li>
+<li>Tạo Form điền nội dung phản biện [09:42]</li>
+<li><strong><em>MODULE 3 - PROMPT THỰC CHIẾN</em></strong></li>
+<li>Viết Email công việc theo 03 phiên bản [14:04]</li>
+<li>Đọc tài liệu, tóm tắt &amp; rút ra ý chính [15:10]</li>
+<li>Phân tích Excel_Xây từ điển dữ liệu [12:17]</li>
+<li>Phân tích Excel: đồng nhất tư duy xử lý dữ liệu [14:25]</li>
+<li>Từ dữ liệu (DATA) để ra quyết định (DECISION) [10:57]</li>
+<li>Kiểm tra chéo kết quả [03:33]</li>
+<li>Tạo bản trình bày từ tài liệu [05:47]</li>
+<li>Tạo Speaker Notes cho từng slide [05:43]</li>
+<li>BÀI KIỂM TRA NGHỆ THUẬT GIAO VIỆC CHO AI</li>
+</ul>
+</li>
+<li><strong>BIẾN CLAUDE THÀNH TRỢ LÝ RIÊNG</strong> (16 bài giảng, 2 giờ 16 phút)<ul>
+<li><strong><em>MODULE 4 - PROJECT &amp; MEMORY</em></strong></li>
+<li>Khởi tạo Project mới [17:07]</li>
+<li>Cài đặt nhiệm vụ (Custom Instruction) [10:01]</li>
+<li>Cài đặt Knowledge Base [11:31]</li>
+<li>Cài đặt Memory [04:30]</li>
+<li>Rà soát tài liệu lỗi thời [04:03]</li>
+<li>Tạo checklist chuẩn hóa Knowledge Base [09:38]</li>
+<li>Chuẩn hóa Knowledge Base [13:56]</li>
+<li>Giao việc cho dự án [10:25]</li>
+<li><strong><em>MODULE 5 - ARTIFACTS - TỰ TẠO CÔNG CỤ</em></strong></li>
+<li>Bài toán 01 - Tạo App tính triết khấu (Phần 1) [12:31]</li>
+<li>Bài toán 01 - Tạo App tính triết khấu (Phần 2) [11:21]</li>
+<li>Bài toán 01 - Tạo App tính triết khấu (Phần 3) [06:31]</li>
+<li>Bài toán 02 - Tạo App kiểm soát hợp đồng [12:11]</li>
+<li>Bài toán 03 - Tạo App chấm điểm ứng viên tuyển dụng [13:10]</li>
+<li>BÀI KIỂM TRA BIẾN CLAUDE THÀNH TRỢ LÝ RIÊNG</li>
+</ul>
+</li>
+<li><strong>XÂY DỰNG KỸ NĂNG CHUYÊN MÔN CHO CLAUDE AI</strong> (16 bài giảng, 1 giờ 53 phút)<ul>
+<li><strong><em>MODULE 6 - SKILL - ĐÓNG GÓI QUY TRÌNH</em></strong></li>
+<li>SKILL là gì [06:28]</li>
+<li>Ba cách tạo một SKILL [07:44]</li>
+<li>BONUS: Hướng dẫn Record a SKILL trên lớp [09:36]</li>
+<li>Thực hành viết name và description [06:36]</li>
+<li>Tạo Dự án để làm các SKILL [08:22]</li>
+<li>Chuẩn bị dữ liệu mẫu cho SKILL [12:00]</li>
+<li>Phản biện về SKILL với Claude [10:48]</li>
+<li>Quản lý SKILL trên CLAUDE AI [04:43]</li>
+<li>Tối ưu SKILL trong CLAUDE AI [10:12]</li>
+<li>Cách đóng gói một SKILL [05:25]</li>
+<li>Gọi ra SKILL để sử dụng [07:17]</li>
+<li>BONUS: Hướng dẫn tạo Custom SKILL trên lớp [11:51]</li>
+<li>Các mẫu xây dựng SKILL thông dụng [02:53]</li>
+<li>Hướng dẫn nhanh cách tạo một SKILL từ mẫu [09:13]</li>
+<li>BÀI KIỂM TRA XÂY DỰNG KỸ NĂNG CHUYÊN MÔN CHO AI</li>
+</ul>
+</li>
+<li><strong>CLAUDE AI TỰ THỰC HIỆN CÔNG VIỆC</strong> (13 bài giảng, 1 giờ 44 phút)<ul>
+<li><strong>MODULE 7. COWORK &amp; OFFICE</strong></li>
+<li>Tạo Folder thực hành COWORK [06:04]</li>
+<li>Thực hành sắp xếp file lộn xộn [06:42]</li>
+<li>Ứng dụng GG Antigravity thay thế COWORK [10:07]</li>
+<li>BONUS - Sắp xêp file lộn xộn với AI tại lớp online [09:42]</li>
+<li>Thực hành trích xuất hóa đơn với COWORK [10:53]</li>
+<li>BONUS - Đọc và phân tích hóa đơn tại lớp online [07:23]</li>
+<li>Tích hợp Claude vào Excel [16:30]</li>
+<li>BONUS - AI Excel với Claude &amp; Antigravity tại lớp online [17:57]</li>
+<li>Tích hợp Claude vào Word [08:33]</li>
+<li>BONUS Word AI với Claude &amp; Antigravity tại lớp online [05:40]</li>
+<li>Tích hợp Claude vào PowerPoint [04:54]</li>
+<li>BÀI KIỂM TRA CLAUDE AI TỰ THỰC HIỆN CÔNG VIỆC</li>
+</ul>
+</li>
+<li><strong>CLAUDE KẾT NỐI RA BÊN NGOÀI</strong> (42 bài giảng, 5 giờ 4 phút)<ul>
+<li><strong>MODULE 8. KẾT NỐI DỮ LIỆU &amp; RESEARCH</strong></li>
+<li>Tìm hiểu về Connector [08:02]</li>
+<li>Kết nối GG Drive - Kiểm tra kết nối [10:50]</li>
+<li>Kết nối GG Drive - Kiểm kê file lưu trữ [02:22]</li>
+<li>Tích hợp Claude vào Google Document [07:40]</li>
+<li>Tích hợp Claude vào Google Sheet [07:22]</li>
+<li>Tích hợp Claude vào Google Slides &amp; Kết luận [08:00]</li>
+<li>Kết nối Email - Đọc - Lọc - Liệt kê [02:41]</li>
+<li>Kết nối Email - Check thư cần hồi âm gấp [02:25]</li>
+<li>Kết nối Email - Thực hành soạn và gửi thư tự động [10:36]</li>
+<li>Tạo AI Agent báo giá vàng hàng tuần [05:31]</li>
+<li>Thực hành lọc Email theo đối tượng cụ thể [01:53]</li>
+<li>Check kết quả luồng AI Agent tự đông &amp; xóa Email [04:16]</li>
+<li>Kết nối Google Calendar - kiểm soát sự kiện [04:44]</li>
+<li>Kết nối Google Calendar - thêm lịch [04:48]</li>
+<li>Kết nối Google Calendar - xóa lịch thừa [02:11]</li>
+<li>Notion - Tự tạo bảng kế hoạch công việc [04:44]</li>
+<li>Notion - Tự tạo biên bản cuộc họp [07:55]</li>
+<li>Notion - xóa trang dư thừa tự động [02:30]</li>
+<li>Canva - Tự tạo sản phẩm thiệp [08:40]</li>
+<li>Canva - Tạo bài đăng thông báo [03:44]</li>
+<li>Canva - Tái tạo nội dung thiệp [04:15]</li>
+<li>Canva - Xóa sản phẩm tự động [07:57]</li>
+<li>Research Mode - Nghiên cứu thị trường [07:45]</li>
+<li>Research Mode - Tạo báo cáo đồ họa trực quan [06:25]</li>
+<li><strong>MODULE 9. CLAUDE DESIGN, CLAUDE CODE, SCHEDULED &amp; MCP</strong></li>
+<li>Claude Design - Trang giới thiệu chương trình [15:23]</li>
+<li>Claude Design - Landing page đăng ký hội thảo [08:39]</li>
+<li>Claude Design - Xây dựng bộ màu thương hiệu [09:17]</li>
+<li>Claude Design - Prototype vòng tuần hoàn của nước [04:46]</li>
+<li>Claude Design - Prototype ứng dụng đặt phòng họp [04:28]</li>
+<li>83 Claude Design - Hoạt cảnh video ngắn [05:49]</li>
+<li>Claude Code - Cài đặt ban đầu [06:27]</li>
+<li>Claude Code - Tạo sổ công văn đi &amp; đến [20:25]</li>
+<li>Claude Code - Sắp xếp và đổi tên hồ sơ [10:27]</li>
+<li>Claude Code - Tạo thư mời hàng loạt [17:49]</li>
+<li>Scheduled Tasks - Báo giá hàng ngày [09:43]</li>
+<li>Scheduled Tasks - Bản tin GMAIL hàng ngày [04:47]</li>
+<li>MCP x PowerBI - Lấy đường dẫn kết nối [15:18]</li>
+<li>91 MCP x PowerBI - Kết nối và điều khiển [13:40]</li>
+<li>MCP x PowerBI - Tạo báo cáo tự động [19:55]</li>
+<li>BÀI KIỂM TRA CLAUDE KẾT NỐI RA BÊN NGOÀI</li>
+</ul>
+</li>
+<li><strong>LỘ TRÌNH HỌC 30 NGÀY &amp; LỜI CẢM ƠN</strong> (1 bài giảng, 3 phút)<ul>
+<li>LỘ TRÌNH HỌC 30 NGÀY &amp; LỜI CẢM ƠN [03:37]</li>
+</ul>
+</li>
+</ol>
+<h3>14. GOOGLE GEMINI THỰC CHIẾN - Làm chủ AI cho người làm văn phòng</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/test-13123123318 (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên: Nguyễn Hữu Đạt</li>
+<li>Giá: bán 649,000đ; niêm yết không hiển thị (trang ghi tiết kiệm 100%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 24/11/26; học viên đăng ký (tự công bố): 451</li>
+<li>Đối tượng (trang ghi): Người chưa từng sử dụng AI nhưng muốn bắt đầu đúng cách với Google Gemini / Nhân viên văn phòng muốn tăng năng suất và giảm thời gian xử lý công việc hằng ngày / Nhân sự hành chính, kế toán, nhân sự, kinh doanh, marketing và chăm sóc khách hàng muốn ứng dụng AI vào công việc / Trưởng nhóm, quản lý muốn sử dụng AI để lập kế hoạch, phân tích thông tin và hỗ trợ ra quyết định / Chủ doanh nghiệp hoặc quản lý SME muốn ứng dụng AI để tối ưu vận hành với chi phí thấp / Sinh viên và người mới đi làm muốn trang bị kỹ năng AI trước khi bước vào môi trường doanh nghiệp / Người đang sử dụng ChatGPT hoặc các công cụ AI khác và muốn khai thác thêm sức mạnh của Google Gemini / Bất kỳ ai muốn tiết kiệm thời gian, nâng cao hiệu suất làm việc và xây dựng quy trình làm việc cùng AI</li>
+<li>Học được gì (trang ghi): Sử dụng thành thạo Google Gemini để hỗ trợ công việc văn phòng hằng ngày, tiết kiệm thời gian và nâng cao hiệu suất / Viết prompt hiệu quả để tạo nội dung, phân tích dữ liệu, tóm tắt tài liệu và giải quyết các bài toán thực tế / Ứng dụng Gemini kết hợp Google Docs, Sheets, Gmail, Drive và Workspace để tự động hóa quy trình làm việc / Phân tích, tổng hợp và trực quan hóa thông tin từ nhiều nguồn nhằm hỗ trợ ra quyết định nhanh và chính xác / Tạo báo cáo, email, kế hoạch, biên bản họp và tài liệu chuyên nghiệp chỉ trong vài phút bằng AI / Áp dụng Gemini trong marketing, bán hàng, nhân sự, hành chính và quản lý dự án thông qua các tình huống thực tế / Làm chủ quy trình làm việc cùng AI để tăng năng suất cá nhân từ 2–5 lần trong các tác vụ văn phòng phổ biến</li>
+<li>Gồm: Video 7h 36m giờ học Article 0 bài viết chuyên môn Material 7 tài liệu đính kèm Exam questions 6 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 8 Chương, 63 bài giảng, 7h 36m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>GIỚI THIỆU KHÓA HỌC &amp; TÀI LIỆU HỌC TẬP</strong> (2 bài giảng, 0 phút)<ul>
+<li>Giới thiệu khóa học (xem thử)</li>
+<li>Nhóm Zalo hỗ trợ học viên</li>
+</ul>
+</li>
+<li><strong>CÁ NHÂN HÓA AI THEO NGƯỜI DÙNG &amp; KỸ THUẬT THIẾT KẾ CÂU LỆNH (PROMPT)</strong> (13 bài giảng, 55 phút)<ul>
+<li>Link tài liệu CÁ NHÂN HÓA AI &amp; PROMPT ENGINEERING</li>
+<li>Giới thiệu về Giảng viên &amp; Bài thực hành câu lệnh đầu tiên [06:53] (xem thử)</li>
+<li>Đóng vai trò trong câu lệnh [02:37] (xem thử)</li>
+<li>Thực hành đóng các vai trò khác nhau [06:20] (xem thử)</li>
+<li>Vai trò của dữ liệu đầu vào [03:05] (xem thử)</li>
+<li>Vai trò của định dạng đầu ra [03:42] (xem thử)</li>
+<li>Cá nhân hóa AI theo người dùng [06:39] (xem thử)</li>
+<li>Kiểm tra mức độ cá nhân hóa [09:55] (xem thử)</li>
+<li>Cá nhân hóa các nền tảng khác (Chatgpt, Claude AI) [06:00]</li>
+<li>Thực hành tìm thông tin với Copilot [01:33]</li>
+<li>Tìm thông tin với Google AI Mode [02:04]</li>
+<li>Tìm thông tin với Chatgpt [06:24]</li>
+<li>Bài kiểm tra trắc nghiệm CÁ NHÂN HÓA AI &amp; PROMPT ENGINEERING</li>
+</ul>
+</li>
+<li><strong>THỰC HÀNH TẠO HÌNH ẢNH AI &amp; VIDEO AI</strong> (7 bài giảng, 29 phút)<ul>
+<li>Link tài liệu TẠO ẢNH AI &amp; VIDEO AI</li>
+<li>Kỹ thuật tạo ảnh AI [07:18]</li>
+<li>Kỹ thuật chỉnh sửa ảnh AI [04:11]</li>
+<li>Thực hành đổi mặt nhân vật AI [02:47]</li>
+<li>Thực hành tạo video AI [06:11]</li>
+<li>Hoàn thiện video AI [08:34]</li>
+<li>Bài kiểm tra trắc nghiệm TẠO ẢNH &amp; VIDEO AI</li>
+</ul>
+</li>
+<li><strong>GEMINI CANVAS - CÔNG CỤ CHỈNH SỬA VĂN BẢN TOÀN DIỆN</strong> (13 bài giảng, 1 giờ 23 phút)<ul>
+<li>Link tài liệu GEMINI CANVAS</li>
+<li>Giới thiệu về Gemini Canvas [03:15]</li>
+<li>Soạn email (Phần 1) - Tạo thư nháp [05:43]</li>
+<li>Soạn email (Phần 2) - Sửa bố cục &amp; người nhận [06:07]</li>
+<li>Soạn email (Phần 3) - Chia sẻ email [08:02]</li>
+<li>Soạn email (Phần 4) - Gửi email từ AI [05:18]</li>
+<li>Viết báo cáo (Phần 1) - Soạn nội dung [10:16]</li>
+<li>Viết báo cáo (Phần 2 ) - Xuất dạng WORD và WEBSITE [09:17]</li>
+<li>Tạo slide bài học [06:34]</li>
+<li>Xây app báo giá không cần biết lập trình [09:44]</li>
+<li>Thực hành nghiên cứu sâu [08:57]</li>
+<li>Thực hành tạo bài hát AI (Gemini, Suno) [10:33]</li>
+<li>Bài kiểm tra trắc nghiệm GEMINI CANVAS</li>
+</ul>
+</li>
+<li><strong>CÁC CHỨC NĂNG TRONG HỆ SINH THÁI GOOGLE WORKSPACE</strong> (11 bài giảng, 1 giờ 17 phút)<ul>
+<li>Link tài liệu AI GOOGLE WORKSPACE</li>
+<li>Ứng dụng Youtube Music trên máy tính &amp; điện thoại [06:01]</li>
+<li>AI điều khiển Google Calendar (Máy tính &amp; Điện thoại) [08:28]</li>
+<li>AI điều khiển Google Keep [05:52]</li>
+<li>AI điều khiển Google Task [05:36]</li>
+<li>AI điều khiển email cá nhân [06:58]</li>
+<li>Ứng dụng Google Appscript điều khiển Google Tài liệu [15:13]</li>
+<li>Ứng dụng AI tạo code VBA điều khiển file Excel [14:13]</li>
+<li>Tạo Dashboard AI siêu tốc [08:40]</li>
+<li>Nâng cấp Dashboard AI [06:05]</li>
+<li>Bài kiểm tra trắc nghiệm AI GOOGLE WORKSPACE</li>
+</ul>
+</li>
+<li><strong>GOOGLE NOTEBOOKLM - CẬP NHẬT CHỨC NĂNG MỚI NHẤT</strong> (12 bài giảng, 2 giờ 9 phút)<ul>
+<li>Link tài liệu NOTEBOOKLM toàn tập</li>
+<li>Giới thiệu về Gemini Notebook [08:00]</li>
+<li>TH1 - Tạo Notebook &amp; Nạp nguồn [20:04]</li>
+<li>TH2 - So sánh văn bản cũ và mới [07:34]</li>
+<li>TH3 - Trích xuất thông tin hợp đồng [13:52]</li>
+<li>TH4 - Phân tích dữ liệu excel [21:45]</li>
+<li>TH5 - Tạo đầu ra video, audio, mindmap [17:00]</li>
+<li>TH5 - Tạo slide trình bày [06:57]</li>
+<li>TH5 - Tạo báo cáo tùy chọn [12:47]</li>
+<li>TH5 - Tạo quiz, flashcard, bảng dữ liệu [14:09]</li>
+<li>TH6 - Gọi Notebook từ Gemini và chia sẻ [07:16]</li>
+<li>Bài trắc nghiệm NOTEBOOKLM</li>
+</ul>
+</li>
+<li><strong>THỰC HÀNH TẠO GEM -TRỢ LÝ CÁ NHÂN TOÀN DIỆN &amp; ĐA NĂNG</strong> (7 bài giảng, 45 phút)<ul>
+<li>Link tài liệu Tạo GEM - Trợ lý cá nhân</li>
+<li>Giới thiệu về SKILL [03:09]</li>
+<li>TH1 - Tạo SKILL đơn giản [07:36]</li>
+<li>TH1 - Kiểm tra SKILL đã tạo [11:54]</li>
+<li>TH2 - Tạo SKILL Soạn công văn [11:28]</li>
+<li>TH3 - Yêu cầu AI tự tạo SKILL [11:06]</li>
+<li>Bài trắc nghiệm SKILL</li>
+</ul>
+</li>
+<li><strong>GOOGLE ANTIGRAVITY - TỰ ĐỘNG HÓA MỌI VIỆC TRÊN MÁY TÍNH</strong> (4 bài giảng, 36 phút)<ul>
+<li>Link tài liệu Tạo GEM - Trợ lý cá nhân</li>
+<li>Hướng dẫn cài đặt Antigravity [08:01]</li>
+<li>Thực hành đổi tên Hóa đơn [12:43]</li>
+<li>Xuất báo cáo Excel / DOCX / PPTX / HTML [15:52]</li>
+</ul>
+</li>
+</ol>
+<h3>15. Nhập môn N8N AI Agents: Tự động hóa công việc một cách dễ dàng</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/nhap-mon-n8n-ai-agents-tu-dong-hoa-cong-viec-mot-cach-de-dang (đọc 2026-12-03, tin A)</li>
+<li>Giới thiệu ngắn trên trang: Khóa học nhập môn N8N giúp bạn tự tạo ra các AI Agent để tự động hóa công việc một cách dễ dàng với sự trợ giúp của các công cụ AI</li>
+<li>Giảng viên: Trung Trần</li>
+<li>Giá: niêm yết 1,490,000đ -&gt; bán 499,000đ (trang ghi tiết kiệm 66%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 16/01/26; học viên đăng ký (tự công bố): 451</li>
+<li>Đối tượng (trang ghi): Các nhà sáng lập và doanh nhân khởi nghiệp với nguồn lực hạn chế, cần giải pháp tự động hóa quy trình kinh doanh hiệu quả và tiết kiệm chi phí, tận dụng AI mà không cần thuê lập trình viên / Các nhóm khởi nghiệp đang tìm cách xây dựng quy trình vận hành có khả năng mở rộng ngay từ giai đoạn đầu phát triển / Các nhà sáng lập không chuyên về kỹ thuật muốn tự mình hiểu và triển khai tự động hóa thay vì thuê ngoài / Các lập trình viên muốn mở rộng công cụ làm việc bằng khả năng tự động hóa low-code và tích hợp AI mà không cần viết quá nhiều mã / Các chuyên gia IT đang tìm kiếm cách tự động hóa quy trình và tích hợp AI vào hệ thống hiện có một cách hiệu quả / Các nhà phân tích dữ liệu và phân tích kinh doanh muốn đơn giản hóa quy trình xử lý dữ liệu và khám phá thông tin thông qua các tác nhân AI tự động / Các quản lý sản phẩm muốn hiểu rõ khả năng của tự động hóa quy trình kết hợp với AI để đưa ra quyết định sản phẩm chính xác hơn / Những người đam mê tự động hóa có kiến thức kỹ thuật cơ bản, muốn xây dựng giải pháp AI mạnh mẽ mà không cần chuyên sâu về AI</li>
+<li>Học được gì (trang ghi): Thiết lập và cấu hình môi trường n8n để xây dựng các tác nhân AI, thông qua dịch vụ đám mây hoặc tự lưu trữ / Triển khai các tác nhân sử dụng mô hình ngôn ngữ lớn (LLM) có khả năng xử lý thông tin, ra quyết định và thực hiện hành động trong quy trình tự động / Phát triển một tác nhân đặt lịch họp có thể kết nối với Google Calendar và xử lý yêu cầu họp / Tạo các quy trình tự động cơ bản bằng giao diện trực quan của n8n và hiểu vai trò của các trigger (kích hoạt), node (nút), và action (hành động) / Xây dựng một trợ lý AI mạng xã hội có thể phân tích nội dung và đưa ra gợi ý đăng bài</li>
+<li>Gồm: Video 1h 52m giờ học Article 0 bài viết chuyên môn Material 0 tài liệu đính kèm Exam questions 2 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 4 Chương, 29 bài giảng, 1h 52m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Giới thiệu</strong> (6 bài giảng, 12 phút)<ul>
+<li>Giới thiệu khóa học [01:56] (xem thử)</li>
+<li>Giới thiệu về n8n và các ứng dụng của AI Agent trong công việc [04:49] (xem thử)</li>
+<li>Hướng dẫn tạo tài khoản và đăng nhập n8n [01:12]</li>
+<li>Giới thiệu giao diện và chức năng của n8n [02:35]</li>
+<li>Giới thiệu 3 thành phần chính của n8n [02:13]</li>
+<li>Kiến thức cơ bản về n8n</li>
+</ul>
+</li>
+<li><strong>Nhập môn về n8n</strong> (9 bài giảng, 23 phút)<ul>
+<li>Hướng dẫn tạo Triger [04:47]</li>
+<li>Hướng dẫn tạo AI Agent [02:57]</li>
+<li>Hướng dẫn tạo Chat Model [01:49]</li>
+<li>Hướng dẫn tạo Memory [01:20]</li>
+<li>Hướng dẫn tạo Tool cho AI Agent [03:18]</li>
+<li>Update T11/2025: Loại bỏ node SerpAPI do n8n bản dùng thử không kết nối được [03:12]</li>
+<li>Hướng dẫn tạo Output cho AI Agent [03:13]</li>
+<li>Hướng dẫn Test và Fix lỗi AI Agent [02:26]</li>
+<li>Tóm tắt luồng xây dựng workflow AI Agent [00:33]</li>
+</ul>
+</li>
+<li><strong>Templates và Workflows</strong> (14 bài giảng, 1 giờ 5 phút)<ul>
+<li>Tạo Triger kết nối với Google Sheet [08:07]</li>
+<li>Dự án 2: Tự động viết blog bằng AI [02:09]</li>
+<li>Tạo node xử lý dữ liệu bằng điều kiện IF [04:13]</li>
+<li>Tạo AI Agent [06:00]</li>
+<li>Tạo Output cho workflow [04:08]</li>
+<li>Gợi ý ứng dụng hay để sử dụng n8n [02:28]</li>
+<li>Giới thiệu về Template có sẵn trên n8n.io [03:59]</li>
+<li>Cách lựa chọn và sử dụng ngay một Template có sẵn trên n8n.io [03:07]</li>
+<li>Hướng dẫn cài đặt mô hình AI cho Template có sẵn đã lựa chọn [03:42]</li>
+<li>Hướng dẫn cài đặt kết nối với Google Sheet vào workflow n8n [03:21]</li>
+<li>Test thử Template sau khi cài đặt xong [03:29]</li>
+<li>Dự án 3: Tạo workflow gửi email tự động cho khách hàng đăng ký sự kiện bằng AI [13:22] (xem thử)</li>
+<li>Thực hành tạo workflow tự động gửi chủ đề trending trên mạng xã hội [07:25]</li>
+<li>Kiến thức Workflow và Template</li>
+</ul>
+</li>
+<li><strong>Cài đặt n8n trên local host</strong> (2 bài giảng, 10 phút)<ul>
+<li>Hướng dẫn cài n8n trên máy tính cá nhân local host [07:58]</li>
+<li>Hướng dẫn sử dụng template n8n trên local host [02:23]</li>
+</ul>
+</li>
+</ol>
+<h3>16. Ứng Dụng NotebookLM (Gemini Notebook) AI Thực Chiến Cho Dân Văn Phòng</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/ung-dung-notebooklm-gemini-notebook-ai-thuc-chien-cho-dan-van-phong (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên: Bạch Cảnh Kỳ</li>
+<li>Giá: niêm yết 748,500đ -&gt; bán 499,000đ (trang ghi tiết kiệm 33%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 04/09/26; học viên đăng ký (tự công bố): 293</li>
+<li>Đối tượng (trang ghi): Nhân viên văn phòng muốn ứng dụng AI để tra cứu tài liệu, tổng hợp báo cáo và nâng cao hiệu suất làm việc / Trưởng nhóm, quản lý và lãnh đạo doanh nghiệp muốn tối ưu quy trình làm việc, quản lý tri thức và ra quyết định dựa trên dữ liệu / Chủ doanh nghiệp đang tìm kiếm giải pháp ứng dụng AI để số hóa tài liệu, quy trình và tri thức nội bộ / Nhân sự, Marketing, Kinh doanh, Đào tạo và các phòng ban muốn ứng dụng NotebookLM để xử lý tài liệu, nghiên cứu và tạo nội dung chuyên nghiệp / Doanh nghiệp muốn xây dựng trợ lý AI chuyên biệt cho từng phòng ban bằng NotebookLM nhằm hỗ trợ tra cứu, tư vấn và xử lý công việc hằng ngày / Giáo viên, giảng viên, chuyên gia đào tạo muốn quản lý tài liệu, xây dựng giáo trình và nâng cao hiệu quả giảng dạy với AI / Sinh viên và người mới đi làm muốn trang bị kỹ năng AI thực chiến để tạo lợi thế cạnh tranh trong học tập và công việc / Bất kỳ ai muốn làm chủ NotebookLM (Gemini Notebook) để nâng cao năng suất làm việc và ứng dụng AI hiệu quả trong môi trường văn phòng</li>
+<li>Học được gì (trang ghi): Làm chủ NotebookLM (Gemini Notebook) từ cơ bản đến nâng cao để ứng dụng hiệu quả trong công việc / Xây dựng và quản lý kho tri thức AI từ tài liệu, báo cáo và dữ liệu doanh nghiệp / Tra cứu, tóm tắt, phân tích và so sánh tài liệu nhanh chóng bằng NotebookLM / Ứng dụng NotebookLM để nghiên cứu thị trường, phân tích đối thủ và hỗ trợ ra quyết định / Tạo báo cáo, slide thuyết trình và infographic chuyên nghiệp với sự hỗ trợ của AI / Xây dựng hệ thống Notebook AI và trợ lý AI cho từng phòng ban trong doanh nghiệp / Ứng dụng NotebookLM trong nhân sự, marketing, đào tạo, kinh doanh và quản lý / Số hóa tài liệu, quy trình và tri thức doanh nghiệp nhằm nâng cao hiệu suất làm việc / Kết hợp NotebookLM với Gemini để mở rộng khả năng phân tích, sáng tạo và tự động hóa công việc / Áp dụng các nguyên tắc bảo mật dữ liệu khi sử dụng AI trong môi trường doanh nghiệp</li>
+<li>Gồm: Video 3h 45m giờ học Article 0 bài viết chuyên môn Material 0 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 9 Chương, 28 bài giảng, 3h 45m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Tổng Quan Về Khóa Học</strong> (2 bài giảng, 1 phút)<ul>
+<li>Giới Thiệu Giảng Viên [01:39]</li>
+<li>Tham Gia Cộng Đồng Học Viên &amp; Tài Nguyên Hỗ Trợ</li>
+</ul>
+</li>
+<li><strong>Khởi Động Cùng NotebookLM AI</strong> (3 bài giảng, 22 phút)<ul>
+<li>NotebookLM AI Có Thể Làm Được Những Gì? [06:11]</li>
+<li>Thiết Lập Tài Khoản Và Khởi Tạo Notebook Đầu Tiên [06:58]</li>
+<li>Làm Chủ Giao Diện Và Các Tính Năng Quan Trọng [08:54]</li>
+</ul>
+</li>
+<li><strong>Xây Dựng Trợ Lý AI Cho Công Việc Văn Phòng</strong> (5 bài giảng, 48 phút)<ul>
+<li>Tra Cứu Chính Sách Nội Bộ Trong Vài Giây [07:48]</li>
+<li>Thu Thập Và Chuẩn Hóa Nguồn Dữ Liệu [07:02]</li>
+<li>Case Study: Phân Tích Chính Sách Lương Thưởng Và Giữ Chân Nhân Sự [16:53]</li>
+<li>Cá Nhân Hóa Notebook Theo Từng Vị Trí Công Việc [13:52]</li>
+<li>Xây Dựng Kho Tri Thức AI Cho Từng Phòng Ban [02:28]</li>
+</ul>
+</li>
+<li><strong>Phân Tích Tài Liệu Chuyên Sâu Với AI</strong> (2 bài giảng, 20 phút)<ul>
+<li>So Sánh Văn Bản Pháp Luật Và Chính Sách [13:12]</li>
+<li>Những Tính Năng Mạnh Mẽ Ít Người Biết Trong NotebookLM [07:38]</li>
+</ul>
+</li>
+<li><strong>Ứng Dụng NotebookLM Trong Học Tập Và Quản Lý</strong> (3 bài giảng, 28 phút)<ul>
+<li>Tăng Hiệu Quả Học Tập Với AI [09:55]</li>
+<li>Biến NotebookLM Thành Thư Ký Cuộc Họp [09:51]</li>
+<li>Ứng Dụng NotebookLM Trong Quản Lý Và Đào Tạo [08:57]</li>
+</ul>
+</li>
+<li><strong>Kỹ Thuật Sử Dụng NotebookLM Chuyên Nghiệp</strong> (2 bài giảng, 12 phút)<ul>
+<li>7 Kỹ Thuật Giúp NotebookLM Thông Minh Hơn [06:40]</li>
+<li>Cách Xây Dựng Kho Dữ Liệu Chất Lượng [06:07]</li>
+</ul>
+</li>
+<li><strong>Ứng Dụng NotebookLM Trong Marketing Và Truyền Thông</strong> (9 bài giảng, 1 giờ 25 phút)<ul>
+<li>Phân Tích Thị Trường Và Đối Thủ Với AI [13:23]</li>
+<li>Chuyển Báo Cáo Thành Slide Chỉ Trong Vài Phút [09:34]</li>
+<li>Thiết Kế Slide Theo Nhiều Phong Cách [13:10]</li>
+<li>Kho 1.000 Prompt Tạo Slide AI Theo Đa Dạng Phong Cách Thiết Kế</li>
+<li>Tạo Slide Chuẩn Nhận Diện Thương Hiệu [12:15]</li>
+<li>Tạo Infographic Và Nội Dung Đa Nền Tảng [07:41]</li>
+<li>Tối Ưu Slide Sau Khi AI Hoàn Thành [04:07]</li>
+<li>Kết Hợp Gemini Và NotebookLM Để Tăng Hiệu Suất [07:52]</li>
+<li>Làm Chủ Gemini Spark 2026: Tạo AI Agent Cho Công Việc Văn Phòng [17:03]</li>
+</ul>
+</li>
+<li><strong>An Toàn Dữ Liệu Khi Ứng Dụng AI</strong> (1 bài giảng, 5 phút)<ul>
+<li>Các Nguyên Tắc Bảo Mật Khi Làm Việc Với NotebookLM [05:57]</li>
+</ul>
+</li>
+<li><strong>Tổng Kết</strong> (1 bài giảng, 0 phút)<ul>
+<li>Tổng Kết Khóa Học [00:40]</li>
+</ul>
+</li>
+</ol>
+<h3>17. Tăng x2 năng suất làm việc với AI cho tác vụ văn phòng và digital marketing</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/bi-kip-tang-nang-suat-x2-voi-ai-tu-dong-hoa-cong-viec-van-phong-a-z (đọc 2026-12-03, tin A)</li>
+<li>Giới thiệu ngắn trên trang: Khám phá cách ứng dụng AI trong mọi tác vụ văn phòng và sản xuất nội dung Digital Marketing – từ soạn thảo, thiết kế, sản xuất Media, đến tự động hóa workflow.</li>
+<li>Giảng viên: Bùi Gia Tuân</li>
+<li>Giá: bán 2,099,000đ; niêm yết không hiển thị (trang ghi tiết kiệm 100%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 02/03/26; học viên đăng ký (tự công bố): 279</li>
+<li>Đối tượng (trang ghi): Nhân viên văn phòng muốn tiết kiệm thời gian &amp; tăng năng suất / Quản lý, team leader cần báo cáo, tổ chức công việc nhanh hơn / Freelancer, marketer, content creator muốn tạo nội dung chuyên nghiệp bằng AI / Người làm Digital Marketing chuyên nghiệp muốn tận dụng các công cụ AI cho CV của mình</li>
+<li>Học được gì (trang ghi): Ứng dụng ChatGPT &amp; Gemini để viết email, báo cáo, tóm tắt văn bản / Thiết kế slide, poster, infographic với Canva AI &amp; Gamma / Tự động phân tích dữ liệu, tạo biểu đồ trong Excel &amp; Google Sheets bằng AI / Quản lý dự án, lập kế hoạch công việc với Notion AI, Trello, ClickUp / Xây dựng workflow tự động kết nối nhiều ứng dụng văn phòng / Tạo “trợ lý ảo cá nhân” giúp bạn tiết kiệm 30–50% thời gian mỗi ngày / Xây dựng nội dung social post và kênh truyền thông mạng XH / Sản xuất hình ảnh, video, voice-over để làm Media Production</li>
+<li>Gồm: Video 10h 24m giờ học Article 0 bài viết chuyên môn Material 5 tài liệu đính kèm Exam questions 7 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 8 Chương, 65 bài giảng, 10h 24m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>AI đã và đang thay đổi toàn diện đến CV văn phòng &amp; Marketing và Tư duy AI First</strong> (4 bài giảng, 23 phút)<ul>
+<li>Promo video [00:30] (xem thử)</li>
+<li>Giới thiệu tóm tắt khóa học trên Gitiho - Bứt phá giới hạn với AI First [06:22] (xem thử)</li>
+<li>AI đã và đang thay đổi lớn đến chuỗi giá trị trong CV văn phòng &amp; Marketing [06:46] (xem thử)</li>
+<li>Tư duy AI-first để tăng X2 năng suất CV của bạn [10:20]</li>
+</ul>
+</li>
+<li><strong>Thuyết trình và thiết kế siêu đỉnh với AI: Gamma, Napkin, Canva...etc</strong> (7 bài giảng, 1 giờ 2 phút)<ul>
+<li>Gamma AI - Tạo slide thuyết trình siêu kool và nhanh chóng [12:27]</li>
+<li>Gamma AI - Tạo theme cho slide theo nhận diện thương hiệu và biểu mẫu công ty [04:56]</li>
+<li>Thiết kế Infographic "dễ như ăn chuối" với Gemini Nano Banana [12:24]</li>
+<li>Napkin AI: Thiết kế và minh họa ý tưởng tuyệt vời [10:40] (xem thử)</li>
+<li>Canva AI: Thiết kế "cả thế giới" trong tầm tay bạn [13:43]</li>
+<li>Làm bài giảng E-learning dễ dàng với các công cụ AI [08:32]</li>
+<li>AI for design and presentation</li>
+</ul>
+</li>
+<li><strong>Thiết kế nội dung trên mạng xã hội và xây kênh siêu việt cùng AI</strong> (11 bài giảng, 51 phút)<ul>
+<li>Quy trình thiết kế nội dung social post bằng AI [06:39]</li>
+<li>P1: Tạo ảnh, caption, video, voice-over với ChatGPT, Gemini, Vbee cho FB post [08:29]</li>
+<li>P2: Tạo ảnh, caption, video, voice-over với ChatGPT, Gemini, Vbee cho FB post [04:54]</li>
+<li>P3: Tạo ảnh, caption, video, voice-over với ChatGPT, Gemini, Vbee cho FB post [02:47]</li>
+<li>Demo - sản phẩm đầu ra: short video và hình ảnh [00:20] (xem thử)</li>
+<li>Sản xuất video TikTok (giải trí &amp; thu hút nhanh) - P1 [03:49]</li>
+<li>Sản xuất video TikTok (giải trí &amp; thu hút nhanh) - P2 [01:51]</li>
+<li>Sản xuất video TikTok (giải trí &amp; thu hút nhanh) - P3 [05:15] (xem thử)</li>
+<li>LinkedIn (chuyên nghiệp &amp; chia sẻ kiến thức) tạo post với ChatGPT, Gemini [06:35]</li>
+<li>Instagram (thẩm mỹ &amp; lifestyle) - Tạo post cực kool với ChatGPT &amp; Gemini [10:38]</li>
+<li>AI for content creation</li>
+</ul>
+</li>
+<li><strong>AI thiết kế ảnh, video, voice-over, social media và thực hành theo từng AI tool</strong> (18 bài giảng, 3 giờ 36 phút)<ul>
+<li>Gemini Pro: Tạo hình ảnh và video ngắn Cinematic tuyệt đỉnh (best choice) - P1 [11:50]</li>
+<li>Gemini Pro: Quy trình tạo post với đủ caption, image, video hoàn thiện - P2 [16:55]</li>
+<li>MS Copilot: Lập chiến dịch truyền thông và tạo post với caption và images [17:46]</li>
+<li>Sora-ChatGPT: Sáng tạo không giới hạn, từ ý tưởng đến sản phẩm image/video [17:43]</li>
+<li>RunwayML: Tạo Cinematic video/ảnh chuyên nghiệp như 1 đạo diễn Pro [14:21]</li>
+<li>Sự khác biệt giữa Cinematic Videos và Template based video [05:15]</li>
+<li>VideoGen AI: Tạo video nhanh và đơn giản trong 30 giây (khuyên dùng) [11:28]</li>
+<li>Pictory AI: Lựa chọn thêm cho kiểu công cụ Template-based Video Gen [06:22]</li>
+<li>InVideo, VEED, Flexclip..Điểm danh thêm các công cụ Template-based VideoGen khác [05:21]</li>
+<li>Shakker AI: Tạo người mẫu ảnh siêu đẹp và nhanh chóng để làm thương hiệu (P1) [29:55]</li>
+<li>Shakker AI: Tạo người mẫu ảnh siêu đẹp và nhanh chóng để làm thương hiệu (P2) [13:19]</li>
+<li>Photo Room: Tạo ảnh marketing/sale sản phẩm cực chất trong nháy mắt [10:28]</li>
+<li>MidJourney: Khai phá sức mạnh tạo ảnh như một nghệ sĩ [12:14]</li>
+<li>Ideogram: Tạo Poster, Banner và Bìa Sách Chuyên Nghiệp với AI [09:13]</li>
+<li>Vbee: Chuyển đổi lời thoại, lồng tiếng voice-over - tốt nhất cho tiếng Việt [10:49]</li>
+<li>ElevenLabs: Tạo voice-over đỉnh cao (đa dạng các ngôn ngữ quốc tế) [08:22]</li>
+<li>SUNO AI MUSIC: Sáng tạo âm nhạc đỉnh cao cùng AI - thử ngay nhé [15:04]</li>
+<li>Vũ trụ AI - Bứt phá mọi giới hạn với AI</li>
+</ul>
+</li>
+<li><strong>AI cho soạn thảo, giao tiếp, dịch thuật, báo cáo, MOM với ChatGPT, Gemini...</strong> (14 bài giảng, 1 giờ 55 phút)<ul>
+<li>Nhóm công cụ AI Chatbot: Mục đích và sự khác biệt của AI này [08:25]</li>
+<li>ChatGPT Plus: Làm quen giao diện và cấu hình cho riêng bạn [14:08]</li>
+<li>Viết email chuyên nghiệp bằng ChatGPT, Copilot, Gemini (P1) [16:16] (xem thử)</li>
+<li>Viết email chuyên nghiệp bằng ChatGPT, Copilot, Gemini (P2) [10:05]</li>
+<li>Otter AI: Tạo Biên bản cuộc họp tự động (P1) [09:47] (xem thử)</li>
+<li>Fireflies AI: Tạo Biên bản cuộc họp tự động (P2) [04:38]</li>
+<li>Notta AI: Tạo Biên bản cuộc họp tự động (P3) [05:50]</li>
+<li>AI Tổng hợp và tóm tắt các tài liệu dài một cách đơn giản và thông minh [11:34]</li>
+<li>AI Tóm tắt các điểm chính của Hợp đồng hoặc soạn dự thảo Hợp đồng [06:21]</li>
+<li>AI Viết đề xuất RFP (Request for Proposal) [03:36]</li>
+<li>AI Phân tích và so sánh báo giá (Price Quote Analysis) [07:23] (xem thử)</li>
+<li>AI Tóm tắt nội dung video Youtube tự động và nhanh chóng [04:51] (xem thử)</li>
+<li>Dịch thuật và chuẩn hóa, biến đổi nội dung văn bản, email bằng ChatGPT, Gemini [12:13]</li>
+<li>AI for writing and communication</li>
+</ul>
+</li>
+<li><strong>AI cho quản lý và phân tích dữ liệu, tạo dashboard, report chuyên nghiệp</strong> (6 bài giảng, 55 phút)<ul>
+<li>Tuyệt chiêu xử lý DL, phân tích, làm BC nhanh chóng với Ex-Copilot, G-Sheets AI [12:06]</li>
+<li>Demo tiếp: Phân tích dữ liệu tự động bằng Google Sheets AI và ChatGPT [10:38] (xem thử)</li>
+<li>Làm sạch và chuẩn hóa Dữ liệu với Power Query và ChatGPT (P1) [11:30]</li>
+<li>Làm sạch và chuẩn hóa Dữ liệu với Power Query và ChatGPT (P2) [08:37]</li>
+<li>Thiết kế Dashboard chuyên nghiệp với Power BI [12:27] (xem thử)</li>
+<li>AI for Data and Analytics</li>
+</ul>
+</li>
+<li><strong>AI cho tổ chức công việc, lập kế hoạch, nhắc nhở và tự động hóa workflows</strong> (9 bài giảng, 1 giờ 25 phút)<ul>
+<li>Tạo Chatbot MyGPT của riêng bạn, theo mục đích và training riêng [09:32] (xem thử)</li>
+<li>Google AI Studio: Tự tạo App cho riêng bạn nhanh chóng và đơn giản [16:55]</li>
+<li>Notion AI: Ghi chú &amp; lập kế hoạch thông minh [12:16]</li>
+<li>Quản lý, giao việc và nhắc nhở CV với MS Planner and MS Loop [07:32]</li>
+<li>Zapier AI Automation: Liên kết ứng dụng và tự động hóa hành trình tác nghiệp P1 [14:29]</li>
+<li>Zapier AI Automation: Liên kết ứng dụng và tự động hóa hành trình tác nghiệp P2 [11:58]</li>
+<li>MS Power Automate: Tạo luồng công việc dễ dàng và thuận tiện [05:55]</li>
+<li>Tạo “trợ lý ảo cá nhân” kết hợp nhiều công cụ và tăng X2 hiệu suất của bạn [07:01] (xem thử)</li>
+<li>AI for Work Automation</li>
+</ul>
+</li>
+<li><strong>Tổng kết và định hướng học nâng cao</strong> (3 bài giảng, 13 phút)<ul>
+<li>Tổng kết khóa học &amp; định hướng nâng cao [10:15]</li>
+<li>Bộ 100 prompts mẫu cho dân văn phòng và marketing [03:20]</li>
+<li>Final Test - Kiểm tra cuối khóa</li>
+</ul>
+</li>
+</ol>
+<h3>18. Làm chủ Copilot AI trong hệ sinh thái Microsoft 365</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/lam-chu-copilot-ai-trong-he-sinh-thai-microsoft-365 (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên: Nguyễn Hải Nam</li>
+<li>Giá: bán 399,000đ; niêm yết không hiển thị (trang ghi tiết kiệm 100%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 07/07/26; học viên đăng ký (tự công bố): 253</li>
+<li>Đối tượng (trang ghi): Nhân viên văn phòng tại doanh nghiệp đã trang bị license Copilot M365 — Vấn đề: chỉ dùng các tính năng cơ bản, chưa khai thác hết khả năng tự động hóa email, lịch làm việc, soạn tài liệu, gây lãng phí chi phí đã đầu tư cho công cụ / Quản lý, trưởng phòng phụ trách triển khai công nghệ trong nội bộ — Vấn đề: không có lộ trình hướng dẫn team ứng dụng Copilot đúng cách, khó đo lường và chứng minh hiệu quả đầu tư AI với cấp trên / Nhân viên thường xuyên xử lý tài liệu chứa thông tin nhạy cảm (hợp đồng, số liệu tài chính, dữ liệu khách hàng) — Vấn đề: ngần ngại đưa tài liệu vào Copilot vì lo rò rỉ dữ liệu, chưa biết cách cấu hình Instruction và chatbot lọc dữ liệu nhạy cảm trước khi xử lý / Bộ phận IT, quản trị hệ thống chịu trách nhiệm bảo mật khi triển khai Copilot toàn doanh nghiệp — Vấn đề: thiếu quy trình kiểm soát quyền truy cập và cá nhân hóa Copilot theo vai trò mà vẫn đảm bảo an toàn dữ liệu nội bộ / Nhân viên hành chính, truyền thông nội bộ cần tạo nội dung trực quan từ dữ liệu công ty — Vấn đề: cần tốc độ tạo ảnh, infographic, poster nhưng vẫn phải giữ dữ liệu nguồn trong phạm vi hệ thống bảo mật của doanh nghiệp, không thể dùng công cụ AI bên ngoài</li>
+<li>Học được gì (trang ghi): Vận hành Copilot trong Outlook để tự động tổng hợp, trả lời, rà soát email quá hạn; tạo "Lối tắt nhanh" và ra lệnh bằng giọng nói để tiết kiệm thời gian xử lý hộp thư / Ứng dụng Copilot trong Word, PowerPoint và Excel để soạn tài liệu, xây dựng bài trình chiếu và xử lý dữ liệu, bao gồm cả khai thác Skill nâng cao trong Excel để tăng hiệu suất phân tích / Cá nhân hóa và bảo mật Copilot bằng cách thiết lập Instruction đúng ngữ cảnh công việc, cấu hình chatbot lọc dữ liệu nhạy cảm (PII) trước khi đưa tài liệu vào xử lý, đảm bảo an toàn thông tin doanh nghiệp / Khai thác dữ liệu từ Viva Insight để quan sát nhịp làm việc, tối ưu lịch trên Calendar và điều chỉnh cân bằng công việc - cuộc sống / Sáng tạo nội dung trực quan (ảnh, infographic, poster, form) bằng Copilot phục vụ truyền thông nội bộ, đồng thời tìm hiểu chợ AI Agent để mở rộng năng lực Copilot theo nhu cầu riêng của doanh nghiệp</li>
+<li>Gồm: Video 1h 44m giờ học Article 0 bài viết chuyên môn Material 0 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 7 Chương, 22 bài giảng, 1h 44m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Khởi động &amp; Tổng quan khóa học</strong> (5 bài giảng, 13 phút)<ul>
+<li>Tổng quan khóa học [02:32] (xem thử)</li>
+<li>Đăng nhập Copilot và lấy tài liệu từ OneDrive để làm việc [04:39] (xem thử)</li>
+<li>Quà tặng bộ tài liệu về AI pháp luật và bảo mật dữ liệu nhạy cảm</li>
+<li>Vào nhóm zalo để được hỗ trợ nhanh chóng kịp thời</li>
+<li>Bắt đầu học tập với mục đích đúng [06:11]</li>
+</ul>
+</li>
+<li><strong>Copilot trong Outlook</strong> (7 bài giảng, 30 phút)<ul>
+<li>Tự động tổng hợp, trả lời, rà soát email đến hạn [04:23]</li>
+<li>Soạn email, tài liệu nhanh và đẹp với Copilot Canvas [05:09]</li>
+<li>Vẽ biểu đồ, tạo bảng dễ dàng với Copilot Canvas [08:22] (xem thử)</li>
+<li>Tạo "Lối tắt nhanh" tự động xử lý email tiết kiệm 90% thời gian thao tác [03:52]</li>
+<li>Bí quyết ra lệnh bằng giọng nói và 2 phiên bản Copilot trong Outlook [01:37]</li>
+<li>Tối ưu lịch làm việc với Copilot trên Calendar [02:40]</li>
+<li>Bình thản với biến động học tập [04:56]</li>
+</ul>
+</li>
+<li><strong>Cân bằng &amp; năng suất cá nhân</strong> (1 bài giảng, 5 phút)<ul>
+<li>Cân bằng công việc và cuộc sống với Viva Insight [05:20]</li>
+</ul>
+</li>
+<li><strong>Cá nhân hóa &amp; bảo mật Copilot</strong> (3 bài giảng, 19 phút)<ul>
+<li>Nâng cấp trí thông minh của Copilot bằng Instruction [03:20]</li>
+<li>Cài đặt chatbot lọc dữ liệu nhạy cảm khỏi tài liệu [11:48]</li>
+<li>Tìm hiểu chợ AI Agent của Copilot [04:15]</li>
+</ul>
+</li>
+<li><strong>Copilot trong Word / PowerPoint / Excel</strong> (4 bài giảng, 24 phút)<ul>
+<li>Copilot trong Microsoft Word [04:36]</li>
+<li>Ứng dụng Copilot trong PowerPoint [11:03]</li>
+<li>Copilot trong Excel [05:38]</li>
+<li>Nâng cao hiệu suất với Skill trong Excel [02:59]</li>
+</ul>
+</li>
+<li><strong>Sáng tạo nội dung trực quan</strong> (1 bài giảng, 4 phút)<ul>
+<li>Tạo ảnh, infographic, form, poster với Copilot [04:08]</li>
+</ul>
+</li>
+<li><strong>Mục đích học tập chân chính</strong> (1 bài giảng, 6 phút)<ul>
+<li>Tứ vô lượng tâm khi học AI [06:34]</li>
+</ul>
+</li>
+</ol>
+<h3>19. Tuyệt đỉnh ứng dụng ChatGPT Work và Codex AI Agent trong công việc thực tế</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/tuyet-dinh-ung-dung-chatgpt-work-va-codex-ai-agent-trong-cong-viec-thuc-te (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên: Lương Minh Thanh Jovis</li>
+<li>Giá: niêm yết 999,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 40%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 02/12/26; học viên đăng ký (tự công bố): 212</li>
+<li>Đối tượng (trang ghi): Người làm hành chính, nhân sự cần Tổng hợp biên bản, lập bảng theo dõi công việc, soạn hướng dẫn nội bộ, chuẩn bị tài liệu và Slide / Nhân viên kinh doanh, mua hàng, kế hoạch cần So sánh báo giá, tổng hợp doanh số, chuẩn bị hồ sơ khách hàng, theo dõi tiến độ và lập báo cáo / Cán bộ kỹ thuật, bảo trì, sản xuất, QA/QC cần Đọc tài liệu kỹ thuật, phân tích nhật ký vận hành, tổng hợp sai lệch, lập kế hoạch và kiểm tra dữ liệu theo quy tắc / Nhân viên marketing, truyền thông, đào tạo nội bộ cần bộ cần làm video giới thiệu sản phẩm, quảng cáo, bản tin nội bộ và hướng dẫn quy trình; tạo nhiều phiên bản từ một mẫu / Trưởng nhóm, quản lý bộ phận, chủ doanh nghiệp nhỏ cần nghiệp nhỏ cần chuẩn hóa cách làm báo cáo, kiểm tra đầu ra của nhân viên và xây dựng quy trình AI có thể bàn giao cho người khác</li>
+<li>Học được gì (trang ghi): Lựa chọn và phối hợp ChatGPT, ChatGPT Work và Codex theo từng công việc: sử dụng ChatGPT để phát triển ý tưởng và làm rõ yêu cầu; Work để nghiên cứu, tổng hợp và tạo tài liệu; Codex để xử lý file, xây dựng công cụ và triển khai quy trình có thực thi / Giao một công việc nhiều bước cho AI Agent: mô tả mục tiêu, cung cấp hồ sơ đầu vào, xác định quy tắc xử lý, yêu cầu sản phẩm đầu ra và tiêu chí nghiệm thu; theo dõi tiến độ và điều chỉnh khi Agent thực hiện chưa đúng / Thiết lập không gian làm việc cho một dự án: tổ chức tài liệu nguồn, bản nháp và sản phẩm hoàn chỉnh; xây dựng hướng dẫn làm việc trong AGENTS.md; quy định phạm vi truy cập, cách đặt tên file và những hành động cần phê duyệt / Đọc và tổng hợp thông tin từ nhiều tài liệu: yêu cầu Agent xử lý đồng thời Word, PDF, bảng tính và ghi chú; lập bảng thông tin có dẫn nguồn; phát hiện dữ kiện thiếu, nội dung mâu thuẫn và phiên bản tài liệu không còn phù hợp / Nghiên cứu và so sánh phương án phục vụ quyết định: xây dựng bảng so sánh báo giá, nhà cung cấp hoặc giải pháp theo tiêu chí; chuẩn hóa điều kiện so sánh; tạo bản đề xuất có căn cứ và danh sách vấn đề cần xác minh / Chuyển hồ sơ rời rạc thành bộ tài liệu công việc đồng nhất: từ biên bản họp và quy trình đầu vào, tạo hướng dẫn nội bộ, bảng phân công và slide trình bày; kiểm tra sự thống nhất về nội dung, số liệu, thời hạn và người phụ trách / Làm sạch và hợp nhất dữ liệu từ nhiều bảng tính: phát hiện dòng trùng, ô thiếu, sai định dạng ngày và sai đơn vị; áp dụng quy tắc xử lý; lưu nhật ký thay đổi và giữ nguyên dữ liệu nguồn để đối chiếu / Tạo báo cáo và dashboard phục vụ quản lý: tính các chỉ tiêu theo định nghĩa được cung cấp, xây dựng biểu đồ và bộ lọc, viết nhận xét có bằng chứng; kiểm tra tổng số và tỷ lệ trước khi bàn giao / Sử dụng plugin và ứng dụng kết nối để tổng hợp hồ sơ công việc: lấy thông tin từ tài liệu, email và lịch trong phạm vi được cấp quyền; tạo brief cuộc họp, agenda, danh sách việc cần theo dõi và bản nháp thư phản hồi / Lựa chọn, cài đặt và kiểm tra plugin phù hợp: xác định plugin cung cấp những Skill, công cụ hoặc kết nối nào; kiểm tra yêu cầu tài khoản và quyền truy cập; phân biệt chức năng đã cài đặt với chức năng đã kết nối và chạy thành công / Đóng gói một công việc lặp lại thành Skill: xây dựng hướng dẫn, mẫu đầu ra, tài liệu tham chiếu và bước kiểm tra; thử Skill với dữ liệu mới, dữ liệu thiếu và tình huống ngoại lệ; cập nhật phiên bản để tiếp tục sử dụng hoặc bàn giao / Thiết lập và kiểm tra tác vụ định kỳ khi tài khoản hỗ trợ: cấu hình nội dung cần xử lý, lịch chạy, múi giờ, nguồn dữ liệu và điều kiện thông báo; xem kết quả từng lần chạy, xử lý lỗi và tạm dừng tác vụ khi cần / Phân chia một nhiệm vụ lớn thành các tác vụ có thể kiểm tra riêng: tách việc nghiên cứu, xử lý dữ liệu, soạn tài liệu và rà soát; xác định đầu ra của từng phần; tổng hợp kết quả thành một bộ sản phẩm thống nhất / Phân tích nhật ký vận hành và hồ sơ bảo trì: chuẩn hóa log thiết bị, tính thời gian dừng máy, phân nhóm sự cố và đối chiếu hướng dẫn kỹ thuật; lập báo cáo cùng kế hoạch bảo trì dự thảo, phân biệt rõ bằng chứng, giả thuyết và nội dung cần kỹ sư xác nhận / Tạo công cụ nhỏ hỗ trợ kiểm tra chất lượng bằng Codex: mô tả quy tắc nghiệp vụ để Agent xây dựng công cụ nhập dữ liệu, kiểm tra giới hạn, lọc sai lệch và xuất danh sách xử lý; kiểm thử các trường hợp như dữ liệu trống, sai đơn vị và giá trị đúng bằng ngưỡng / Chuyển yêu cầu truyền thông thành kịch bản video có thể sản xuất: xác định người xem, thông điệp, lợi ích và lời kêu gọi hành động; viết lời đọc, nội dung trên màn hình và storyboard có thời gian cho từng cảnh / Sản xuất video quảng cáo 30 giây bằng ChatGPT, Codex và Remotion: dựng cảnh, tạo chuyển động, kết hợp hình ảnh, lời đọc, nhạc và phụ đề; xem trước, sửa theo mốc thời gian và xuất file MP4 từ tài sản được phép sử dụng / Tạo video hướng dẫn quy trình nội bộ khoảng 60 giây: chuyển tài liệu nghiệp vụ thành các bước dễ theo dõi; kết hợp ảnh minh họa, chú thích thao tác, lời đọc và phụ đề; kiểm tra tính đầy đủ và đúng thứ tự trước khi bàn giao / Bàn giao một quy trình AI có thể sử dụng lại trong công việc: hoàn thành dự án cuối khóa theo hướng văn phòng, kỹ thuật hoặc truyền thông; cung cấp sản phẩm, workflow hoặc Skill, hướng dẫn chạy lại, nhật ký thay đổi và bằng chứng kiểm tra với đầu vào mới</li>
+<li>Gồm: Video 10h 20m giờ học Article 0 bài viết chuyên môn Material 10 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 9 Chương, 86 bài giảng, 10h 20m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Chương 1: Thiết lập cộng sự AI và hoàn thành việc đầu tiên</strong> (16 bài giảng, 2 giờ 2 phút)<ul>
+<li>Giới thiệu nội dung chương trình [06:35] (xem thử)</li>
+<li>Link tham gia cộng đồng ChatGPT Work - Codex AI Agent</li>
+<li>Mất tiền dùng AI hay trả lương cho một nhân sự số? [07:50]</li>
+<li>Chọn Chat, Work hay Codex cho từng đầu việc [09:08] (xem thử)</li>
+<li>Tải ChatGPT Desktop để làm việc với AI Agent [05:33]</li>
+<li>Tải tài liệu thực hành chương 1 [00:08]</li>
+<li>Tùy chỉnh quan trọng trên ChatGPT [08:14] (xem thử)</li>
+<li>Tùy chỉnh nâng cao trên ChatGPT [12:03] (xem thử)</li>
+<li>Tùy chỉnh nâng cao trên Codex AI Agent (phần 1) [18:05] (xem thử)</li>
+<li>Tùy chỉnh nâng cao trên Codex AI Agent (phần 2) [07:33]</li>
+<li>Bắt đầu làm việc với AI Agent đầu tiên [02:58]</li>
+<li>Tổ chức thư mục sắp xếp File [07:40]</li>
+<li>Lập kế hoạch cho AI Agent [06:26] (xem thử)</li>
+<li>Khung tư duy IPO quan trọng [05:25] (xem thử)</li>
+<li>Chạy AI Agent đầu tiên và kết quả bất ngờ - phần 1 [14:00]</li>
+<li>Chạy AI Agent đầu tiên và kết quả bất ngờ - phần 2 [10:55]</li>
+</ul>
+</li>
+<li><strong>Chương 2: Xây dựng Skill chuyên sâu cho công việc</strong> (10 bài giảng, 1 giờ 10 phút)<ul>
+<li>Giới thiệu chương 02 về Skill [01:56]</li>
+<li>Giải thích dễ hiểu về Skill và đóng gói Skill [06:41]</li>
+<li>Bóc tách chi tiết cấu trúc 1 Skill [08:30] (xem thử)</li>
+<li>Tải tài liệu thực hành chương 2 [00:08]</li>
+<li>Cùng xây dựng chi tiết File Skill.md phần 1 [05:47] (xem thử)</li>
+<li>Cùng xây dựng chi tiết File Skill.md phần 2 [08:16]</li>
+<li>Cùng xây dựng chi tiết File Skill.md phần 3 [08:30]</li>
+<li>Lập kế hoạch và xây dựng skill [17:10]</li>
+<li>Kiểm tra kết quả và lưu Skill [06:42]</li>
+<li>Bí quyết tự xây dựng Skill cho riêng mình [06:42]</li>
+</ul>
+</li>
+<li><strong>Chương 3: Nghiên cứu có nguồn và so sánh phương án mua hàng</strong> (10 bài giảng, 1 giờ 7 phút)<ul>
+<li>Tài tài liệu chương 03 về [02:25]</li>
+<li>Nhận nhiều báo giá từ nhiều nhà cung cấp khác nhau [07:31]</li>
+<li>Bắt đầu chạy yêu cầu cho AI Agent [04:46]</li>
+<li>Chia sẻ tâm huyết về chọn lựa mô hình AI [04:32]</li>
+<li>Biến yêu cầu mua sắm thành bộ tiêu chí [09:05]</li>
+<li>Giải thích dễ hiểu về Benchmark [09:41]</li>
+<li>Đưa về cùng điều kiện và tính toán công thức để tìm nhà cung cấp tối ưu [04:15]</li>
+<li>Làm thế nào để tin cậy vào kết quả trả về từ AI? [05:28]</li>
+<li>Kiểm tra độc lập các phép tính và lựa chọn nhà cung cấp tối ưu [08:39]</li>
+<li>Đóng gói toàn bộ thành trợ lý AI Agent chuyên cho phân tích và lựa chọn NCC [11:11]</li>
+</ul>
+</li>
+<li><strong>Chương 4: HOT - Bảo mật bắt buộc khi ứng dụng AI/AI Agent với dữ liệu nội bộ</strong> (6 bài giảng, 40 phút)<ul>
+<li>Tầm quan trọng và lý do cần bảo mật thông tin khi ứng dụng AI/AI Agent [05:22]</li>
+<li>Hướng dẫn cài đặt công cụ hỗ trợ bảo mật và an toàn thông tin [03:40]</li>
+<li>Thực hành ẩn danh trên dữ liệu thật [11:23]</li>
+<li>Phân tích dữ liệu với AI và File ánh xạ [07:41]</li>
+<li>Giải mã ngược để quay về dữ liệu gốc [08:26]</li>
+<li>Thực hành ẩn danh File Word và PDF [04:15]</li>
+</ul>
+</li>
+<li><strong>Chương 5: Làm sạch số liệu và tạo báo cáo quản trị có thể kiểm tra</strong> (11 bài giảng, 1 giờ 23 phút)<ul>
+<li>Phân tích đề bài chương 05 [05:01]</li>
+<li>Lưu ý về ẩn danh dữ liệu nhạy cảm [05:28]</li>
+<li>Hướng dẫn nhanh xây dựng Benchmark [07:54]</li>
+<li>Phân tích dữ liệu với Agent tích hợp Excel [03:43]</li>
+<li>Cài đặt Extension tuyệt vời này cho Excel [08:20]</li>
+<li>Huấn luyện trợ lý Agent phân tích dữ liệu [04:09]</li>
+<li>Chuẩn hóa và làm sạch dữ liệu chuyên sâu [18:31]</li>
+<li>Thực hành phân tích và đưa ra giả định [10:53]</li>
+<li>Bắt đầu xây dựng Dashboard chuyên nghiệp [04:14]</li>
+<li>Chia sẻ về 1 số thư viện code python [03:32]</li>
+<li>Xây dựng và hoàn thiện Dashboard [11:49]</li>
+</ul>
+</li>
+<li><strong>Chương 6: Từ hồ sơ rời thành bộ tài liệu và slide đồng nhất</strong> (11 bài giảng, 1 giờ 3 phút)<ul>
+<li>Giới thiệu chương học [08:22] (xem thử)</li>
+<li>Tải tài liệu chương học [00:08]</li>
+<li>Thấu hiểu về Plugin trong ChatGPT Work [05:04]</li>
+<li>Xây dựng chi tiết Plugin thiết kế Slide [13:35]</li>
+<li>Thiết kế nội dung cho bộ Slide [09:22]</li>
+<li>Hot - Tặng ebook thiết kế Slide sâu [02:12]</li>
+<li>Bắt tay vào thiết kế Slide chuyên nghiệp [08:31]</li>
+<li>Lưu ý trong quá trình AI Agent chạy [00:59]</li>
+<li>Bổ sung thêm background cho Slide [05:11]</li>
+<li>Edit và chỉnh sửa thêm một số Slide [06:22]</li>
+<li>Hoàn thiện bộ Slide chuyên nghiệp [03:35]</li>
+</ul>
+</li>
+<li><strong>Chương 7: Khai thác Không gian (Space), lập lịch tự động và Dots Super Agent</strong> (9 bài giảng, 1 giờ 10 phút)<ul>
+<li>Giới thiệu chương 7 [01:08]</li>
+<li>Bí quyết khai thác và tối ưu token hơn [05:08]</li>
+<li>Lập danh sách việc cần làm trong Space [11:03]</li>
+<li>Xây dựng Slide tư duy hệ thống với Space [07:09]</li>
+<li>Chỉnh sửa bộ Slide tư duy hệ thống [06:57]</li>
+<li>Thiết kế nhanh website tương tác .html [04:08]</li>
+<li>Lập lịch update thuế và báo cáo tự động [13:27]</li>
+<li>Trợ lý thông báo qua mail tự động hằng tuần [04:47]</li>
+<li>Thử sức với Dots - Super Agent [16:44]</li>
+</ul>
+</li>
+<li><strong>Chương 8: Phân tích hồ sơ kỹ thuật và lập kế hoạch bảo trì</strong> (10 bài giảng, 1 giờ 33 phút)<ul>
+<li>Đề bài kỹ thuật giao việc theo câu hỏi vận hành [05:47]</li>
+<li>Tải toàn bộ tài liệu chương 08 về [00:08]</li>
+<li>Nghiên cứu đề bài kỹ thuật sản xuất [08:14]</li>
+<li>Làm rõ và phản hồi yêu cầu kỹ thuật [10:05]</li>
+<li>Xây dựng phiếu giao việc kỹ thuật [09:24]</li>
+<li>Chuẩn hóa phiếu kỹ thuật và tắt tính năng tự động điều khiển máy tính của Agent [08:14]</li>
+<li>Chuẩn hóa log kỹ thuật - dừng máy [16:07]</li>
+<li>Tính downtime và xếp nhóm sự cố [08:30]</li>
+<li>Hoàn thiện tính Downtime và biểu đồ Pareto [16:21]</li>
+<li>Đối chiếu hướng dẫn bảo trì [10:10]</li>
+</ul>
+</li>
+<li><strong>Chương 9: Xây dựng Add-in tự động gộp và đối soát File báo cáo với Codex Agent</strong> (3 bài giảng, 8 phút)<ul>
+<li>Demo Tool Add-in tự động gộp và đối soát báo cáo nhiều kỳ trên Excel [05:16] (xem thử)</li>
+<li>Tải tài liệu chương 09 về [00:08]</li>
+<li>Xác định nhu cầu thực sự trước khi xây Tool [02:59]</li>
+</ul>
+</li>
+</ol>
+<h3>20. Ứng dụng Copilot bảo mật trong Doanh nghiệp - Từ nền tảng AI bảo mật đến Agent Copilot chuyên trách trong doanh nghiệp</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/tuyet-dinh-copilot-trong-doanh-nghiep-tu-nen-tang-ai-bao-mat-den-agent-copilot-chuyen-trach-trong-doanh-nghiep (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên: Lương Minh Thanh Jovis</li>
+<li>Giá: niêm yết 1,000,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 40%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 04/11/26; học viên đăng ký (tự công bố): 173</li>
+<li>Đối tượng (trang ghi): Nhân sự Hành chính, nhân sự, tài chính – kế toán, pháp chế, kinh doanh, marketing, chăm sóc khách hàng / Nhân sự Mua hàng, chuỗi cung ứng, logistics, kế hoạch, kỹ thuật, chất lượng, PMO và điều phối sản xuất / Người lập báo cáo điều hành, theo dõi công việc, duyệt tài liệu và triển khai trợ lý AI cho đội nhóm</li>
+<li>Học được gì (trang ghi): Giảm thời gian tổng hợp thông tin từ việc đọc hồ sơ, email, biên bản và tìm quyết định đã xác nhận nhanh hơn; giảm thao tác sao chép lặp lại / Báo cáo có nguồn và có thể kiểm: liên kết từng nhận xét với dữ liệu nguồn, công thức hoặc điều khoản; phân biệt sự thật với giả định / Nâng chất lượng sản phẩm Office từ việc tạo văn bản, bảng Excel và slide trình quản lý nhất quán về cấu trúc, thể thức, thông điệp và số liệu / Chuẩn hóa nghiệp vụ liên phòng ban: Dùng Prompt, mẫu kiểm chứng, Notebook, Agent và cách bàn giao công việc qua Microsoft 365 / Kiểm soát rủi ro thông tin: Gắn phân loại dữ liệu, quyền truy cập, điểm duyệt và trách nhiệm con người vào quy trình sử dụng AI / Hình thành nền tảng tự động hóa: Nhận diện tác vụ lặp lại và xây thử flow có xác nhận, nhật ký xử lý và nhánh ngoại lệ</li>
+<li>Gồm: Video 4h 18m giờ học Article 0 bài viết chuyên môn Material 7 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 5 Chương, 37 bài giảng, 4h 18m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Chương 1: Giới thiệu về khóa học và tài liệu thực hành</strong> (13 bài giảng, 1 giờ 16 phút)<ul>
+<li>Giới thiệu khóa học Copilot chuyên sâu [04:35] (xem thử)</li>
+<li>Tham gia nhóm lớp Copilot Doanh nghiệp trên Zalo</li>
+<li>Tải toàn bộ tài liệu bài giảng 161 trang Slide [01:32]</li>
+<li>Giá trị của Copilot với hệ sinh thái công việc tại Doanh nghiệp [04:17]</li>
+<li>Giá trị của khóa học Copilot dành cho Doanh nghiệp này [06:14]</li>
+<li>Truy cập giao diện chính Copilot theo 3 cách [05:37]</li>
+<li>Phân biệt các Version Copilot từ cá nhân tới Copilot bảo mật tại Doanh nghiệp [11:40]</li>
+<li>Đăng nhập Copilot bằng tài khoản Doanh nghiệp và lưu ý chi tiết [05:31]</li>
+<li>Lưu ý khi đăng nhập tài khoản Doanh nghiệp bằng Microsoft Edge [01:17]</li>
+<li>Chia sẻ thêm về tính năng Work IQ [02:15]</li>
+<li>HOT - Nghiên cứu của giảng viên - 4 vùng không gian làm việc hiệu quả [17:41]</li>
+<li>Cài đặt ngôn ngữ thống nhất Tiếng Anh [05:19]</li>
+<li>Quan trọng - Cơ chế làm việc và bảo mật của Copilot mà Anh Chị cần biết [10:15]</li>
+</ul>
+</li>
+<li><strong>Chương 2: Bảo mật dữ liệu, ẩn danh dữ liệu nhạy cảm khi dùng AI</strong> (7 bài giảng, 50 phút)<ul>
+<li>Các nguyên tắc bảo mật, Quyền truy cập và bảo vệ dữ liệu [08:42]</li>
+<li>Ẩn danh tài liệu Word, Excel, PDF [06:21]</li>
+<li>HOT - Cài đặt Tool ẩn danh dữ liệu do giảng viên nghiên cứu và phát triển [03:37]</li>
+<li>HOT - Thực hành ẩn danh dữ liệu nội bộ ở File Excel phức tạp [11:20]</li>
+<li>Phân tích cùng AI với dữ liệu đã ẩn danh [07:38]</li>
+<li>HOT - Giải mã ngược quay về dữ liệu gốc [08:23]</li>
+<li>HOT - Tiến hành ẩn danh File Word và File PDF [04:12]</li>
+</ul>
+</li>
+<li><strong>Chương 3: Cá nhân hóa trợ lý Copilot</strong> (2 bài giảng, 15 phút)<ul>
+<li>Bắt đầu cá nhân hóa Copilot [02:51]</li>
+<li>Thực hành chi tiết cá nhân hóa trợ lý Copilot [12:24]</li>
+</ul>
+</li>
+<li><strong>Chương 4: Làm việc với Copilot theo mô hình IPO</strong> (3 bài giảng, 27 phút)<ul>
+<li>Giải thích dễ hiểu về mô hình IPO [04:53]</li>
+<li>Sắp xếp ưu tiên công việc với Copilot [18:44]</li>
+<li>Lập kế hoạch và trực quan hóa để dễ theo dõi [03:53]</li>
+</ul>
+</li>
+<li><strong>Chương 5: Xây dựng trợ lý Excel chuyên sâu với Skill để tối ưu nhiều công việc</strong> (12 bài giảng, 1 giờ 28 phút)<ul>
+<li>Giới thiệu về khả năng của trợ lý Excel Agent Copilot chuyên sâu [08:25]</li>
+<li>Tải tài liệu thực hành toàn chương về [01:41]</li>
+<li>Xây dựng trợ lý Excel Agent Copilot phần 1 [08:36]</li>
+<li>Xây dựng trợ lý Excel Agent Copilot phần 2 [12:15]</li>
+<li>Xây dựng trợ lý Excel Agent Copilot phần 3 [12:45]</li>
+<li>Xử lý hàm chuyên sâu phần 1 [13:50]</li>
+<li>Xử lý hàm chuyên sâu phần 2 [07:31]</li>
+<li>Tính toán chuyên sâu các thông số và hàm phần 1 [05:42]</li>
+<li>Tính toán chuyên sâu các thông số và hàm phần 2 [06:29]</li>
+<li>Mẹo để Copilot có thêm vòng lặp ghi nhớ [02:34]</li>
+<li>Phân tích dữ liệu từ thống kê và tới hỗ trợ ra quyết định phần 1 [03:50]</li>
+<li>Phân tích dữ liệu từ thống kê và tới hỗ trợ ra quyết định phần 2 [05:21]</li>
+</ul>
+</li>
+</ol>
+<h3>21. Ứng dụng AI Agent với Antigravity: Tự động hóa công việc và quy trình doanh nghiệp</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/ung-dung-ai-agent-voi-antigravity-tu-dong-hoa-cong-viec-va-quy-trinh-doanh-nghiep (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên: Bạch Cảnh Kỳ</li>
+<li>Giá: niêm yết 748,500đ -&gt; bán 599,000đ (trang ghi tiết kiệm 19%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 20/11/26; học viên đăng ký (tự công bố): 72</li>
+<li>Đối tượng (trang ghi): Nhân viên văn phòng muốn tự động hóa công việc, tiết kiệm thời gian với AI Agent / Chủ doanh nghiệp, nhà quản lý muốn tối ưu quy trình và nâng cao năng suất bằng AI / Nhân viên marketing, kinh doanh muốn dùng AI nghiên cứu thị trường và tìm kiếm khách hàng / Người mới, không biết lập trình muốn tự xây dựng AI Agent, ứng dụng và website / Nhân viên văn phòng muốn tự động hóa công việc, xử lý tài liệu và nâng cao năng suất với AI Agent / Cán bộ, công chức, viên chức muốn ứng dụng AI để soạn thảo văn bản, tổng hợp báo cáo và tối ưu công việc hành chính</li>
+<li>Học được gì (trang ghi): Sử dụng thành thạo Antigravity để thiết lập, cá nhân hóa và vận hành AI Agent / Xây dựng hệ thống AI Agent với Knowledge, Workflow, Skill và Rule / Tự động hóa công việc văn phòng như xử lý tài liệu, tổng hợp báo cáo và nghiên cứu thông tin / Ứng dụng AI Agent trong doanh nghiệp để hỗ trợ marketing, kinh doanh / Kết nối Antigravity với NotebookLM để khai thác và quản lý tri thức đa phòng ban / 1. Ứng dụng Vibe Coding để tự xây dựng website và công cụ quản lý công việc mà không cần giỏi lập trình</li>
+<li>Gồm: Video 3h 30m giờ học Article 0 bài viết chuyên môn Material 0 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 7 Chương, 29 bài giảng, 3h 30m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Bắt đầu hành trình học AI Agent</strong> (3 bài giảng, 2 phút)<ul>
+<li>Giới thiệu giảng viên và nội dung khóa học [01:39]</li>
+<li>Giới thiệu nội dung khóa học [00:55]</li>
+<li>Hướng dẫn tham gia nhóm học viên và nhận hỗ trợ</li>
+</ul>
+</li>
+<li><strong>Làm quen và thiết lập Antigravity</strong> (6 bài giảng, 40 phút)<ul>
+<li>Tìm hiểu Antigravity và cách bắt đầu sử dụng AI Agent [14:57]</li>
+<li>Cài đặt và lựa chọn phiên bản Antigravity phù hợp với nhu cầu [02:07]</li>
+<li>Chatbot và AI Agent khác nhau ở điểm nào? [03:19]</li>
+<li>Khám phá giao diện và các tính năng chính của Antigravity [06:46]</li>
+<li>Thiết lập Antigravity theo cách làm việc của bạn [08:50]</li>
+<li>Nên sử dụng Antigravity miễn phí hay trả phí? [04:17]</li>
+</ul>
+</li>
+<li><strong>Những kiến thức cần biết để làm việc hiệu quả với AI Agent</strong> (7 bài giảng, 52 phút)<ul>
+<li>Hiểu cách AI tính chi phí và tối ưu khi sử dụng [06:03]</li>
+<li>Context Window là gì? Vì sao AI có thể quên nội dung trước đó? [04:47]</li>
+<li>Hướng dẫn viết prompt và giao nhiệm vụ cho AI Agent [07:42]</li>
+<li>Những lưu ý về bảo mật thông tin khi làm việc với AI [05:57]</li>
+<li>Tìm hiểu Knowledge và Workflow trong hệ thống AI Agent [08:22]</li>
+<li>Hướng dẫn tạo Skill để AI thực hiện công việc theo yêu cầu [08:35]</li>
+<li>Thiết lập Rules giúp AI làm việc đúng quy tắc [10:41]</li>
+</ul>
+</li>
+<li><strong>Thực hành ứng dụng AI Agent vào công việc hằng ngày</strong> (4 bài giảng, 42 phút)<ul>
+<li>Sắp xếp và quản lý hàng loạt tài liệu tự động bằng AI Agent [12:39]</li>
+<li>Theo dõi thị trường và phân tích đối thủ cạnh tranh với AI [08:07]</li>
+<li>Tạo trợ lý AI hỗ trợ tra cứu và phân tích văn bản pháp luật [10:31]</li>
+<li>Sử dụng AI Agent để lên ý tưởng, biên soạn và hoàn thiện sách [11:17]</li>
+</ul>
+</li>
+<li><strong>Ứng dụng AI Agent trong marketing, kinh doanh và quản lý tri thức</strong> (4 bài giảng, 41 phút)<ul>
+<li>Khai thác dữ liệu Facebook để tìm kiếm khách hàng tiềm năng [10:25]</li>
+<li>Phân tích bình luận TikTok để hiểu khách hàng và phát triển nội dung [10:25]</li>
+<li>Hướng dẫn tích hợp NotebookLM vào Antigravity [08:48]</li>
+<li>Khai thác dữ liệu nhiều phòng ban thông qua Antigravity và NotebookLM [12:05]</li>
+</ul>
+</li>
+<li><strong>Tự xây dựng ứng dụng và website bằng Vibe Coding</strong> (4 bài giảng, 30 phút)<ul>
+<li>Tìm hiểu Vibe Coding và cách tạo ứng dụng mà không cần giỏi lập trình [02:33]</li>
+<li>Thực hành tạo ứng dụng quản lý công việc cá nhân bằng AI [08:02]</li>
+<li>Cài đặt Node.js, Git, GitHub và Vercel để phát triển ứng dụng [07:08]</li>
+<li>Từng bước thiết kế và xây dựng website với Antigravity [12:25]</li>
+</ul>
+</li>
+<li><strong>Hoàn thành khóa học</strong> (1 bài giảng, 0 phút)<ul>
+<li>Tổng kết kiến thức và định hướng ứng dụng sau khóa học [00:40]</li>
+</ul>
+</li>
+</ol>
+<h3>22. Xây Dựng Hệ Thống Trợ Lý AI &amp; Tự Động Hóa Công Việc Văn Phòng Toàn Diện</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/xay-dung-he-thong-tro-ly-ai-tu-dong-hoa-cong-viec-van-phong-toan-dien (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên: Partner Alobase</li>
+<li>Giá: niêm yết 599,000đ -&gt; bán 499,000đ (trang ghi tiết kiệm 16%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 25/11/26; học viên đăng ký (tự công bố): 69</li>
+<li>Đối tượng (trang ghi): Chủ doanh nghiệp, cấp quản lý, trưởng phòng, trưởng nhóm, chuyên viên, nhân sự, solopreneur</li>
+<li>Học được gì (trang ghi): Giao việc cho AI bằng bối cảnh, không chỉ bằng câu lệnh: Hiểu vì sao AI trả lời đúng kiến thức chung nhưng hay sai với việc cụ thể của mình. Biết chuẩn bị hồ sơ bối cảnh (mình là ai, mục tiêu, người nhận, dữ liệu nguồn, mẫu tham khảo) và nắm phần kiến thức tối thiểu để tự kiểm tra, sửa và chịu trách nhiệm với kết quả AI làm ra / Dọn kho tài liệu để AI tự hiểu: Áp dụng 4 kỹ thuật chuẩn hóa: đặt tên tệp theo công thức (loại tài liệu, nội dung, phiên bản, ngày), chuyển hàng loạt Word, PDF sang định dạng AI đọc tốt nhất, sắp lại bố cục bên trong tệp và tổ chức thư mục đầu vào, đầu ra rõ ràng. Tài liệu tự nói lên nó là gì, không phải giải thích lại mỗi lần / Xây kho tri thức một nguồn chuẩn: Chưng cất tài liệu thô thành các đơn vị tri thức gọn, mỗi đơn vị trả lời 3 câu: đây là gì, làm thế nào, vì sao làm vậy. Mỗi thông tin chỉ có một bản chuẩn duy nhất, AI tra cứu không bị lẫn bản cũ bản mới / Thiết kế quy trình có trạm kiểm soát: Biến một việc nhiều bước thành quy trình AI phải làm đúng thứ tự, không được nhảy cóc. Thiết kế ngược từ kết quả cần có, đặt điểm dừng để người duyệt trước khi đi tiếp. Thực hành đóng gói quy trình 8 bước tự thiết kế ảnh bìa báo cáo, gọi bằng một lệnh / Đóng gói kỹ năng chuyên môn: Nâng quy trình thành kỹ năng (Skill) có kèm file mẫu, tài liệu hướng dẫn và công cụ kiểm tra chất lượng, để AI linh hoạt theo từng tình huống mà vẫn nằm trong khuôn khổ. Kỹ năng được cải tiến dần qua mỗi lần dùng theo vòng PDCA / Ghép thành phòng ban AI có luật lệ: Vận hành theo mô hình 1 người chỉ huy, 1 trợ lý điều phối và N trợ lý chuyên môn. Đặt bộ luật 2 tầng (luật chung cho toàn hệ thống và luật riêng cho từng dự án) để AI không tự ý xóa dữ liệu hay làm vượt phạm vi. Thực hành dựng phòng nhân sự AI tự viết mô tả công việc, chấm 15 hồ sơ ứng viên theo công thức và xuất kết quả ra Excel / Tài sản mang về: Bộ kỹ năng mẫu (thiết kế quy trình, thiết kế kỹ năng, xây kho tri thức, cấu trúc hóa nội dung), 3 bộ phòng ban AI dựng sẵn (nhân sự, rà soát hợp đồng, chăm sóc khách hàng qua Zalo) và bài tập cuối khóa tự động hóa tính lương, để Anh Chị chỉnh lại cho công việc của chính mình</li>
+<li>Gồm: Video 2h 35m giờ học Article 0 bài viết chuyên môn Material 6 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 7 Chương, 14 bài giảng, 2h 35m giờ học</li>
+</ul>
+<p>Chương và bài (như trang ghi; thời lượng mm:ss; "xem thử" = bài học thử):</p>
+<ol>
+<li><strong>Cài đặt Bộ công cụ AI</strong> (1 bài giảng, 14 phút)<ul>
+<li>Cài đặt Bộ công cụ AI [14:41] (xem thử)</li>
+</ul>
+</li>
+<li><strong>Kỹ thuật thiết lập bối cảnh</strong> (2 bài giảng, 22 phút)<ul>
+<li>Kỹ thuật thiết lập bối cảnh [13:58] (xem thử)</li>
+<li>Nạp bối cảnh Gemini và Thiết kế Landing Page Canvas [08:49] (xem thử)</li>
+</ul>
+</li>
+<li><strong>Sự minh bạch dữ liệu</strong> (3 bài giảng, 32 phút)<ul>
+<li>Sự minh bạch dữ liệu và 4 kỹ thuật chuẩn chị [09:58] (xem thử)</li>
+<li>Tổ chức thư mục và chuyển đổi tài liệu sang Markdown [08:48] (xem thử)</li>
+<li>Đổi tên tệp tự động và cấu trúc tài liệu [13:20] (xem thử)</li>
+</ul>
+</li>
+<li><strong>Kiến trúc kho tri thức SSOT</strong> (2 bài giảng, 19 phút)<ul>
+<li>Tư duy quy trình Workflow - Checkpoints - Reverse [10:58] (xem thử)</li>
+<li>Đóng gói Workflow, 8 bước thiết kế ảnh bìa [08:07] (xem thử)</li>
+</ul>
+</li>
+<li><strong>Tư duy quy trình Workflow</strong> (2 bài giảng, 19 phút)<ul>
+<li>Tư duy quy trình Workflow _ Checkpoint _ Reverse _ IPO [10:58] (xem thử)</li>
+<li>Đóng gói Workflow, 8 bước thiết kế ảnh bìa [08:07] (xem thử)</li>
+</ul>
+</li>
+<li><strong>Đóng gói kỹ năng Skills PDCA</strong> (2 bài giảng, 27 phút)<ul>
+<li>Đóng gói kỹ năng Skills 5 thành tố và PDCA [14:00] (xem thử)</li>
+<li>Nâng cấp Workflow thành Skills và xoay vòng PDCA [13:32] (xem thử)</li>
+</ul>
+</li>
+<li><strong>Ghép nối hệ thống nhân sự AI</strong> (2 bài giảng, 20 phút)<ul>
+<li>Ghép nối hệ thống 1-1-N [09:18] (xem thử)</li>
+<li>Thiết lập rule 2 tầng và phòng nhân sự AI [11:03] (xem thử)</li>
+</ul>
+</li>
+</ol>
+<h2>Giới hạn</h2>
+<ul>
+<li>Không phải xem video bài giảng; chỉ đọc danh sách chương/bài và mô tả trên trang khoá. Chưa xem bài học thử.</li>
+<li>Số chương/bài ở dòng "Quy mô" là số trang ghi; danh sách bên dưới có thể nhiều hơn một vài mục (bài kiểm tra, tài liệu không có thời lượng) hoặc lệch 1 chương ở khoá 13 chương/12 tiêu đề (san-xuat-video-bang-cong-nghe-ai).</li>
+<li>Trang không công bố lịch, tài khoản trả phí cần có, chứng chỉ hay hỗ trợ sau khoá trong phần danh sách; chỉ ghi những gì trang hiển thị.</li>
+<li>Khoá có slug <code>test-13123123318</code> (Google Gemini thực chiến) hiển thị công khai trong danh mục, có thể là trang chưa hoàn thiện (0 đánh giá).</li>
+<li>Đã loại (không có nội dung AI): Excel Mastery (excel-mastery-lam-nhanh...), Tài sản số (tai-san-so...), Leadership Goal Setting, Nghiệp vụ hành chính văn phòng HCNS A-Z, Ứng dụng Excel trong quản lý dự án phần mềm, Tạo báo cáo mua hàng chuyên nghiệp. Hai slug cũ gpt01-tuyet-dinh-ung-dung-chatgpt và chatgpt-ap-dung-...-2023 chuyển hướng 301 về khoá đã liệt kê (không tính hai lần).</li>
+</ul>
+<h2>Site mới thấy</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:578px"><colgroup><col style="width:210px"><col style="width:177px"><col style="width:191px"></colgroup>
+<thead>
+<tr>
+<th>URL</th>
+<th>Là gì</th>
+<th>Vì sao đáng chú ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>https://gitiho.com/sitemap/sitemap-courses.xml</td>
+<td>Sitemap 623 khoá của Gitiho</td>
+<td>liệt kê đủ khoá, đọc được không cần JS</td>
+</tr>
+<tr>
+<td>https://gitiho.com/category/203-ung-dung-ai-trong-cong-viec</td>
+<td>Danh mục "Ứng dụng AI trong công việc" (70 khoá)</td>
+<td>trang danh mục render sẵn, có phân trang ?page=2,3</td>
+</tr>
+</tbody>
+</table></div><div class="src">Nguồn: <code>research/vn-ai-course-gitiho-1of3-2026-12-03.md</code> (bản .md cho agent đọc)</div></main></body></html>

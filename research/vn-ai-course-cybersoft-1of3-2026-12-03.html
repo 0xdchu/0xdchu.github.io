@@ -1,0 +1,304 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CyberSoft: khoá học AI, nội dung công bố (phần 1/3: Ứng dụng AI và Vibe Code) (2026-12-03)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--bg:#fff;--accent:#1d4ed8;--soft:#f6f7f9;--col-odd:#faf8f5;--col-even:#ffffff;--th-odd:#f1ede6;--th-even:#e8edf5}
+@media (prefers-color-scheme:dark){:root{--fg:#e8e8e8;--muted:#9a9a9a;--line:#333;--bg:#121212;--accent:#7aa2ff;--soft:#1c1c1c;--col-odd:#1a1917;--col-even:#121212;--th-odd:#24221f;--th-even:#1c2026}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:24px 18px 80px}
+a{color:var(--accent)}
+h1{font-size:1.7rem;line-height:1.3;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:1.8em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4em 0 .4em}
+p,li{max-width:75ch}
+code{font:.88em "JetBrains Mono",ui-monospace,monospace;background:var(--soft);padding:.1em .35em;border-radius:4px}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow:auto}
+pre code{background:none;padding:0}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block;margin:1em 0;background:#fff}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+th:last-child,td:last-child{border-right:none}
+td:nth-child(odd){background:var(--col-odd)}
+td:nth-child(even){background:var(--col-even)}
+th{position:sticky;top:0;font-weight:600}
+th:nth-child(odd){background:var(--th-odd)}
+th:nth-child(even){background:var(--th-even)}
+tr:last-child td{border-bottom:none}
+blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--accent);background:var(--soft)}
+.top{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.src{font-size:.85rem;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+.list li{margin:.35em 0}
+.date{color:var(--muted);font-size:.85rem;margin-left:.4em}
+.group{margin-top:1.6em}
+</style></head><body><main><div class="top"><a href="../index.html">← Tất cả báo cáo</a></div><h1>CyberSoft: khoá học AI, nội dung công bố (phần 1/3: Ứng dụng AI và Vibe Code) (2026-12-03)</h1>
+<p>Phạm vi: các khoá AI công khai của CyberSoft Academy (cybersoft.edu.vn). Cách chia 3 phần: 1/3 = nhóm "Ứng dụng AI" và "Vibe Code" (khoá ngắn, người đi làm); 2/3 = nhóm "Doanh nghiệp" (đào tạo in-house); 3/3 = lộ trình kỹ sư AI/data và FullStack Tester.
+Ngày đọc: 2026-12-03, bằng WebFetch (trang đọc được hết, không cần read-blocked). Nguồn chính: https://cybersoft.edu.vn/danh-sach-khoa-hoc/ và các trang khoá nêu bên dưới.</p>
+<p>Nhãn độ tin: A = đọc trực tiếp trang khoá của CyberSoft; B = bên thứ ba; C = chỉ có tên. Số tự công bố (số học viên, tỷ lệ việc làm) ghi "tự công bố".</p>
+<p>Đơn vị này có tổng 22 khoá AI công khai; report này gồm 7 khoá: AI Coworker với Claude, Ứng dụng AI trong Công việc và Văn phòng, N8N AI Automation, Vibe Code Web, Vibe Code App Mobile, AI Agent Testing, Vibe Data Analysis. Phần 2/3 có 8 khoá, phần 3/3 có 7 khoá. Đã loại 2 khoá không có nội dung AI trong giáo trình: Power BI Doanh nghiệp, Phân tích dữ liệu chuyên sâu (SQL, Power BI, ETL Python) (xem phần 3/3).</p>
+<h2>Giới thiệu đơn vị</h2>
+<ul>
+<li>Trung tâm đào tạo CNTT CyberSoft Academy, cơ sở ở TP.HCM (Quận 1, Quận 3, Gò Vấp), Đà Nẵng (có cả Cần Thơ cho lớp Testing).</li>
+<li>Kênh bán: trang khoá có form đăng ký, Zalo, Messenger, hotline 0961 05 10 14. Giá niêm yết gạch, giá "early bird" cho 15-20 suất đầu mỗi lớp, và nhắn tin để xin giá tốt hơn.</li>
+<li>Mọi khoá ở đây: học Online Live chung lớp với offline, hoặc offline tại cơ sở; tặng 5 ebook "trị giá 5.000.000" và nhóm Zalo hỗ trợ trọn đời (tự công bố giá trị).</li>
+</ul>
+<h2>Bảng tổng quan</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:1021px"><colgroup><col style="width:169px"><col style="width:165px"><col style="width:205px"><col style="width:183px"><col style="width:209px"><col style="width:90px"></colgroup>
+<thead>
+<tr>
+<th>Khoá</th>
+<th>Hình thức / độ dài</th>
+<th>Giá niêm yết -&gt; giá bán (VND)</th>
+<th>Đối tượng</th>
+<th>Nguồn</th>
+<th>Tin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI Coworker với Claude</td>
+<td>4 buổi x 2,5 giờ, 2 tuần</td>
+<td>3.899.000 -&gt; 3.299.000 offline / 2.799.000 online (early bird 20 suất)</td>
+<td>Người đi làm, không cần biết code</td>
+<td>https://cybersoft.edu.vn/ung-dung-ai/ai-coworker-claude/</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Ứng dụng AI trong Công việc và Văn phòng</td>
+<td>4 buổi x 3 giờ, 2 tuần</td>
+<td>3.099.000 -&gt; 2.499.000 offline / 1.999.000 online (early bird 15 suất)</td>
+<td>Văn phòng, kế toán, nhân sự, sales, marketing, quản lý</td>
+<td>https://cybersoft.edu.vn/ung-dung-ai-trong-cong-viec-va-van-phong-4-buoi/</td>
+<td>A</td>
+</tr>
+<tr>
+<td>N8N AI Automation</td>
+<td>8 buổi, khoảng 1 tháng</td>
+<td>5.500.000 -&gt; 4.000.000 offline / 3.000.000 online</td>
+<td>Người làm vận hành, văn phòng, người muốn có dự án CV</td>
+<td>https://cybersoft.edu.vn/n8n-ai-automation-workflow/</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Vibe Code Web AI Agent</td>
+<td>8 buổi x 2,5 giờ, 20 giờ</td>
+<td>8.100.000 -&gt; 4.400.000 offline / 3.800.000 online (15 suất)</td>
+<td>Người chưa biết code</td>
+<td>https://cybersoft.edu.vn/vibe-code/web/</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Vibe Code App Mobile</td>
+<td>8 buổi x 2,5 giờ</td>
+<td>8.100.000 -&gt; 4.400.000 / 3.800.000</td>
+<td>Người muốn làm app lên store</td>
+<td>https://cybersoft.edu.vn/vibe-code/app-mobile/</td>
+<td>A</td>
+</tr>
+<tr>
+<td>AI Agent Testing</td>
+<td>8 buổi x 2,5 giờ</td>
+<td>8.100.000 -&gt; 4.100.000 / 3.500.000</td>
+<td>Tester / QA</td>
+<td>https://cybersoft.edu.vn/vibe-code/ai-testing/</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Vibe Data Analysis</td>
+<td>8 buổi x 2,5 giờ, 20 giờ</td>
+<td>8.100.000 -&gt; 4.100.000 / 3.500.000</td>
+<td>Nhân sự, kế toán, tài chính, sales, marketing, vận hành, chủ DN, người chuyển nghề</td>
+<td>https://cybersoft.edu.vn/vibe-code/phan-tich-du-lieu/</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<h2>1. AI Coworker với Claude (UDAI-CW)</h2>
+<ul>
+<li>Mô tả: dùng Claude Cowork, Projects, Skills, Connectors (MCP) làm "đồng nghiệp AI" cho công việc văn phòng. Không cần lập trình.</li>
+<li>Lịch: 4 buổi, mỗi buổi 2,5 giờ, 2 buổi/tuần. Tối 19:00-21:30 hoặc cuối tuần 9:00-11:30 / 14:30-17:00. Offline TP.HCM hoặc online live (form có thêm Đà Nẵng, trang khoá không mô tả).</li>
+<li>Giá: niêm yết 3.899.000. Early bird 20 suất đầu: 3.299.000 offline, 2.799.000 online. Nhóm/giới thiệu giảm thêm 100.000-400.000. Quà early bird: 1 seat Claude Team Standard 4 tuần (trang ghi 27,5 USD, khoảng 750.000), 5 ebook, nhóm Zalo.</li>
+<li>Syllabus:<ol>
+<li>Xây "bộ não thứ hai" với Claude Cowork: cấu trúc thư mục chuẩn, hồ sơ CLAUDE.md, AI sắp xếp tài liệu, 3 Skill cá nhân (Obsidian tuỳ chọn).</li>
+<li>Excel, Word, PDF, tổng hợp báo cáo: công thức Excel phức tạp, gộp 20-50 file chi nhánh, đối chiếu, trích hoá đơn PDF, điền mẫu Word. Đầu ra: báo cáo tháng từ 24 file chi nhánh.</li>
+<li>Slide, web, video, giọng đọc: slide HTML xuất PDF 12 trang, landing tĩnh, video 30-60 giây có giọng đọc AI tiếng Việt và phụ đề.</li>
+<li>Tự động hoá với AI Agent: đóng gói quy trình thành Skill, nối Gmail/Calendar/Drive qua MCP, lên lịch chạy định kỳ, người duyệt trước khi gửi mail.</li>
+</ol>
+</li>
+<li>Công cụ: Claude, Cowork, Projects, Skills, Artifacts, Connectors; Excel, Word, PowerPoint, PDF; Gmail, Calendar, Drive; HTML5; Obsidian (tuỳ chọn).</li>
+<li>Điều kiện: gói Claude trả phí (Pro trở lên), máy tính cá nhân, có việc thật để thực hành.</li>
+<li>Đầu ra: hệ thống thư mục + CLAUDE.md + 3 Skill, báo cáo tổng hợp, deck 12 trang + landing + video 45 giây, một agent phòng ban chạy theo lịch tuần. Chứng chỉ: không nêu.</li>
+<li>Video demo trên trang: 2 clip ("Một buổi sáng cùng AI Coworker", "Từ ra lệnh đến AI Agent tự chạy"); chưa xem.</li>
+<li>Nguồn đọc 2026-12-03. Tin: A.</li>
+</ul>
+<h2>2. Ứng dụng AI trong Công việc và Văn phòng (4 buổi)</h2>
+<ul>
+<li>Mô tả: chương trình AI văn phòng đa nền tảng (ChatGPT, Gemini, Claude), tự nhận khoảng 45 dự án thực hành.</li>
+<li>Lịch: 4 buổi x 3 giờ trong 2 tuần. Lớp sắp khai giảng: AI Office 36 (04/12/2026, T3 và T6 18:30-21:30, Quận 3), AI Office 37 (12/12/2026, T7 và CN 8:30-11:30, Quận 3), AI Office 38 (08/01/2027, T3 và T6 18:30-21:30, Gò Vấp).</li>
+<li>Giá: niêm yết 3.099.000. Early bird 15 suất: 2.499.000 offline, 1.999.000 online. Giảm nhóm 100.000-200.000.</li>
+<li>
+<p>Syllabus:</p>
+<ol>
+<li>Prompt chuẩn, Meta Prompt, ChatGPT Work: khung RTE, CRAFT, Meta Prompt; ChatGPT Desktop; trích dữ liệu từ PDF/ảnh/CV vào Excel. Bài: nháp bảng lương có danh sách lỗi, gộp Excel nhiều chi nhánh, lọc CV theo JD.</li>
+<li>Cơ bản AI Agent (Work, Skills, Plugins, dashboard): biến quy trình thành Skill/Plugin, giao việc nhiều bước cho ChatGPT Work, dashboard HTML từ Excel. Bài: dashboard theo dõi dự án, Skill làm sạch Excel, Plugin báo cáo tuần.</li>
+<li>Bộ não thứ hai và việc liên tục: Projects, thư mục máy, Gmail/Calendar/Drive, tác vụ đặt lịch. Bài: báo cáo quý, thư mục tài liệu đã sắp xếp, 3 tác vụ mail đặt lịch.</li>
+<li>Tri thức có nguồn, việc trên web, slide, ảnh, video: NotebookLM (Gemini Notebook), ChatGPT trong Chrome, slide (Gamma, PPTX, HTML), ảnh/video (Nano Banana, Google Flow/Veo 3.1, Kling). Bài: bộ tài liệu "7 ngày đầu", deck 10 slide, infographic, video marketing 30 giây.</li>
+</ol>
+<ul>
+<li>Trang cũng liệt kê đề cương 12 module (nền tảng AI, thiết kế prompt, xử lý tài liệu, quản lý tri thức, workflow đa công cụ, xây trợ lý cá nhân); không rõ ánh xạ vào 4 buổi.</li>
+<li>Công cụ: ChatGPT (Chat, Work, Projects, Desktop, Chrome, Skills, Plugins), Gemini (Gem, Canvas, Notebook), Claude, Gamma, Nano Banana, Google Flow (Veo 3.1), Kling 3.0, Runway, Pika, Sora 2, CapCut, Vbee; Office, Google Workspace.</li>
+<li>Điều kiện: không bắt buộc gói AI trả phí; làm được phần lớn bằng bản miễn phí, tính năng trả phí (model nâng cao, Work, Scheduled Tasks, Chrome) giảng viên demo.</li>
+<li>Hỗ trợ: nhóm Zalo, mentor trong lớp, AI Mentor 24/7, bản ghi bài, nền tảng e-learning. Chứng chỉ: chứng nhận hoàn thành CyberSoft.</li>
+<li>Nguồn đọc 2026-12-03 (WebFetch đọc 100.000/118.948 ký tự đầu, phần cuối là lời chứng thực và logo công ty). Tin: A.</li>
+</ul>
+</li>
+</ul>
+<h2>3. N8N AI Automation</h2>
+<ul>
+<li>Mô tả: tự động hoá quy trình bằng n8n kèm AI, có dự án RAG và multi-agent.</li>
+<li>Lịch: 8 buổi (khoảng 4 tuần, "24 giờ" theo một số mục). Khai giảng dự kiến N8N 04: 12/10/2026, T2 và T6 18:30-21:30. Cơ sở: 258 Nam Kỳ Khởi Nghĩa, 112 Cao Thắng, Zeta Building (Q1), Cityland Park Hills (Gò Vấp), Đà Nẵng.</li>
+<li>Giá: niêm yết 5.500.000; offline 4.000.000, online 3.000.000. Nhóm/giới thiệu giảm 400.000, cộng thêm một ưu đãi khác.</li>
+<li>Syllabus (trang ghi "11 chủ đề" nhưng chỉ liệt kê 10, không chia theo buổi):<ol>
+<li>Giới thiệu n8n và tư duy tự động hoá: workflow, node, trigger.</li>
+<li>Logic workflow và xử lý dữ liệu: IF/Switch, vòng lặp, batch, biến đổi dữ liệu.</li>
+<li>Tích hợp API và công cụ: HTTP Request, Google Sheets, Gmail, Drive/Docs.</li>
+<li>AI Automation và Prompt Engineering: OpenAI/Gemini, workflow AI.</li>
+<li>Workflow nghiệp vụ: tự động mail, báo cáo, bot chăm sóc khách hàng.</li>
+<li>Xử lý và phân loại dữ liệu bằng AI: phân loại văn bản, email agent, ghép CV-JD.</li>
+<li>RAG chatbot cơ bản: embedding, vector DB, Pinecone.</li>
+<li>RAG nâng cao: tự động hoá kho tri thức, xử lý tài liệu, truy hồi ngữ cảnh.</li>
+<li>Tự động hoá social/marketing: YouTube strategist, bộ tạo nội dung AI, bot theo dõi xu hướng.</li>
+<li>Multi-agent và đồ án: kiến trúc agent, hệ thống tự động, dự án thật.</li>
+</ol>
+</li>
+<li>Công cụ: n8n, OpenAI, Gemini, Pinecone, Google Sheets, Gmail, Drive/Docs, Telegram, API.</li>
+<li>Dự án nêu tên: chăm sóc khách hàng, hồ sơ thầu, lập kế hoạch/viết báo cáo, bot cảm xúc tin crypto, phân loại mail, ghép CV-JD, chatbot RAG tư vấn, RAG Google Drive, adaptive RAG, YouTube strategist, agent swarm, multi-agent hành chính. Trang có 14 ảnh workflow.</li>
+<li>Hỗ trợ: e-learning có game, live chat, mentor, AI Mentor 24/7, bài tập/quiz, bản ghi; tư vấn nghề, CV, kết nối nhà tuyển dụng. Chứng nhận hoàn thành sau dự án.</li>
+<li>Điều kiện: không nêu chính thức. FAQ nói không cần biết lập trình nhưng câu trả lời nhắc tới Flutter/FullStack, trang không nhất quán.</li>
+<li>Video giới thiệu: https://www.youtube.com/watch?v=HtfwQscemNQ (chưa xem).</li>
+<li>Nguồn đọc 2026-12-03. Tin: A.</li>
+</ul>
+<h2>4. Vibe Code Web AI Agent (VC-WEB)</h2>
+<ul>
+<li>Mô tả: dùng Claude Code dựng web app đầy đủ (backend, DB, CI/CD, deploy). Khoảng 70% thực hành, 20 giờ, 15 bài, 6 chủ đề.</li>
+<li>Lịch: 8 buổi x 2,5 giờ, 2 buổi/tuần (khoảng 4 tuần). Tối 19:00-21:30 hoặc cuối tuần.</li>
+<li>Giá: niêm yết 8.100.000. 15 suất đầu mỗi khoá: 4.400.000 offline (-46%), 3.800.000 online (-53%). Quà: 5 ebook (5.000.000), Zalo trọn đời.</li>
+<li>Syllabus (6 chủ đề, trang không chia theo buổi):<ol>
+<li>Nền tảng AI agent và khởi tạo dự án: cách agent hoạt động, context window, quy trình Explore-Plan-Code-Verify; cài Claude Code, CLAUDE.md, settings, skills; Git/GitHub.</li>
+<li>Phân tích nghiệp vụ và user flow: phỏng vấn, use case, tiêu chí nghiệm thu; user flow, danh sách màn hình; wireframe và đặc tả viết thành prompt.</li>
+<li>Kiến trúc và dữ liệu: chọn 1 trong 4 mức kiến trúc, ghi ADR; thiết kế ERD; PostgreSQL bằng Docker, migration, SQL.</li>
+<li>Backend, API, bảo mật: REST API, xác thực JWT, băm mật khẩu, phân quyền theo vai trò, kiểm thử bảo mật.</li>
+<li>Frontend, kiểm thử, chất lượng: nối UI với API (trạng thái loading/rỗng/lỗi), viết test, yêu cầu bằng chứng, tối ưu hiệu năng.</li>
+<li>Triển khai, vận hành, bàn giao: Docker, Vercel hoặc VPS, domain, HTTPS, GitHub Actions CI/CD, giám sát, backup, tài liệu bàn giao.</li>
+</ol>
+</li>
+<li>Công cụ: Claude Code, Node.js, Express, PostgreSQL, Docker, GitHub, GitHub Actions, VS Code, Vercel, NGINX.</li>
+<li>Điều kiện: biết dùng ChatGPT/Claude/Gemini cơ bản; gói Claude Pro trở lên; máy Windows/macOS cá nhân; tài khoản GitHub; không cần biết code.</li>
+<li>Đầu ra: web app có domain và HTTPS, repo GitHub có CI/CD, tài liệu bàn giao; capstone dựa trên demo CoffeePOS hoặc dự án riêng. Hỗ trợ: mentor review, kèm 1-1 trong và sau khoá, cập nhật tài liệu khi công cụ đổi. Chứng chỉ: không nêu. Không có video giới thiệu (chỉ ảnh demo).</li>
+<li>Nguồn đọc 2026-12-03. Tin: A.</li>
+</ul>
+<h2>5. Vibe Code App Mobile (VC-APP)</h2>
+<ul>
+<li>Mô tả: app điện thoại thật bằng Flutter và Claude Code (đăng nhập, dữ liệu máy chủ, push, lên store) cộng bản web.</li>
+<li>Lịch: 8 buổi x 2,5 giờ, 2 buổi/tuần. Offline TP.HCM hoặc online live; form có Đà Nẵng.</li>
+<li>Giá: niêm yết 8.100.000; 15 suất đầu 4.400.000 offline, 3.800.000 online. Quà như trên.</li>
+<li>Syllabus (6 chủ đề, 12 bài):<ol>
+<li>Cài đặt và app đầu tiên: Flutter, Android Studio, Git, VS Code, Claude Code; CLAUDE.md. Bài: app 3 tab, 5 commit trở lên.</li>
+<li>User flow và wireframe: flow theo vai (khách, chủ quán), nhánh lỗi, deep link; wireframe 12 màn. Bài: user flow Mermaid, tài liệu 3 màn chính.</li>
+<li>Thiết kế dữ liệu và kiến trúc 3 lớp: vì sao tiền và quyền ở phía server; thực thể, quan hệ, bảng quyền (nền cho RLS).</li>
+<li>UI và luồng đặt hàng: go_router, theme Material 3; giỏ hàng, thanh toán (VietQR/tiền mặt), theo dõi đơn, điểm thưởng. Bài: test "bấm nhanh 5 lần = 1 đơn".</li>
+<li>Backend, realtime, push: Supabase email OTP, RLS, server function; đơn realtime sang màn quầy; Firebase push. Bài: chặn 3 kiểu tấn công.</li>
+<li>Test, đăng ký store, phát hành: 25 kịch bản test, widget test, hiệu năng; tài khoản developer, ký, build, store listing, review; web trên Vercel. Bài: bảng 20 dòng test, internal test Google Play và TestFlight.</li>
+</ol>
+</li>
+<li>Công cụ: Claude Code, Flutter, Dart, Supabase, Firebase, Codemagic, Vercel, GitHub, Google Play, App Store.</li>
+<li>Điều kiện: như Vibe Code Web (Claude Pro, Windows/macOS, GitHub).</li>
+<li>Đầu ra: app chạy trên máy thật từ buổi 1; capstone: app trên máy người khác (file cài Android, link internal test/TestFlight, bản web); repo 10+ commit và video demo 2 phút. Hỗ trợ: mentor review, 1-1, nhóm Zalo cập nhật AI hằng tuần. Chứng chỉ: không nêu. Không có video giới thiệu.</li>
+<li>Nguồn đọc 2026-12-03. Tin: A.</li>
+</ul>
+<h2>6. AI Agent Testing (VC-TEST)</h2>
+<ul>
+<li>Mô tả: kiểm thử phần mềm có AI agent (Claude Code, Playwright MCP): manual 2 chủ đề đầu, automation 4 chủ đề sau. Trang cập nhật 12/2026. 13 bài, khoảng 70% thực hành.</li>
+<li>Lịch: 8 buổi x 2,5 giờ, 2 buổi/tuần. Offline TP.HCM hoặc online; form có Đà Nẵng.</li>
+<li>Giá: niêm yết 8.100.000; 15 suất đầu 4.100.000 offline (-49%), 3.500.000 online (-57%). Quà: 5 ebook (5.000.000) và, ở mục khác, bộ 8 ebook thực hành 428 trang; trang không làm rõ hai quà này.</li>
+<li>Syllabus (6 chủ đề, không chia theo buổi):<ol>
+<li>Phân tích yêu cầu và thiết kế test bằng AI (manual): tư duy Vibe Testing, giới hạn của AI, cấu trúc prompt; phân vùng tương đương, giá trị biên, bảng quyết định, RTM. Bài: khoảng 40 test case + RTM.</li>
+<li>Exploratory testing và quy trình QA: charter, Playwright MCP khám phá app; cấu trúc bug report, Jira/GitHub Issues. Bài: 60 phút khám phá app đặt chỗ, ít nhất 5 bug.</li>
+<li>Thiết lập Claude Code cho dự án test: CLAUDE.md, settings, skills, subagent; .mcp.json, MCP server, caching, PR workflow. Bài: bộ "AI toolkit" cho đội QA; agent đọc DOM thật trước khi viết locator.</li>
+<li>Automation web và API: Playwright E2E, Page Object Model, vòng tự kiểm; Selenium WebDriver với AI (chuyển/bảo trì bộ test cũ); API testing OpenAPI/Postman, data-driven. Bài: 10 test E2E trên Chromium và Firefox, khoảng 20 test API.</li>
+<li>Mobile và AI test agent: Appium Android/iOS (login, OTP, chuyển tiền); agent lập kế hoạch, sinh, tự sửa test, với luật cho sửa locator nhưng cấm sửa assertion. Bài: phân loại lỗi sau khi app cập nhật.</li>
+<li>CI/CD, báo cáo, capstone: GitHub Actions, smoke test mỗi PR, regression theo lịch, chặn merge; báo cáo HTML/Allure, visual regression, axe-core, phân tích flaky.</li>
+</ol>
+</li>
+<li>Capstone (nhóm 3-4): "QA Agent Squad" cho hệ thống e-learning: khoảng 80 test case + RTM, 30+ E2E, 30 test API có kiểm schema, CI smoke + regression, báo cáo Allure; bảo vệ có thử thách bảo trì 45 phút.</li>
+<li>Công cụ: Claude Code, Playwright, Selenium, Appium, MCP, Postman, GitHub Actions (có nhắc Jenkins), Jira, TypeScript, Allure, axe-core, Newman.</li>
+<li>Điều kiện: như các khoá Vibe Code (Claude Pro, Windows/macOS, GitHub).</li>
+<li>Hỗ trợ: nhóm Zalo trọn đời, mentor review. Chứng chỉ: không nêu. Không có video giới thiệu.</li>
+<li>Nguồn đọc 2026-12-03. Tin: A.</li>
+</ul>
+<h2>7. Vibe Data Analysis (VC-DATA)</h2>
+<ul>
+<li>Mô tả: phân tích dữ liệu bằng Claude Code/Codex: làm sạch, Excel/Power Query, SQL, Python, DAX, dashboard Power BI, kể chuyện bằng số. 20 giờ, 14 bài, khoảng 70% thực hành.</li>
+<li>Lịch: 8 buổi x 2,5 giờ, 2 buổi/tuần. Cơ sở TP.HCM (Q1, Q3, Gò Vấp), Đà Nẵng, hoặc online.</li>
+<li>Giá: niêm yết 8.100.000; 15 suất đầu 4.100.000 offline (-49%), 3.500.000 online (-57%). Quà: 5 ebook (tên có "Vibe data: phân tích dữ liệu bằng lời với ChatGPT và Claude", "Power BI cùng AI cho người mới", "Cẩm nang AI văn phòng 2026").</li>
+<li>Syllabus (6 chủ đề, không chia theo buổi):<ol>
+<li>Tư duy analyst và thiết lập: biến câu hỏi kinh doanh thành KPI/giả thuyết; cài công cụ, CLAUDE.md, ẩn danh dữ liệu nhạy cảm. Bài: data brief 1 trang, data dictionary.</li>
+<li>Hiểu và làm sạch dữ liệu: kiểm thiếu, trùng, lỗi định dạng, ngoại lai; làm sạch có log. Bài: báo cáo chất lượng dữ liệu CRM.</li>
+<li>Excel, Power Query, M có AI: SUMIFS, XLOOKUP...; Power Query viết M bằng AI (gộp 12 file thành bảng tự cập nhật); PivotTable và KPI.</li>
+<li>SQL và mô hình dữ liệu: ERD bán hàng, vì sao JOIN nhân dòng; SQL từ SELECT đến CTE (SQLite/DuckDB/BigQuery). Bài: 8-10 truy vấn.</li>
+<li>Python EDA, DAX an toàn, dashboard Power BI: pandas, churn/retention; DAX có AI nhưng lưu .pbip để AI chỉ đọc schema .tmdl, kiểm lại bằng pivot/SQL; bố cục bằng Google Stitch. Bài: 10 measure DAX, dashboard KPI 1 trang.</li>
+<li>Insight, storytelling, portfolio: khung Quan sát-Bằng chứng-Insight-Khuyến nghị (O-E-I-R), báo cáo 1 trang, 3 slide; capstone, mô tả CV/portfolio, phỏng vấn thử.</li>
+</ol>
+</li>
+<li>Capstone: phân tích giữ chân khách cho doanh nghiệp thuê bao: 1 dashboard Power BI, báo cáo 1 trang + 3 slide, mô tả CV, bộ prompt 10 bước kèm checklist kiểm.</li>
+<li>Công cụ: Claude Code, OpenAI Codex/ChatGPT, Excel (Power Query, M), Power BI (DAX, TMDL), Google Stitch, Sheets, DuckDB, BigQuery, SQLite, Python, pandas, Jupyter, PowerPoint, GitHub.</li>
+<li>Điều kiện: Claude Pro+ hoặc ChatGPT Plus/Pro+; máy Windows/macOS; GitHub. Chứng chỉ: không nêu. Không có video giới thiệu (có ảnh demo SQL, báo cáo làm sạch, dashboard KPI).</li>
+<li>Nguồn đọc 2026-12-03. Tin: A.</li>
+</ul>
+<h2>Thư viện miễn phí (không tính là khoá)</h2>
+<p>https://cybersoft.edu.vn/mien-phi/: 10 tài liệu AI (ebook và "chuyên đề"): AI Engineering Cẩm nang minh hoạ 2026 (270 trang, đọc online miễn phí không cần đăng nhập, /ai-engineer-free/), AI Agents cẩm nang minh hoạ 2026, Cẩm nang AI Agent cho doanh nghiệp, Multi-Agent và Agentic AI, Tự động hoá n8n và AI Agent, Xây cả Phòng Kinh doanh với AI Agent, Xây cả Phòng Marketing với AI Agent, AI Agent cho Kinh doanh và Marketing, Power BI và AI cho báo cáo quản trị, Vibe code trong doanh nghiệp. Người chưa là học viên chỉ xem bìa, mục lục và khoảng 1/10 nội dung (trừ cuốn AI Engineering). Không có video/workshop liệt kê; trang ghi 26 clip minh hoạ không tên. Tin: A.</p>
+<h2>Giới hạn</h2>
+<ul>
+<li>Không trang nào đọc bị chặn. Không dùng read-blocked.</li>
+<li>Trang Ứng dụng AI Văn phòng: 18.948 ký tự cuối chưa đọc (lời chứng thực).</li>
+<li>Chưa xem video YouTube https://www.youtube.com/watch?v=HtfwQscemNQ (dùng chung trên nhiều trang) và 2 clip demo của AI Coworker.</li>
+<li>Không trang nào nêu tên giảng viên, buổi nào dạy chủ đề nào (6 chủ đề không map vào 8 buổi), hoặc chứng chỉ cho 4 khoá Vibe Code và AI Coworker.</li>
+<li>Trang N8N tự mâu thuẫn ("11 chủ đề" nhưng 10 mục; 14.500+ và 9.500+ học viên). Số 92% có việc, 98% hài lòng: tự công bố, không nguồn.</li>
+<li>Lịch khai giảng trên trang là "dự kiến", một số ngày đã qua so với 2026-12-03 (ví dụ N8N 04 12/10/2026).</li>
+</ul>
+<h2>Site mới thấy</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:541px"><colgroup><col style="width:186px"><col style="width:173px"><col style="width:182px"></colgroup>
+<thead>
+<tr>
+<th>URL</th>
+<th>Là gì</th>
+<th>Vì sao đáng chú ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>https://cybersoft.edu.vn/mien-phi/</td>
+<td>Thư viện ebook/chuyên đề AI miễn phí</td>
+<td>Phễu: xem 1/10 rồi mua khoá</td>
+</tr>
+<tr>
+<td>https://cybersoft.edu.vn/ai-engineer-free/</td>
+<td>Ebook AI Engineering 270 trang, đọc online</td>
+<td>Nội dung đầy đủ, miễn phí, làm mồi</td>
+</tr>
+<tr>
+<td>https://cybersoft.edu.vn/danh-cho-doanh-nghiep/</td>
+<td>Danh mục đào tạo AI in-house 8 chương trình</td>
+<td>Có "Tháp AI" và quà Zalo AI assistant 25 triệu cho hợp đồng đào tạo</td>
+</tr>
+<tr>
+<td>https://cybersoft.edu.vn/danh-sach-khoa-hoc/</td>
+<td>Danh sách toàn bộ khoá</td>
+<td>Điểm xuất phát để kiểm khoá mới</td>
+</tr>
+</tbody>
+</table></div><div class="src">Nguồn: <code>research/vn-ai-course-cybersoft-1of3-2026-12-03.md</code> (bản .md cho agent đọc)</div></main></body></html>

@@ -1,0 +1,358 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Lương Minh Thanh (Jovis): khoá học AI, nội dung công bố (phần 1/3: AI agent, vibe coding, Gemini, Copilot) (2026-12-03)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--bg:#fff;--accent:#1d4ed8;--soft:#f6f7f9;--col-odd:#faf8f5;--col-even:#ffffff;--th-odd:#f1ede6;--th-even:#e8edf5}
+@media (prefers-color-scheme:dark){:root{--fg:#e8e8e8;--muted:#9a9a9a;--line:#333;--bg:#121212;--accent:#7aa2ff;--soft:#1c1c1c;--col-odd:#1a1917;--col-even:#121212;--th-odd:#24221f;--th-even:#1c2026}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:24px 18px 80px}
+a{color:var(--accent)}
+h1{font-size:1.7rem;line-height:1.3;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:1.8em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4em 0 .4em}
+p,li{max-width:75ch}
+code{font:.88em "JetBrains Mono",ui-monospace,monospace;background:var(--soft);padding:.1em .35em;border-radius:4px}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow:auto}
+pre code{background:none;padding:0}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block;margin:1em 0;background:#fff}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+th:last-child,td:last-child{border-right:none}
+td:nth-child(odd){background:var(--col-odd)}
+td:nth-child(even){background:var(--col-even)}
+th{position:sticky;top:0;font-weight:600}
+th:nth-child(odd){background:var(--th-odd)}
+th:nth-child(even){background:var(--th-even)}
+tr:last-child td{border-bottom:none}
+blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--accent);background:var(--soft)}
+.top{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.src{font-size:.85rem;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+.list li{margin:.35em 0}
+.date{color:var(--muted);font-size:.85rem;margin-left:.4em}
+.group{margin-top:1.6em}
+</style></head><body><main><div class="top"><a href="../index.html">← Tất cả báo cáo</a></div><h1>Lương Minh Thanh (Jovis): khoá học AI, nội dung công bố (phần 1/3: AI agent, vibe coding, Gemini, Copilot) (2026-12-03)</h1>
+<ul>
+<li>Phạm vi: các khoá AI của giảng viên Lương Minh Thanh (Jovis). Ngày đọc: 2026-12-03. Nguồn chính: các trang khoá Gitiho (gitiho.com/khoa-hoc/...), Unica (unica.vn/...), Udemy; nội dung chương lấy từ report Gitiho 1/3, 2/3, 3/3 và Unica 2/3 cùng ngày.</li>
+<li>Giới thiệu (trang Gitiho): "Lương Minh Thanh Jovis", 10 năm kinh nghiệm đào tạo công nghệ; trang giảng viên ghi 31 khoá, 4,9/5, 381 đánh giá. Có nhắc "Jovis Academy" trong một bài tặng tài nguyên âm thanh. Không tìm thấy site riêng (đã tìm web).</li>
+<li>Ghi chú danh tính: Unica ghi "Lương Minh Thanh" (không có Jovis); khoá Udemy đồng giảng viên ghi "Lương Minh Thanh". Giả định cùng một người vì cùng chủ đề video AI và AI marketing; chưa xác nhận bằng trang riêng.</li>
+</ul>
+<div class="tw"><table style="table-layout:fixed;min-width:264px"><colgroup><col style="width:90px"><col style="width:174px"></colgroup>
+<thead>
+<tr>
+<th>Nhãn</th>
+<th>Nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>đọc trực tiếp trang bán/trang khoá (Gitiho, Unica, Udemy)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>bên thứ ba / trang bán lại / bài tổng hợp</td>
+</tr>
+<tr>
+<td>C</td>
+<td>chỉ có tên</td>
+</tr>
+</tbody>
+</table></div>
+<p>Số học viên, đánh giá là số nền tảng tự hiển thị ("tự công bố"). Udemy không hiện giá ở nội dung đọc được: ô giá để trống.</p>
+<ul>
+<li>Cách chia: 1/3 AI agent, vibe coding, Codex, Copilot, Gemini (5 khoá Gitiho); 2/3 ChatGPT, NotebookLM, năng suất, dữ liệu (6 khoá Gitiho); 3/3 video AI và AI marketing (3 khoá).</li>
+<li>Đơn vị này có tổng 14 khoá AI công khai; report này gồm các khoá: AI Agent và Vibe Coding; ChatGPT Work và Codex; Copilot bảo mật; Gemini ứng dụng; Gemini nhập môn doanh nghiệp.</li>
+</ul>
+<h2>Bảng tổng quan</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:963px"><colgroup><col style="width:191px"><col style="width:170px"><col style="width:143px"><col style="width:149px"><col style="width:220px"><col style="width:90px"></colgroup>
+<thead>
+<tr>
+<th>Tên</th>
+<th>Hình thức / độ dài</th>
+<th>Giá niêm yết -&gt; bán (VND)</th>
+<th>Đối tượng</th>
+<th>Nguồn</th>
+<th>Tin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tuyệt đỉnh AI Agent và Vibe Coding vào công việc thực tiễn</td>
+<td>5 chương, 53 bài, 6h23</td>
+<td>999.000 -&gt; 699.000</td>
+<td>người đi làm, không cần code</td>
+<td>https://gitiho.com/khoa-hoc/tuyet-dinh-ai-agent-ung-dung-ai-agent-vao-cong-viec-thuc-te</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Tuyệt đỉnh ChatGPT Work và Codex AI Agent</td>
+<td>9 chương, 86 bài, 10h20</td>
+<td>999.000 -&gt; 599.000</td>
+<td>người đi làm</td>
+<td>https://gitiho.com/khoa-hoc/tuyet-dinh-ung-dung-chatgpt-work-va-codex-ai-agent-trong-cong-viec-thuc-te</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Ứng dụng Copilot bảo mật trong Doanh nghiệp</td>
+<td>5 chương, 37 bài, 4h18</td>
+<td>1.000.000 -&gt; 599.000</td>
+<td>doanh nghiệp</td>
+<td>https://gitiho.com/khoa-hoc/tuyet-dinh-copilot-trong-doanh-nghiep-tu-nen-tang-ai-bao-mat-den-agent-copilot-chuyen-trach-trong-doanh-nghiep</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Gemini AI: ứng dụng vào công việc thực tế</td>
+<td>7 chương, 61 bài, 10h04</td>
+<td>999.000 -&gt; 599.000</td>
+<td>nhân viên văn phòng, SME</td>
+<td>https://gitiho.com/khoa-hoc/ung-dung-gemini-vao-cong-viec-thuc-te-toi-uu-nang-suat</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Gemini nhập môn dành cho Doanh nghiệp</td>
+<td>5 chương, 17 bài, 2h18</td>
+<td>miễn phí</td>
+<td>doanh nghiệp</td>
+<td>https://gitiho.com/khoa-hoc/gemini-nhap-mon-danh-cho-doanh-nghiep</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Khoá chi tiết</h2>
+<h3>Tuyệt đỉnh AI Agent và Vibe Coding vào công việc thực tiễn</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/tuyet-dinh-ai-agent-ung-dung-ai-agent-vao-cong-viec-thuc-te (đọc 2026-12-03, tin A)</li>
+<li>Giá: niêm yết 999.000đ -&gt; bán 699.000đ (giảm 30%, ưu đãi có đếm ngược). Cập nhật 14/08/26; 531 học viên, 5/5 (6 đánh giá) (tự công bố)</li>
+<li>Quy mô: 5 chương (chương 5 chưa có bài), 53 bài, 6 giờ 23 phút</li>
+<li>Đối tượng: nhân viên văn phòng, CEO/HR/hành chính, sales/marketing, kế toán/tài chính, trainer, quản lý, freelancer. Không cần biết lập trình. Yêu cầu: Windows 10/11 hoặc macOS, RAM từ 8GB, đã dùng AI cơ bản, tài khoản Google</li>
+<li>Công cụ: Claude (Cowork, Code, Desktop), Google Antigravity, Codex (OpenAI), Google Calendar và Chat</li>
+<li>Đầu ra: 5 loại AI agent (nhắc việc, chuẩn hóa văn bản, slide, làm sạch và phân tích dữ liệu, vibe coding), 5 web app deploy (HR Recruit Pro, VINA ARCH Studio, SalesPro CRM, Viral Analyzer, EduManager), thư viện hơn 56 prompt</li>
+</ul>
+<p>Module như trang ghi:</p>
+<ul>
+<li>Chương 1: Hiểu đúng AI Agent và cài đặt công cụ (12 bài, 1h02): agent khác chatbot, vibe coding, cài Antigravity, Claude Cowork/Code/Desktop, Codex</li>
+<li>Chương 2: Cá nhân hóa và thiết lập sẵn sàng ứng dụng (11 bài, 1h22): rule global và workspace, connector, plugin, extension</li>
+<li>Chương 3: Trợ lý văn phòng số tự động hóa (25 bài, 2h21): giao việc theo khung IPO, đóng gói Skill, làm việc với dữ liệu, biểu đồ, soạn nội dung, MCP, trợ lý Calendar</li>
+<li>Chương 4: Build app quản lý tuyển dụng (5 bài, 1h36): phân tích nghiệp vụ, dashboard, hoàn thiện web app</li>
+<li>Chương 5: Kết thúc (0 bài)
+Bài học thử: bài 1, 3, 7, 16, 23, 25, 26, 27, 53.</li>
+</ul>
+<h3>Tuyệt đỉnh ứng dụng ChatGPT Work và Codex AI Agent trong công việc thực tế</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/tuyet-dinh-ung-dung-chatgpt-work-va-codex-ai-agent-trong-cong-viec-thuc-te (đọc 2026-12-03, tin A)</li>
+<li>Giá: niêm yết 999,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 40%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 02/12/26; học viên đăng ký (tự công bố): 212</li>
+<li>Đối tượng (trang ghi): Người làm hành chính, nhân sự cần Tổng hợp biên bản, lập bảng theo dõi công việc, soạn hướng dẫn nội bộ, chuẩn bị tài liệu và Slide / Nhân viên kinh doanh, mua hàng, kế hoạch cần So sánh báo giá, tổng hợp doanh số, chuẩn bị hồ sơ khách hàng, theo dõi tiến độ và lập báo cáo / Cán bộ kỹ thuật, bảo trì, sản xuất, QA/QC cần Đọc tài liệu kỹ thuật, phân tích </li>
+<li>Học được gì (trang ghi): Lựa chọn và phối hợp ChatGPT, ChatGPT Work và Codex theo từng công việc: sử dụng ChatGPT để phát triển ý tưởng và làm rõ yêu cầu; Work để nghiên cứu, tổng hợp và tạo tài liệu; Codex để xử lý file, xây dựng công cụ và triển khai quy trình có thực thi / Giao một công việc nhiều bước cho AI Agent: mô tả mục tiêu, cung cấp hồ sơ đầu vào, xác định quy tắc </li>
+<li>Gồm: Video 10h 20m giờ học Article 0 bài viết chuyên môn Material 10 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 9 Chương, 86 bài giảng, 10h 20m giờ học</li>
+<li>Link tham gia cộng đồng ChatGPT Work - Codex AI Agent</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Chương 1: Thiết lập cộng sự AI và hoàn thành việc đầu tiên (16 bài giảng, 2 giờ 2 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Chương 2: Xây dựng Skill chuyên sâu cho công việc (10 bài giảng, 1 giờ 10 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Chương 3: Nghiên cứu có nguồn và so sánh phương án mua hàng (10 bài giảng, 1 giờ 7 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Chương 4: HOT - Bảo mật bắt buộc khi ứng dụng AI/AI Agent với dữ liệu nội bộ (6 bài giảng, 40 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Chương 5: Làm sạch số liệu và tạo báo cáo quản trị có thể kiểm tra (11 bài giảng, 1 giờ 23 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Chương 6: Từ hồ sơ rời thành bộ tài liệu và slide đồng nhất (11 bài giảng, 1 giờ 3 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Chương 7: Khai thác Không gian (Space), lập lịch tự động và Dots Super Agent (9 bài giảng, 1 giờ 10 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Chương 8: Phân tích hồ sơ kỹ thuật và lập kế hoạch bảo trì (10 bài giảng, 1 giờ 33 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>Chương 9: Xây dựng Add-in tự động gộp và đối soát File báo cáo với Codex Agent (3 bài giảng, 8 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>Ứng dụng Copilot bảo mật trong Doanh nghiệp - Từ nền tảng AI bảo mật đến Agent Copilot chuyên trách trong doanh nghiệp</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/tuyet-dinh-copilot-trong-doanh-nghiep-tu-nen-tang-ai-bao-mat-den-agent-copilot-chuyen-trach-trong-doanh-nghiep (đọc 2026-12-03, tin A)</li>
+<li>Giá: niêm yết 1,000,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 40%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 04/11/26; học viên đăng ký (tự công bố): 173</li>
+<li>Đối tượng (trang ghi): Nhân sự Hành chính, nhân sự, tài chính – kế toán, pháp chế, kinh doanh, marketing, chăm sóc khách hàng / Nhân sự Mua hàng, chuỗi cung ứng, logistics, kế hoạch, kỹ thuật, chất lượng, PMO và điều phối sản xuất / Người lập báo cáo điều hành, theo dõi công việc, duyệt tài liệu và triển khai trợ lý AI cho đội nhóm</li>
+<li>Học được gì (trang ghi): Giảm thời gian tổng hợp thông tin từ việc đọc hồ sơ, email, biên bản và tìm quyết định đã xác nhận nhanh hơn; giảm thao tác sao chép lặp lại / Báo cáo có nguồn và có thể kiểm: liên kết từng nhận xét với dữ liệu nguồn, công thức hoặc điều khoản; phân biệt sự thật với giả định / Nâng chất lượng sản phẩm Office từ việc tạo văn bản, bảng Excel và slide tr</li>
+<li>Gồm: Video 4h 18m giờ học Article 0 bài viết chuyên môn Material 7 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 5 Chương, 37 bài giảng, 4h 18m giờ học</li>
+<li>Giá trị của Copilot với hệ sinh thái công việc tại Doanh nghiệp [04:17]</li>
+<li>Giá trị của khóa học Copilot dành cho Doanh nghiệp này [06:14]</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Chương 1: Giới thiệu về khóa học và tài liệu thực hành (13 bài giảng, 1 giờ 16 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Chương 2: Bảo mật dữ liệu, ẩn danh dữ liệu nhạy cảm khi dùng AI (7 bài giảng, 50 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Chương 3: Cá nhân hóa trợ lý Copilot (2 bài giảng, 15 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Chương 4: Làm việc với Copilot theo mô hình IPO (3 bài giảng, 27 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Chương 5: Xây dựng trợ lý Excel chuyên sâu với Skill để tối ưu nhiều công việc (12 bài giảng, 1 giờ 28 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>Gemini AI: Ứng dụng vào công việc thực tế để tối ưu năng suất cá nhân</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/ung-dung-gemini-vao-cong-viec-thuc-te-toi-uu-nang-suat (đọc 2026-12-03, tin A)</li>
+<li>Giới thiệu ngắn trên trang: Ứng dụng Gemini vào công việc thực tế – Tối ưu năng suất Khóa thực tiễn đưa Gemini AI vào công việc lặp lại hàng ngày của bạn để giúp bạn tăng năng suất lao động. Từ đó bạn sẽ có thêm nhiều thời gian hơn cho các công việc sáng tạo, có nhiều thời gian để phục vụ khách hàng hơn. Giúp bạn có 1 công việ</li>
+<li>Giá: niêm yết 999,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 40%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 28/06/26; học viên đăng ký (tự công bố): 3,411</li>
+<li>Đối tượng (trang ghi): Nhân viên văn phòng / Nhân sự phòng HR, phòng Sales, phòng Marketing, CS/Operations / Nhân sự các phòng Tài chính/Kế toán / Trưởng nhóm và chủ DN vừa &amp; nhỏ / Người làm nội dung, báo cáo, nghiên cứu, đào tạo nội bộ, chăm sóc khách hàng / Bất kỳ ai mong muốn ứng dụng AI vào công việc để tối ưu hóa và nâng cao năng suất</li>
+<li>Học được gì (trang ghi): Rút ngắn ≥30% thời gian Soạn thảo &amp; email với văn phong của Doanh nghiệp so với cách làm cũ / Nghiên cứu có kiểm chứng kỹ thông tin, trích dẫn nguồn thông tin / Tạo các tài sản truyền thông - key visual cho doanh nghiệp / Xây dựng thành công các trợ lý ảo phục vụ công việc / Những kỹ thuật đặt câu lệnh từ cơ bản tới chuyên sâu / Thấu hiểu An toàn &amp; tu</li>
+<li>Gồm: Video 10h 04m giờ học Article 0 bài viết chuyên môn Material 16 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 7 Chương, 61 bài giảng, 10h 04m giờ học</li>
+<li>Cập nhật, tóm tắt thông tin mới nhất từ mail trực tiếp trên Gemini [06:40]</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Chương 1: Khởi động &amp; tư duy ứng dụng Gemini (12 bài giảng, 1 giờ 45 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Chương 2: Soạn thảo &amp; cộng tác với Gemini AI (10 bài giảng, 1 giờ 29 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Chương 3: Báo cáo dữ liệu trực quan với Google Sheets và Deep Research, Canvas (6 bài giảng, 1 giờ 30 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Chương 4: Tạo hình ảnh, storybook, Gem trợ lý &amp; tự động hóa hệ sinh thái Google (11 bài giảng, 2 giờ 56 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Chương 5: Tạo trợ lý GEM + NotebookLM chuyên sâu (13 bài giảng, 1 giờ 15 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Chương 6: Update - Trợ lý tra cứu văn bản pháp lý và chuẩn hóa văn bản (8 bài giảng, 1 giờ 5 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Chương 7: Tổng kết (1 bài giảng, 2 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>Gemini nhập môn dành cho Doanh nghiệp</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/gemini-nhap-mon-danh-cho-doanh-nghiep (đọc 2026-12-03, tin A)</li>
+<li>Giá: bán Miễn phí; niêm yết không hiển thị (trang ghi tiết kiệm 100%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 16/09/26; học viên đăng ký (tự công bố): 861</li>
+<li>Đối tượng (trang ghi): Nhân sự khối văn phòng tại doanh nghiệp / Nhân sự các phòng Nhân sự, Kinh doanh, Marketing, Kế toán – Tài chính, Chăm sóc khách hàng, Hành chính – Vận hành / Quản lý muốn hiểu cách đội ngũ có thể sử dụng Gemini trong công việc hằng ngày / Người đã từng dùng ChatGPT, Gemini hoặc các công cụ AI nhưng chủ yếu mới dừng ở mức hỏi – đáp đơn giản / Doanh nghiệ</li>
+<li>Học được gì (trang ghi): Thiết lập và làm quen với Gemini trong hệ sinh thái Google phục vụ công việc / Biết cách cá nhân hóa Gemini để AI hiểu tốt hơn nhu cầu và bối cảnh sử dụng / Viết Prompt có cấu trúc rõ ràng, cung cấp đủ bối cảnh và yêu cầu đầu ra / Biết cách kiểm chứng, đối chiếu và đánh giá thông tin AI tạo ra, thay vì sao chép kết quả một cách máy móc / Ứng dụng Gemi</li>
+<li>Gồm: Video 2h 18m giờ học Article 0 bài viết chuyên môn Material 1 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 5 Chương, 17 bài giảng, 2h 18m giờ học</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Chương 1 — Khởi động với Gemini trong doanh nghiệp (8 bài giảng, 1 giờ 2 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Chương 2 — Giao việc đúng cho Gemini (3 bài giảng, 27 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Chương 3 — 5 việc có thể làm ngay với Gemini (3 bài giảng, 24 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Chương 4 — Thử sức với sức mạnh nâng cao của Gemini (2 bài giảng, 22 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Chương 6 — Tổng kết và lộ trình tiếp theo (1 bài giảng, 1 phút)</li>
+</ol>
+</li>
+</ul>
+<h2>Giới hạn</h2>
+<ul>
+<li>Chương cuối của khoá Agent và Vibe Coding chưa có bài (trang ghi 0 bài).</li>
+<li>Trang giảng viên Gitiho không mở được qua WebFetch (403); danh sách khoá lấy từ report Gitiho.</li>
+</ul>
+<h2>Site mới thấy</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:594px"><colgroup><col style="width:201px"><col style="width:173px"><col style="width:220px"></colgroup>
+<thead>
+<tr>
+<th>URL</th>
+<th>Là gì</th>
+<th>Vì sao đáng chú ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>https://gitiho.com/teacher/</td>
+<td>trang giảng viên Gitiho</td>
+<td>trang giảng viên của Jovis không mở được (HTTP 403 khi thử lối tắt); tên lấy từ trang từng khoá</td>
+</tr>
+<tr>
+<td>https://www.udemy.com/courses/search/?q=L%C6%B0%C6%A1ng%20Minh%20Thanh</td>
+<td>tìm kiếm Udemy theo tên</td>
+<td>chỉ thấy 1 khoá đồng giảng viên</td>
+</tr>
+</tbody>
+</table></div><div class="src">Nguồn: <code>research/vn-ai-course-luong-minh-thanh-1of3-2026-12-03.md</code> (bản .md cho agent đọc)</div></main></body></html>

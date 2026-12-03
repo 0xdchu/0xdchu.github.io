@@ -1,0 +1,175 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hebum (HebumTeam): khoá học AI, nội dung công bố (phần 1/3) (2026-12-03)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--bg:#fff;--accent:#1d4ed8;--soft:#f6f7f9;--col-odd:#faf8f5;--col-even:#ffffff;--th-odd:#f1ede6;--th-even:#e8edf5}
+@media (prefers-color-scheme:dark){:root{--fg:#e8e8e8;--muted:#9a9a9a;--line:#333;--bg:#121212;--accent:#7aa2ff;--soft:#1c1c1c;--col-odd:#1a1917;--col-even:#121212;--th-odd:#24221f;--th-even:#1c2026}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:24px 18px 80px}
+a{color:var(--accent)}
+h1{font-size:1.7rem;line-height:1.3;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:1.8em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4em 0 .4em}
+p,li{max-width:75ch}
+code{font:.88em "JetBrains Mono",ui-monospace,monospace;background:var(--soft);padding:.1em .35em;border-radius:4px}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow:auto}
+pre code{background:none;padding:0}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block;margin:1em 0;background:#fff}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+th:last-child,td:last-child{border-right:none}
+td:nth-child(odd){background:var(--col-odd)}
+td:nth-child(even){background:var(--col-even)}
+th{position:sticky;top:0;font-weight:600}
+th:nth-child(odd){background:var(--th-odd)}
+th:nth-child(even){background:var(--th-even)}
+tr:last-child td{border-bottom:none}
+blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--accent);background:var(--soft)}
+.top{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.src{font-size:.85rem;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+.list li{margin:.35em 0}
+.date{color:var(--muted);font-size:.85rem;margin-left:.4em}
+.group{margin-top:1.6em}
+</style></head><body><main><div class="top"><a href="../index.html">← Tất cả báo cáo</a></div><h1>Hebum (HebumTeam): khoá học AI, nội dung công bố (phần 1/3) (2026-12-03)</h1>
+<p>Phạm vi: các khoá AI của Hebum Team (hebum.com.vn). Ngày đọc: 2026-12-03. Cách chia 3 phần: 1 = khoá Dify/n8n dạy theo buổi hoặc theo nghề (HR); 2 = khoá Dify dạng bài video và workshop; 3 = n8n + Gen AI marketing. Nguồn chính: trang liệt kê 31 khoá https://hebum.com.vn/education/page-listing-grid-education (4 trang, <code>?page=2..4</code>) và trang từng khoá. Đọc bằng WebFetch; các trang khoá nặng (hơn 300k ký tự) được tải bằng curl rồi bỏ script/ảnh nhúng để đọc văn bản.</p>
+<p>Nhãn tin: A = đọc trực tiếp trang bán của đơn vị; B = bên thứ ba; C = chỉ có tên. Giá, thời lượng là tự công bố.</p>
+<p>Đơn vị này có tổng 9 khoá AI công khai; report này gồm các khoá: Chatbot &amp; AI Automation (Dify, n8n) 8 buổi; AI Dify for HR; Dify AI cơ bản.</p>
+<h2>Giới thiệu đơn vị</h2>
+<p>Hebum Team, bán file mẫu (BI, BA), khoá học (finance, supply chain, marketing, ERP) và tư vấn cho cá nhân và doanh nghiệp tại Việt Nam, tự mô tả trên trang khoá. Kênh: hebum.com.vn, YouTube @hebumhocdatapowerbi, TikTok @hebumai, Facebook group, Zalo 0947841045. Bán trên site riêng, cần tài khoản để mua. Mọi khoá ghi tác giả "Hebum", không nêu tên giảng viên. Trang khoá đều có 0 đánh giá.</p>
+<h2>Tổng quan</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:983px"><colgroup><col style="width:183px"><col style="width:175px"><col style="width:169px"><col style="width:175px"><col style="width:191px"><col style="width:90px"></colgroup>
+<thead>
+<tr>
+<th>Tên</th>
+<th>Hình thức/độ dài</th>
+<th>Giá niêm yết -&gt; giá bán (VND)</th>
+<th>Đối tượng</th>
+<th>Nguồn</th>
+<th>Tin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Học online trực tiếp 8 buổi Chatbot &amp; AI Automation (Dify, n8n)</td>
+<td>Online trực tiếp, 8 buổi</td>
+<td>15.000.000 -&gt; 8.000.000</td>
+<td>Doanh nghiệp, IT, marketing/CSKH/vận hành</td>
+<td>gen-ai/chatbot-ai-automation-voi-ai-su-dung-dify-n8n/</td>
+<td>A</td>
+</tr>
+<tr>
+<td>AI Dify for HR</td>
+<td>Bài học, 9 bài (không ghi thời lượng)</td>
+<td>10.000.000 -&gt; 8.000.000</td>
+<td>Người làm nhân sự</td>
+<td>gen-ai/khoa-hoc-ai-for-hr/</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Ứng dụng AI với Dify AI cơ bản cho người mới</td>
+<td>Không ghi (6 phần)</td>
+<td>1.500.000 -&gt; 800.000</td>
+<td>Người mới, không cần lập trình</td>
+<td>gen-ai/ung-dung-dify-AI-co-ban-voi-nguoi-moi-bat-dau/</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<p>Giá đọc ngày 2026-12-03, không ghi đợt. URL đầy đủ: thêm tiền tố <code>https://hebum.com.vn/education/category/</code>.</p>
+<h2>1. Học online trực tiếp 8 buổi: Chatbot &amp; AI Automation (Dify, n8n)</h2>
+<ul>
+<li>Hình thức: online trực tiếp (tiêu đề ghi "không qua video"), 8 buổi; không ghi lịch, giờ, độ dài buổi. Giảng viên: không nêu tên (Hebum Team).</li>
+<li>Đối tượng: doanh nghiệp muốn triển khai chatbot/tự động hoá; lập trình viên, IT; nhân sự marketing, CSKH, vận hành.</li>
+<li>Giá: niêm yết 15.000.000đ, bán 8.000.000đ.</li>
+<li>Syllabus:<ul>
+<li>Buổi 1, Tổng quan chatbot và AI automation: nền tảng ChatGPT API, Dify, N8N; ca sử dụng CSKH, bán hàng, quản trị nội bộ; đăng ký OpenAI API, tài khoản Dify, N8N.</li>
+<li>Buổi 2, ChatGPT API và ứng dụng chatbot: API key, chatbot cơ bản, system prompt, lưu lịch sử hội thoại; thực hành chatbot cơ bản.</li>
+<li>Buổi 3, Dify AI: luồng hội thoại, kết nối dữ liệu ngoài, tuỳ biến giao diện; thực hành chatbot hỗ trợ khách hàng.</li>
+<li>Buổi 4, Dify triển khai không cần code: chatbot có bộ nhớ, kết nối database và API, tích hợp hệ thống; thực hành chatbot trả lời từ dữ liệu nội bộ.</li>
+<li>Buổi 5, N8N tự động hoá với AI: nguồn dữ liệu, xử lý yêu cầu khách, tích hợp CRM và Google Sheets, email do ChatGPT soạn; thực hành workflow tự trả lời khách đa nền tảng.</li>
+<li>Buổi 6, AI trong doanh nghiệp: mô hình chatbot tư vấn, hỗ trợ nội bộ (HR, marketing), thương mại điện tử; tích hợp website, Facebook, Zalo, Slack; thực hành chatbot bán hàng.</li>
+<li>Buổi 7, Tối ưu: prompt engineering, xử lý lỗi, multimodal (ảnh, âm thanh, dữ liệu); thực hành tối ưu theo phản hồi người dùng.</li>
+<li>Buổi 8, Dự án cuối: triển khai chatbot thật, demo có phản hồi, hướng dẫn đưa lên server, tư vấn chiến lược AI automation.</li>
+</ul>
+</li>
+<li>Công cụ: ChatGPT/OpenAI API, Dify, n8n, Google Sheets, CRM, Zalo/Facebook/Slack. Cần tài khoản OpenAI API, Dify, n8n.</li>
+<li>Đầu ra/hỗ trợ: một chatbot chạy được; mẫu chatbot, tài liệu API, video hướng dẫn; tự công bố 80% thực hành, 20% lý thuyết. Không ghi chứng chỉ.</li>
+<li>Nguồn: https://hebum.com.vn/education/category/gen-ai/chatbot-ai-automation-voi-ai-su-dung-dify-n8n/ (2026-12-03). Tin: A, tự công bố.</li>
+</ul>
+<h2>2. AI Dify for HR (Chatbot Dify bước khởi đầu cho ngành nhân sự)</h2>
+<ul>
+<li>Hình thức: bài học (không ghi video hay trực tiếp, không ghi giờ). Đối tượng: người làm HR.</li>
+<li>Giá: niêm yết 10.000.000đ, bán 8.000.000đ.</li>
+<li>Mục tiêu công bố: xây chatbot Dify cho nhân sự; làm một dự án thực tế với Dify.</li>
+<li>Syllabus, Phần 1 "Làm quen với Dify AI for HR" (trang ghi 8 bài nhưng liệt kê 9):<ul>
+<li>Bài 1: khám phá danh mục trợ lý Dify AI HR.</li>
+<li>Bài 2: tạo và cấu hình trợ lý HR theo nhu cầu.</li>
+<li>Bài 3: cấu trúc prompt để giao tiếp với AI.</li>
+<li>Bài 4: trợ lý quản lý nghỉ phép nhân viên.</li>
+<li>Bài 5: tạo và quản lý đề xuất.</li>
+<li>Bài 6: soạn biên bản cuộc họp.</li>
+<li>Bài 7: đào tạo và phát triển (L&amp;D).</li>
+<li>Bài 8: phân tích, đánh giá hồ sơ ứng viên.</li>
+<li>Bài 9: nhập liệu nhanh với Dify AI.</li>
+</ul>
+</li>
+<li>Công cụ: Dify AI. Hỗ trợ: không ghi riêng cho khoá.</li>
+<li>Nguồn: https://hebum.com.vn/education/category/gen-ai/khoa-hoc-ai-for-hr/ (2026-12-03, tải bằng curl). Tin: A.</li>
+</ul>
+<h2>3. Ứng dụng AI đầy thú vị với Dify AI cơ bản cho người mới bắt đầu</h2>
+<ul>
+<li>Hình thức: hướng dẫn từng bước, không ghi video hay trực tiếp, không ghi thời lượng. Đối tượng: người mới, không cần kinh nghiệm lập trình.</li>
+<li>Giá: niêm yết 1.500.000đ, bán 800.000đ.</li>
+<li>Syllabus:<ul>
+<li>Giới thiệu Dify: khái niệm cơ bản.</li>
+<li>Cài đặt: Dify mã nguồn mở trên máy, so Dify Cloud với bản local.</li>
+<li>Chatbot đầu tiên: chatbot RAG, đăng ký ChatGPT và Dify Cloud, đặt API key OpenAI và Gemini trên Dify local, ví dụ chatbot HR.</li>
+<li>Chatbot AI agent: khái niệm agent, agent viết content marketing dùng ngữ cảnh và công cụ tìm kiếm.</li>
+<li>Workflow: khái niệm, workflow tạo content marketing.</li>
+<li>Học tiếp: hướng đi tiếp theo.</li>
+</ul>
+</li>
+<li>Công cụ: Dify (open source và Cloud), OpenAI, Gemini. Cần máy tính, API key OpenAI/Gemini.</li>
+<li>Đầu ra: chatbot RAG, chatbot HR, agent content marketing, workflow content marketing.</li>
+<li>Nguồn: https://hebum.com.vn/education/category/gen-ai/ung-dung-dify-AI-co-ban-voi-nguoi-moi-bat-dau/ (2026-12-03). Tin: A.</li>
+</ul>
+<h2>Khoá đã loại (không có nội dung AI)</h2>
+<p>22 khoá, đọc từ trang liệt kê (tên và giá), không mở từng trang: AppSheet kho FIFO (990.000đ), AppSheet chấm công HR (990.000đ), AppSheet buổi trải nghiệm (800.000đ), combo HR AppSheet-Power Query-Power BI (1.599.000đ), Power Automate RPA (890.000đ), combo PowerApps và Automate (1.399.000đ), PowerApps masterclass (890.000đ), Power BI cơ bản và nâng cao (5 khoá: 799.000 đến 1.099.000đ), Power BI ứng dụng case study 2 và 3 (999.000đ), báo cáo nhân sự và đi muộn về sớm Power Query/Power BI (3 khoá và 1 combo 1.450.000đ), Power Query cơ bản đến nâng cao (1.500.000đ), Tableau cơ bản và nâng cao (799.000đ, 999.000đ), VBA (2 khoá), Excel 365 hàm (499.000đ). Ghi chú: Power Automate và AppSheet là tự động hoá/no-code, trang liệt kê không nêu AI hay Copilot; không có khoá Power BI + Copilot nào trong 31 khoá. Tin: A (trang liệt kê).</p>
+<h2>Giới hạn</h2>
+<ul>
+<li>Trang YouTube @hebumhocdatapowerbi/playlists: WebFetch chỉ trả về khung điều hướng, chưa xem playlist, video giới thiệu nào.</li>
+<li>Các trang khoá không ghi ngày khai giảng, thời lượng tổng (trừ khoá n8n AI agent), chứng chỉ, hoàn tiền.</li>
+<li>22/31 khoá bị loại vì không phải nội dung AI (xem report 1of3 mục "Khoá đã loại").</li>
+</ul>
+<h2>Site mới thấy</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:544px"><colgroup><col style="width:192px"><col style="width:169px"><col style="width:183px"></colgroup>
+<thead>
+<tr>
+<th>URL</th>
+<th>Là gì</th>
+<th>Vì sao đáng chú ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>https://hebum.com.vn/education/page-listing-grid-education</td>
+<td>Trang liệt kê 31 khoá của Hebum</td>
+<td>Nhóm "Gen AI" bán nhiều khoá Dify giá 499.000 đến 8.000.000đ</td>
+</tr>
+<tr>
+<td>https://www.tiktok.com/@hebumai</td>
+<td>TikTok của Hebum về AI</td>
+<td>Kênh bán khoá AI, chưa xem</td>
+</tr>
+<tr>
+<td>https://www.youtube.com/@hebumhocdatapowerbi</td>
+<td>YouTube Hebum</td>
+<td>Kênh chính, chưa đọc được playlist</td>
+</tr>
+</tbody>
+</table></div><div class="src">Nguồn: <code>research/vn-ai-course-hebum-1of3-2026-12-03.md</code> (bản .md cho agent đọc)</div></main></body></html>

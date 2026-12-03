@@ -1,0 +1,1384 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Unica: khoá học AI, nội dung công bố (phần 1/3) (2026-12-03)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--bg:#fff;--accent:#1d4ed8;--soft:#f6f7f9;--col-odd:#faf8f5;--col-even:#ffffff;--th-odd:#f1ede6;--th-even:#e8edf5}
+@media (prefers-color-scheme:dark){:root{--fg:#e8e8e8;--muted:#9a9a9a;--line:#333;--bg:#121212;--accent:#7aa2ff;--soft:#1c1c1c;--col-odd:#1a1917;--col-even:#121212;--th-odd:#24221f;--th-even:#1c2026}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:24px 18px 80px}
+a{color:var(--accent)}
+h1{font-size:1.7rem;line-height:1.3;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:1.8em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4em 0 .4em}
+p,li{max-width:75ch}
+code{font:.88em "JetBrains Mono",ui-monospace,monospace;background:var(--soft);padding:.1em .35em;border-radius:4px}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow:auto}
+pre code{background:none;padding:0}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block;margin:1em 0;background:#fff}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+th:last-child,td:last-child{border-right:none}
+td:nth-child(odd){background:var(--col-odd)}
+td:nth-child(even){background:var(--col-even)}
+th{position:sticky;top:0;font-weight:600}
+th:nth-child(odd){background:var(--th-odd)}
+th:nth-child(even){background:var(--th-even)}
+tr:last-child td{border-bottom:none}
+blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--accent);background:var(--soft)}
+.top{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.src{font-size:.85rem;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+.list li{margin:.35em 0}
+.date{color:var(--muted);font-size:.85rem;margin-left:.4em}
+.group{margin-top:1.6em}
+</style></head><body><main><div class="top"><a href="../index.html">← Tất cả báo cáo</a></div><h1>Unica: khoá học AI, nội dung công bố (phần 1/3) (2026-12-03)</h1>
+<p>Phạm vi: chỉ hiển thị nội dung đã công bố trên trang khoá, không phân tích. Phần 1/3 = nhóm ChatGPT, prompt, Gemini, Copilot, AI cho văn phòng, AI cho giáo dục/mọi ngành nghề, AI cơ bản. Phần 2/3 (marketing, content, video, ảnh, bán hàng, kinh doanh) và 3/3 (agent, n8n, vibe coding, lập trình, data, automation, Claude) ở file khác.</p>
+<p>Ngày đọc: 2026-12-03. Nguồn chính: trang khoá https://unica.vn/<slug> (render sẵn trên server, đọc bằng curl; trang danh mục render bằng JS nên lấy danh sách qua API công khai mà chính trang gọi, https://api.unica.vn/v1/category/detail và /child-detail; có đối chiếu bằng scroll-read của read-blocked trên trang danh mục).</p>
+<p>Độ tin: A = đọc trực tiếp trang khoá của Unica; B = chỉ có số liệu từ API danh mục; C = chỉ có tên. Số học viên, đánh giá là số Unica tự công bố, chưa kiểm chứng.</p>
+<p>Unica (https://unica.vn, Công ty cổ phần đào tạo trực tuyến Unica, Hà Nội): chợ khoá học video tự học, nhiều giảng viên.</p>
+<h2>Tổng số khoá AI và cách chọn</h2>
+<ul>
+<li>Từ API danh mục (đọc 2026-12-03): "AI &amp; Công nghệ" 25 khoá (https://unica.vn/course/ai-cong-nghe), "Trí tuệ nhân tạo" 29 khoá, "Công cụ AI" 19 khoá, "Tin học văn phòng" 91 khoá, "CRM &amp; Chatbot AI" (thuộc Marketing &amp; Bán hàng). Gộp 5 danh mục: 157 khoá khác nhau, trong đó 53 khoá có tên chứa AI/ChatGPT/GPT/Copilot/Claude/Gemini/prompt/n8n/Midjourney/chatbot... Số 53 là ước tính theo tên khoá; khoá AI nằm ở danh mục khác (marketing, kinh doanh...) không đếm.</li>
+<li>Nhóm phần 1 này: 20 khoá (19 đọc được nội dung, 1 trang lỗi). Cách chọn: lấy mọi khoá trong 5 danh mục trên thuộc chủ đề ChatGPT/prompt/Gemini/Copilot/AI văn phòng/AI giáo dục/AI cơ bản; khoá thuộc chủ đề phần 2 và 3 để file khác. Không chọn theo số học viên, vì đã lấy gần hết nhóm.</li>
+<li>Đã loại: các khoá Excel/Word/PowerPoint/Power BI/Google Sheets không có AI trong tên (không phải khoá AI).</li>
+</ul>
+<h2>Bảng tổng quan</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:1029px"><colgroup><col style="width:52px"><col style="width:207px"><col style="width:161px"><col style="width:164px"><col style="width:135px"><col style="width:220px"><col style="width:90px"></colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Khoá</th>
+<th>Thời lượng; số bài</th>
+<th>Giá niêm yết -&gt; giá bán</th>
+<th>Học viên (trang)</th>
+<th>Nguồn</th>
+<th>Tin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://unica.vn/lam-chu-chatgpt-tu-az-danh-cho-nguoi-moi-bat-dau">Làm chủ ChatGPT từ A-Z dành cho người mới bắt đầu</a></td>
+<td>7 giờ 18 phút; 36 bài</td>
+<td>2.500.000đ -&gt; 1.299.000đ</td>
+<td>407</td>
+<td>https://unica.vn/lam-chu-chatgpt-tu-az-danh-cho-nguoi-moi-bat-dau</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://unica.vn/khoa-hoc-chatgpt-va-ai-dinh-cao">Khóa Học ChatGPT Và AI Đỉnh Cao</a></td>
+<td>9 giờ 11 phút; 58 bài</td>
+<td>1.990.000đ -&gt; 599.000đ</td>
+<td>576</td>
+<td>https://unica.vn/khoa-hoc-chatgpt-va-ai-dinh-cao</td>
+<td>A</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://unica.vn/ung-dung-ai-genai-toan-dien-cho-nguoi-lam-van-phong">Ứng dụng AI (GenAI) toàn diện cho người làm văn phòng</a></td>
+<td>10 giờ 59 phút; 67 bài</td>
+<td>999.000đ -&gt; 649.000đ</td>
+<td>376</td>
+<td>https://unica.vn/ung-dung-ai-genai-toan-dien-cho-nguoi-lam-van-phong</td>
+<td>A</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://unica.vn/google-gemini-thuc-chien-lam-chu-ai-cho-dan-van-phong">Google Gemini Thực chiến - Làm chủ AI cho dân văn phòng</a></td>
+<td>7 giờ 36 phút; 67 bài</td>
+<td>999.000đ -&gt; 649.000đ</td>
+<td>189</td>
+<td>https://unica.vn/google-gemini-thuc-chien-lam-chu-ai-cho-dan-van-phong</td>
+<td>A</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://unica.vn/chatgpt-thuc-chien-bien-ai-thanh-co-may-in-tien">ChatGPT Thực Chiến: Biến AI Thành Cỗ Máy In Tiền</a></td>
+<td>3 giờ 25 phút; 30 bài</td>
+<td>999.000đ -&gt; 499.000đ</td>
+<td>145</td>
+<td>https://unica.vn/chatgpt-thuc-chien-bien-ai-thanh-co-may-in-tien</td>
+<td>A</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://unica.vn/gpt-4-turbo-suc-manh-khung-khiep-cua-1-sieu-ai">GPT-4 Turbo - Sức Mạnh Khủng Khiếp Của 1 Siêu AI</a></td>
+<td>2 giờ 48 phút; 14 bài</td>
+<td>1.990.000đ -&gt; 999.000đ</td>
+<td>116</td>
+<td>https://unica.vn/gpt-4-turbo-suc-manh-khung-khiep-cua-1-sieu-ai</td>
+<td>A</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://unica.vn/khoa-hoc-chatgpt-12-cach-kiem-tien-va-x10-nang-suat-cong-viec">Khóa học ChatGPT: 12 cách kiếm tiền và x10 năng suất công việc</a></td>
+<td>2 giờ 43 phút; 42 bài</td>
+<td>1.200.000đ -&gt; 699.000đ</td>
+<td>127</td>
+<td>https://unica.vn/khoa-hoc-chatgpt-12-cach-kiem-tien-va-x10-nang-suat-cong-viec</td>
+<td>A</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://unica.vn/lam-chu-nghe-thuat-viet-prompt-voi-chatgpt-tu-co-ban-den-ung-dung">Làm Chủ Nghệ Thuật Viết Prompt với ChatGPT từ Cơ Bản đến ứng dụng</a></td>
+<td>6 giờ 45 phút; 32 bài</td>
+<td>999.000đ -&gt; 499.000đ</td>
+<td>91</td>
+<td>https://unica.vn/lam-chu-nghe-thuat-viet-prompt-voi-chatgpt-tu-co-ban-den-ung-dung</td>
+<td>A</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://unica.vn/huong-dan-su-dung-cac-cong-cu-ai-hieu-qua-nhat">Làm Chủ Các Công Cụ AI Đỉnh Cao Mới Nhất</a></td>
+<td>8 giờ 51 phút; 59 bài</td>
+<td>1.990.000đ -&gt; 597.000đ</td>
+<td>35</td>
+<td>https://unica.vn/huong-dan-su-dung-cac-cong-cu-ai-hieu-qua-nhat</td>
+<td>A</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://unica.vn/master-28-ai-tools">Master 28+ AI Tools - Làm Chủ 28 Công Cụ AI Phổ Biến Nhất</a></td>
+<td>9.1 giờ (API); 28 bài</td>
+<td>2.000.000đ -&gt; 697.000đ</td>
+<td>134</td>
+<td>https://unica.vn/master-28-ai-tools</td>
+<td>B</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://unica.vn/ung-dung-ai-phat-trien-ban-than-khong-gioi-han">Ứng Dụng AI Phát Triển Bản Thân Không Giới Hạn</a></td>
+<td>49 phút; 14 bài</td>
+<td>650.000đ -&gt; 199.000đ</td>
+<td>213</td>
+<td>https://unica.vn/ung-dung-ai-phat-trien-ban-than-khong-gioi-han</td>
+<td>A</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://unica.vn/AI-ung-dung-trong-ghi-chu-cuoc-hop-và-khai-thac-y-tuong">AI ứng dụng trong ghi chú cuộc họp và khai thác ý tưởng</a></td>
+<td>1 giờ 8 phút; 18 bài</td>
+<td>999.000đ -&gt; 100.000đ</td>
+<td>99</td>
+<td>https://unica.vn/AI-ung-dung-trong-ghi-chu-cuoc-hop-và-khai-thac-y-tuong</td>
+<td>A</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://unica.vn/ung-dung-ai-cho-nhan-vien-van-phong">Ứng dụng AI cho nhân viên văn phòng</a></td>
+<td>3 giờ 56 phút; 39 bài</td>
+<td>389.000đ -&gt; 249.000đ</td>
+<td>23</td>
+<td>https://unica.vn/ung-dung-ai-cho-nhan-vien-van-phong</td>
+<td>A</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://unica.vn/copilot-pro-office-tang-toc-cong-viec-voi-ai">Copilot Pro Office: Tăng tốc công việc với AI</a></td>
+<td>48 phút; 25 bài</td>
+<td>399.000đ -&gt; 299.000đ</td>
+<td>121</td>
+<td>https://unica.vn/copilot-pro-office-tang-toc-cong-viec-voi-ai</td>
+<td>A</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://unica.vn/ai-google-sheets-tu-dong-hoa-bao-cao-hieu-qua-cho-dan-van-phong">AI + Google Sheets: Tự động hóa &amp; Báo cáo hiệu quả cho dân văn phòng</a></td>
+<td>2 giờ 35 phút; 12 bài</td>
+<td>900.000đ -&gt; 399.000đ</td>
+<td>527</td>
+<td>https://unica.vn/ai-google-sheets-tu-dong-hoa-bao-cao-hieu-qua-cho-dan-van-phong</td>
+<td>A</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://unica.vn/ung-dung-ai-thanh-thao-soan-giao-an-slide-tro-choi-video">Ứng Dụng AI Thành Thạo Soạn Giáo Án, Slide, Trò Chơi, Video</a></td>
+<td>8 giờ 2 phút; 82 bài</td>
+<td>3.500.000đ -&gt; 999.000đ</td>
+<td>40</td>
+<td>https://unica.vn/ung-dung-ai-thanh-thao-soan-giao-an-slide-tro-choi-video</td>
+<td>A</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://unica.vn/ung-dung-ai-trong-soan-giao-an-tạo-slide-viet-skkn">Ứng Dụng AI Trong Soạn Giáo Án, Tạo Slide, Viết SKKN</a></td>
+<td>4 giờ 48 phút; 55 bài</td>
+<td>1.500.000đ -&gt; 599.000đ</td>
+<td>51</td>
+<td>https://unica.vn/ung-dung-ai-trong-soan-giao-an-tạo-slide-viet-skkn</td>
+<td>A</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="https://unica.vn/ung-dung-ai-tao-tro-choi-video-giang-day">Ứng Dụng AI Tạo Trò Chơi, Video Giảng Dạy</a></td>
+<td>3 giờ 40 phút; 33 bài</td>
+<td>1.690.000đ -&gt; 649.000đ</td>
+<td>51</td>
+<td>https://unica.vn/ung-dung-ai-tao-tro-choi-video-giang-day</td>
+<td>A</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="https://unica.vn/on-luyen-hieu-qua-cung-tro-ly-ai-danh-cho-hoc-sinh-thpt">Ôn luyện hiệu quả cùng Trợ lý AI - Dành cho học sinh THPT</a></td>
+<td>2 giờ 24 phút; 27 bài</td>
+<td>899.000đ -&gt; 399.000đ</td>
+<td>1</td>
+<td>https://unica.vn/on-luyen-hieu-qua-cung-tro-ly-ai-danh-cho-hoc-sinh-thpt</td>
+<td>A</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="https://unica.vn/hoc-tap-thong-minh-cung-tro-ly-ai-danh-cho-hoc-sinh-thcs">Học tập thông minh cùng Trợ lý AI - Dành cho học sinh THCS</a></td>
+<td>2 giờ 22 phút; 25 bài</td>
+<td>869.000đ -&gt; 399.000đ</td>
+<td>0 (trang không ghi)</td>
+<td>https://unica.vn/hoc-tap-thong-minh-cung-tro-ly-ai-danh-cho-hoc-sinh-thcs</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Chi tiết từng khoá</h2>
+<h3>1. Làm chủ ChatGPT từ A-Z dành cho người mới bắt đầu</h3>
+<ul>
+<li>URL: https://unica.vn/lam-chu-chatgpt-tu-az-danh-cho-nguoi-moi-bat-dau</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 2.500.000đ -&gt; 1.299.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 7 giờ 18 phút; 36 bài giảng</li>
+<li>Giảng viên: Cao Vương; mục trên trang: Lập Trình &amp; CNTT</li>
+<li>Trang ghi: 4.7 sao, 30 đánh giá; 407 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Tự động hóa các tác vụ công việc, tiết kiệm giúp bạn 90% thời gian</li>
+<li>Tự động hóa tạo ra báo cáo dựa trên dữ liệu cung cấp</li>
+<li>Những lợi ích đáng kinh ngạc của việc sử dụng Chatgpt trong email marketing</li>
+<li>Tạo 100 nội dung cho Social Media chỉ trong 2' phút</li>
+<li>Tự động hóa tạo ra các biểu đồ chuyên nghiệp</li>
+<li>Khám phá bí quyết để tạo ra quảng cáo Facebook hoàn hảo</li>
+<li>Mở khóa sức mạnh của tự động hóa và hoàn thành nhiều hơn các công việc của bạn</li>
+<li>Nói lời tạm biệt với báo cáo thủ công - Tự động tạo báo cáo ngay bây giờ!</li>
+<li>Mở khóa tiềm năng của Chatgpt bằng lời nhắc (prompt)</li>
+<li>Tuyệt chiêu được để làm cho Chatgpt thông minh hơn 3 lần</li>
+<li>Không thể tin được, tạo hàng trăm video với AI mà không cần bạn phải nói một từ</li>
+<li>Tạo hàng trăm slide tự động và chuyên nghiệp với AI, tiết kiệm 90% thời gian và công sức của bạn</li>
+<li>Ngừng lãng phí thời gian với Google - Công cụ này là chìa khóa để tạo ảnh minh họa cho Canva</li>
+<li>Cách nhanh nhất để học hỏi nhanh và trở thành bậc thầy của bất kỳ chủ đề nào</li>
+<li>Và rất rất nhiều lợi ích khác mà ngoài kia không ai chỉ cho bạn</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 5 Phần • 41 Bài 41 bài giảng • 7 giờ 18 phút):<ul>
+<li><strong>Tổng quan về AI và Chat GPT</strong> (4 bài học)</li>
+<li>Bài 1: Giới thiệu khóa học</li>
+<li>Bài 2: Trò chuyện về AI</li>
+<li>Bài 3: Tổng quan về AI và Chat GPT</li>
+<li>Bài 4: Tại sao AI và Chat GPT lại là xu hướng của Thế giới?</li>
+<li><strong>Tuyệt chiêu giúp bạn sử dụng ChatGPT như một chuyên gia thực thụ</strong> (16 bài học)</li>
+<li>Bài 5: Cơ bản về câu lệnh</li>
+<li>Bài 6: Các mẹo hay về câu lệnh</li>
+<li>Bài 7: Các Promt hay nhất định bạn cần biết</li>
+<li>Bài 8: Chia nhỏ kết quả cuối cùng thành nhiều bước</li>
+<li>Bài 9: Tóm tắt nội dung, tự động chèn emoji, phản hồi nội dung nếu bạn chưa hài lòng</li>
+<li>Bài 10: Rà soát và hiệu đính</li>
+<li>Bài 11: Brainstorming và tạo bảng tính</li>
+<li>Bài 12: Promt kết hợp task</li>
+<li>Bài 13: Trợ lý nghiên cứu đắc lực</li>
+<li>Bài 14: Khai thác khả năng tưởng tượng và sáng tạo</li>
+<li>Bài 15: Chèn các thuật ngữ tiếng Anh nếu cần thiết</li>
+<li>Bài 16: Mẹo tách nội dung</li>
+<li>Bài 17: X2 hiệu quả chatGPT</li>
+<li>Bài 18: X3 hiệu quả của chatGPT</li>
+<li>Bài 19: Một vài lưu ý khi dùng ChatGPT</li>
+<li>Bài 20: Chia sẻ của học viên</li>
+<li><strong>Ứng dụng ChatGPT trong Marketing</strong> (6 bài học)</li>
+<li>Bài 21: Viết tiêu đề khó cưỡng</li>
+<li>Bài 22: Các câu lệnh giúp viết quảng cáo Facebook đỉnh cao</li>
+<li>Bài 23: Kế hoạch nội dung cho Social</li>
+<li>Bài 24: Tạo chuỗi Email tự động</li>
+<li>Bài 25: Tự động hoá việc gửi email</li>
+<li>Bài 26: Bí quyết sử dụng ChatGPT như 1 CMO lương 1000$</li>
+<li><strong>Phát triển bản thân liên tục với ChatGPT</strong> (4 bài học)</li>
+<li>Bài 27: Phân tích và trả lời câu hỏi phức tạp</li>
+<li>Bài 28: Text manipulation</li>
+<li>Bài 29: Biến AI thành chuyên gia phân tích và đưa ra dữ liệu</li>
+<li>Bài 30: Tăng tốc phát triển bản thân x3 lần</li>
+<li><strong>Ứng dụng AI và ChatGPT vào trong đào tạo</strong> (6 bài học)</li>
+<li>Bài 31: Tạo giáo án tự động</li>
+<li>Bài 32: Tạo kế hoạch cho bài giảng</li>
+<li>Bài 33: Tạo bài trắc nghiệm tự động</li>
+<li>Bài 34: Tự tạo báo cáo kết quả học viên</li>
+<li>Bài 35: Đánh giá tiêu chí trong đào tạo</li>
+<li>Bài 36: Điều gì các trung tâm, nhà trường và giáo viên nên làm</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>2. Khóa Học ChatGPT Và AI Đỉnh Cao</h3>
+<ul>
+<li>URL: https://unica.vn/khoa-hoc-chatgpt-va-ai-dinh-cao</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 1.990.000đ -&gt; 599.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 9 giờ 11 phút; 58 bài giảng</li>
+<li>Giảng viên: NGUYỄN MINH TOÀN; mục trên trang: Lập Trình &amp; CNTT</li>
+<li>Trang ghi: 4.5 sao, 32 đánh giá; 576 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Nắm vững kiến thức về AI và ChatGPT, trở thành chuyên gia AI dù bạn là người mới.</li>
+<li>Sử dụng thành thạo và hiệu quả các câu lệnh của ChatGPT.</li>
+<li>Tự động hoá các tác vụ công việc lặp lại, tiết kiệm đến 90% thời gian.</li>
+<li>Tạo ra những nội dung quảng cáo sản phẩm ấn tượng, giúp bạn tăng trưởng doanh số.</li>
+<li>Các giải pháp kiếm tiền online thụ động dễ dàng nhờ ChatGPT và AI.</li>
+<li>Xây dựng Chatbot riêng để tư vấn sản phẩm, dịch vụ cho các nhân và doanh nghiệp.</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 9 Phần • 67 Bài 67 bài giảng • 9 giờ 11 phút):<ul>
+<li><strong>Giới thiệu chung</strong> (3 bài học)</li>
+<li>Bài 1: Giới thiệu khoá học ChatGPT và AI đỉnh cao</li>
+<li>Bài 2: Trí tuệ nhân tạo (AI) là gì?</li>
+<li>Bài 3: ChatGPT là gì?</li>
+<li><strong>Đăng ký và sử dụng ChatGPT</strong> (6 bài học)</li>
+<li>Bài 4: Tải ứng dụng ChatGPT trên điện thoại</li>
+<li>Bài 5: Giới thiệu giao diện ChatGPT bản web và điện thoại</li>
+<li>Bài 6: Đăng ký tài khoản ChatGPT bằng sim Việt Nam</li>
+<li>Bài 7: Cách nâng cấp ChatGPT - 4</li>
+<li>Bài 8: Cách đặt câu lệnh ChatGPT</li>
+<li>Bài 9: Những lỗi thường gặp khi sử dụng ChatGPT</li>
+<li><strong>Nghệ thuật tạo câu lệnh ChatGPT: Bí quyết đằng sau những câu trả lời chất lượng</strong> (7 bài học)</li>
+<li>Bài 10: Đào tạo ChatGPT hiểu bạn và công việc của bạn (Custom Instructions)</li>
+<li>Bài 11: Câu lệnh giọng điệu</li>
+<li>Bài 12: Câu lệnh cấu trúc</li>
+<li>Bài 13: Câu lệnh đối tượng</li>
+<li>Bài 14: Câu lệnh đóng vai</li>
+<li>Bài 15: Câu lệnh độ dài kết quả</li>
+<li>Bài 16: Bí quyết nâng cao chất lượng câu trả lời của ChatGPT</li>
+<li><strong>Tự động hoá và tăng hiệu quả công việc lên 300% với ChatGPT</strong> (6 bài học)</li>
+<li>Bài 17: Dịch thuật</li>
+<li>Bài 18: Tạo bảng dữ liệu</li>
+<li>Bài 19: Tạo danh sách hoặc liệt kê</li>
+<li>Bài 20: Tóm tắt nội dung một đoạn văn hoặc bài viết trên website với ChatGPT</li>
+<li>Bài 21: Tóm tắt video Youtube chỉ trong 1 click chuột với plugin Youtube Summary with ChatGPT and Claude</li>
+<li>Bài 22: Lập kế hoạch marketing</li>
+<li><strong>Ứng dụng ChatGPT trong kinh doanh và bán hàng</strong> (9 bài học)</li>
+<li>Bài 23: Tư vấn ý tưởng khởi nghiệp kinh doanh</li>
+<li>Bài 24: Đặt tên và slogan cho thương hiệu kinh doanh</li>
+<li>Bài 25: Vẽ logo thương hiệu với Dall-E 3 trên ChatGPT-4</li>
+<li>Bài 26: Định hướng chiến lược kinh doanh theo Business Model Canvas</li>
+<li>Bài 27: Tìm kiếm khách hàng tiềm năng</li>
+<li>Bài 28: Phát triển sản phẩm</li>
+<li>Bài 29: Tạo hệ thống phễu thu hút khách hàng (phần 1)</li>
+<li>Bài 30: Tạo hệ thống phễu thu hút khách hàng (phần 2)</li>
+<li>Bài 31: Xây dựng quy trình và tuyển dụng nhân sự</li>
+<li><strong>Ứng dụng ChatGPT trong Content Marketing</strong> (11 bài học)</li>
+<li>Bài 32: Viết tiêu đề khó cưỡng (phần 1)</li>
+<li>Bài 33: Viết tiêu đề khó cưỡng (phần 2)</li>
+<li>Bài 34: Tạo nội dung bài viết quảng cáo trên Facebook</li>
+<li>Bài 35: Lên nội dung bài viết cho fanpage trong 30 ngày</li>
+<li>Bài 36: Viết bài website theo chuẩn SEO</li>
+<li>Bài 37: Viết email gửi khách hàng tiềm năng</li>
+<li>Bài 38: Tạo hàng loạt video nhanh chóng khi kết hợp ChatGPT và Canva (phần 1)</li>
+<li>Bài 39: Tạo hàng loạt video nhanh chóng khi kết hợp ChatGPT và Canva (phần 2)</li>
+<li>Bài 40: Tạo hình ảnh marketing với AI Dall-E 3</li>
+<li>Bài 41: Thiết kế hình ảnh, vẽ tranh sáng tạo với AI Midjourney</li>
+<li>Bài 42: Thực hành thiết kế hình ảnh, vẽ tranh với AI Midjourney</li>
+<li><strong>Ứng dụng ChatGPT trong Video Marketing</strong> (10 bài học)</li>
+<li>Bài 43: Xu hướng làm Video Marketing và lợi ích của AI trong sản xuất video</li>
+<li>Bài 44: Tạo ý tưởng làm video nhanh chóng</li>
+<li>Bài 45: Viết tiêu đề và mô tả cho video</li>
+<li>Bài 46: Viết kịch bản và lời thoại cho video</li>
+<li>Bài 47: Xây dựng kịch bản phỏng vấn chuyên gia, người nổi tiếng với ChatGPT</li>
+<li>Bài 48: Chuyển văn bản thành giọng nói cực nhanh với AI</li>
+<li>Bài 49: Tạo video bằng AI có nhân vật ảo thay bạn xuất hiện trước camera</li>
+<li>Bài 50: Tạo video chuyên nghiệp với AI có MC ảo chia sẻ</li>
+<li>Bài 51: Tạo video chuyên nghiệp với AI có MC ảo chia sẻ (nâng cao - phần 1)</li>
+<li>Bài 52: Tạo video chuyên nghiệp với AI có MC ảo chia sẻ (nâng cao - phần  2)</li>
+<li><strong>Kiếm tiền online với ChatGPT và AI</strong> (3 bài học)</li>
+<li>Bài 53: Những giải pháp kiếm tiền online hiện nay</li>
+<li>Bài 54: Lợi ích khi kinh doanh sản phẩm số</li>
+<li>Bài 55: Ứng dụng AI, ChatGPT kinh doanh sản phẩm số tạo thu nhập thụ động</li>
+<li><strong>Xây dựng chatbot riêng cho cá nhân</strong> (3 bài học)</li>
+<li>Bài 56: GPTs là gì? Vì sao cần xây dựng chatbot riêng cho doanh nghiệp của bạn?</li>
+<li>Bài 57: Xây dựng chatbot riêng để tư vấn cho sản phẩm và dịch vụ của bạn</li>
+<li>Bài 58: Xây dựng chatbot riêng để tư vấn cho sản phẩm và dịch vụ của bạn (nâng cao)</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>3. Ứng dụng AI (GenAI) toàn diện cho người làm văn phòng</h3>
+<ul>
+<li>URL: https://unica.vn/ung-dung-ai-genai-toan-dien-cho-nguoi-lam-van-phong</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 999.000đ -&gt; 649.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 10 giờ 59 phút; 67 bài giảng</li>
+<li>Giảng viên: Nguyễn Hữu Đạt; mục trên trang: AI &amp; Công nghệ</li>
+<li>Trang ghi: 4.5 sao, 46 đánh giá; 376 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Hiểu rõ AI và GenAI (Generative AI) là gì và cách ứng dụng vào công việc văn phòng hàng ngày</li>
+<li>Viết prompt hiệu quả để soạn email, báo cáo, kế hoạch và nội dung truyền thông...</li>
+<li>Tự động hóa các tác vụ lặp lại bằng AI (tóm tắt tài liệu, tạo nội dung, phân tích dữ liệu cơ bản)</li>
+<li>Ứng dụng AI vào Excel, PowerPoint và công cụ làm việc số để tăng năng suất ít nhất 30%</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 10 Phần • 77 Bài 77 bài giảng • 10 giờ 59 phút):<ul>
+<li><strong>GIỚI THIỆU KHÓA HỌC &amp; TÀI LIỆU HỌC TẬP</strong> (3 bài học)</li>
+<li>Bài 1: 1. Giới thiệu khóa học</li>
+<li>Bài 2: 2. Link tài liệu học tập</li>
+<li>Bài 3: Nhóm Zalo hỗ trợ học viên</li>
+<li><strong>HIỂU VÀ VIẾT PROMPT NHƯ CHUYÊN GIA AI</strong> (9 bài học)</li>
+<li>Bài 4: Tài liệu Module</li>
+<li>Bài 5: AI hiểu ngôn ngữ như thế nào?</li>
+<li>Bài 6: Thực hành với 1 câu lệnh chung chung</li>
+<li>Bài 7: Thực hành với 1 câu lệnh rõ ràng</li>
+<li>Bài 8:  Cá nhân hóa ChatGPT theo người dùng</li>
+<li>Bài 9: Giới thiệu mô hình R-G-C-F-A (Phần 1)</li>
+<li>Bài 10: Giới thiệu mô hình R-G-C-F-A (Phần 2)</li>
+<li>Bài 11: Sử dụng mô hình R-G-C-F-A xây dựng nội dung</li>
+<li>Bài 12: Bài kiểm tra Module</li>
+<li><strong>TẠO HÌNH ẢNH, LỒNG TIẾNG, TẠO NHẠC &amp; LÀM BÁO CÁO</strong> (8 bài học)</li>
+<li>Bài 13: Tài liệu Module</li>
+<li>Bài 14: Tạo ảnh AI với CHATGPT &amp; GEMINI</li>
+<li>Bài 15: Thực hành lồng tiếng với Vbee AI</li>
+<li>Bài 16: Tạo nhạc với SUNO AI</li>
+<li>Bài 17: Tạo báo cáo với CHATGPT</li>
+<li>Bài 18: Tinh chỉnh báo cáo với chức năng CANVAS CHATGPT</li>
+<li>Bài 19: Xuất báo cáo thành định dạng WORD</li>
+<li>Bài 20: Bài kiểm tra Module</li>
+<li><strong>THIẾT KẾ TÀI LIỆU THUYẾT TRÌNH SIÊU TỐC</strong> (9 bài học)</li>
+<li>Bài 21: Tài liệu Module</li>
+<li>Bài 22: Nguyên tắc thiết kế slide với AI</li>
+<li>Bài 23: CANVA AI - Tạo slide siêu tốc</li>
+<li>Bài 24: GAMMA AI: Phần 1 - Đăng ký tài khoản</li>
+<li>Bài 25: GAMMA AI: Phần 2 - Chuẩn bị dữ liệu &amp; nhập dữ liệu</li>
+<li>Bài 26: GAMMA AI: Phần 3 - Thiết lập quan trọng &amp; Tạo slide</li>
+<li>Bài 27: GAMMA AI: Phần 4 - Tinh chỉnh thành phần &amp; Xuất file Power Point</li>
+<li>Bài 28: AGNES AI: Hướng dẫn tạo bài thuyết trình siêu tốc</li>
+<li>Bài 29: Bài kiểm tra Module</li>
+<li><strong>XỬ LÝ CONTENT TOÀN DIỆN VỚI NOTEBOOKLM</strong> (12 bài học)</li>
+<li>Bài 30: Tài liệu Module</li>
+<li>Bài 31: Giới thiệu về Gemini Notebook</li>
+<li>Bài 32: TH1 Tạo Notebook &amp; Nạp nguồn</li>
+<li>Bài 33: TH2 So sánh văn bản cũ và mới</li>
+<li>Bài 34: TH3 Trích xuất thông tin hợp đồng</li>
+<li>Bài 35: TH4 Phân tích dữ liệu excel</li>
+<li>Bài 36: TH5 Tạo đầu ra video, audio, mindmap</li>
+<li>Bài 37: TH5 Tạo slide trình bày</li>
+<li>Bài 38: TH5 Tạo báo cáo tùy chọn</li>
+<li>Bài 39: TH5 Tạo quiz, flashcard, bảng dữ liệu</li>
+<li>Bài 40: TH6 Gọi Notebook từ Gemini và chia sẻ</li>
+<li>Bài 41: Bài kiểm tra Module</li>
+<li><strong>XÂY DỰNG CHATBOT TÙY BIẾN CHO CÔNG VIỆC</strong> (7 bài học)</li>
+<li>Bài 42: Tài liệu Module</li>
+<li>Bài 43: Giới thiệu về SKILL</li>
+<li>Bài 44: TH1 Tạo SKILL đơn giản</li>
+<li>Bài 45: TH1 Kiểm tra SKILL đã tạo</li>
+<li>Bài 46: TH2 Tạo SKILL Soạn công văn</li>
+<li>Bài 47: TH3 Yêu cầu AI tự tạo SKILL</li>
+<li>Bài 48: Bài kiểm tra Module</li>
+<li><strong>WORKSHOP ỨNG DỤNG AI CHO MARKETING</strong> (4 bài học)</li>
+<li>Bài 49: Tài liệu Module 6</li>
+<li>Bài 50: Thu thập - Phân tích - Tổng hợp siêu nhanh với AI</li>
+<li>Bài 51: Phân tích thị trường với AI</li>
+<li>Bài 52: Tối ưu việc sáng tạo nội dung</li>
+<li><strong>WORKSHOP ỨNG DỤNG AI CHO LOGISTIC</strong> (4 bài học)</li>
+<li>Bài 53: Tài liệu Module 7</li>
+<li>Bài 54: Nghiên cứu thị trường Logistic</li>
+<li>Bài 55: Đọc - phân tích - Tổng hợp tài liệu</li>
+<li>Bài 56: Phân tích dữ liệu</li>
+<li><strong>WORKSHOP ỨNG DỤNG AI CHO HUMAN RESOURCES</strong> (6 bài học)</li>
+<li>Bài 57: Tài liệu Module 8</li>
+<li>Bài 58: Ứng dụng N8N lọc CV (Phần 1)</li>
+<li>Bài 59: Ứng dụng N8N lọc CV (Phần 2)</li>
+<li>Bài 60: Ứng dụng Gemini trong HR</li>
+<li>Bài 61: Ứng dụng Gemini trong HR (phần 2)</li>
+<li>Bài 62: Giới thiệu Chatbot tùy biến của thầy Đạt</li>
+<li><strong>BÀI TẬP THỰC HÀNH THEO YÊU CẦU 2026</strong> (5 bài học)</li>
+<li>Bài 63: Link tài liệu hướng dẫn</li>
+<li>Bài 64: #1. Tìm kiếm thông tin với AI Gemini</li>
+<li>Bài 65: #2. Tạo kế hoạch với AI Gemini</li>
+<li>Bài 66: #3 Mô phỏng &amp; tái tạo nội dung slide mẫu</li>
+<li>Bài 67: #4. Tạo Dashboard tự động với Gemini / Claude</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>4. Google Gemini Thực chiến - Làm chủ AI cho dân văn phòng</h3>
+<ul>
+<li>URL: https://unica.vn/google-gemini-thuc-chien-lam-chu-ai-cho-dan-van-phong</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 999.000đ -&gt; 649.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 7 giờ 36 phút; 67 bài giảng</li>
+<li>Giảng viên: Nguyễn Hữu Đạt; mục trên trang: AI &amp; Công nghệ</li>
+<li>Trang ghi: 4.7 sao, 52 đánh giá; 189 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Viết prompt hiệu quả để tạo nội dung, phân tích dữ liệu, tóm tắt tài liệu và giải quyết các bài toán thực tế.</li>
+<li>Ứng dụng Gemini kết hợp Google Docs, Sheets, Gmail, Drive và Workspace để tự động hóa quy trình làm việc.</li>
+<li>Phân tích, tổng hợp và trực quan hóa thông tin từ nhiều nguồn nhằm hỗ trợ ra quyết định nhanh và chính xác.</li>
+<li>Tạo báo cáo, email, kế hoạch, biên bản họp và tài liệu chuyên nghiệp chỉ trong vài phút bằng AI.</li>
+<li>Áp dụng Gemini trong marketing, bán hàng, nhân sự, hành chính và quản lý dự án thông qua các tình huống thực tế.</li>
+<li>Làm chủ quy trình làm việc cùng AI để tăng năng suất cá nhân từ 2–5 lần trong các tác vụ văn phòng phổ biến.</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 7 Phần • 74 Bài 74 bài giảng • 7 giờ 36 phút):<ul>
+<li><strong>Cá nhân hóa AI theo người dùng &amp; kỹ thuật thiết kế câu lệnh (Prompt)</strong> (13 bài học)</li>
+<li>Bài 1: Link tài liệu CÁ NHÂN HÓA AI &amp; PROMPT ENGINEERING</li>
+<li>Bài 2: Giới thiệu về Giảng viên &amp; Bài thực hành câu lệnh đầu tiên</li>
+<li>Bài 3: Đóng vai trò trong câu lệnh</li>
+<li>Bài 4: Thực hành đóng các vai trò khác nhau</li>
+<li>Bài 5: Vai trò của dữ liệu đầu vào</li>
+<li>Bài 6: Vai trò của định dạng đầu ra</li>
+<li>Bài 7: Cá nhân hóa AI theo người dùng</li>
+<li>Bài 8: Kiểm tra mức độ cá nhân hóa</li>
+<li>Bài 9: Cá nhân hóa các nền tảng khác (Chatgpt, Claude AI)</li>
+<li>Bài 10: Thực hành tìm thông tin với Copilot</li>
+<li>Bài 11: Tìm thông tin với Google AI Mode</li>
+<li>Bài 12: Tìm thông tin với Chatgpt</li>
+<li>Bài 13: Bài kiểm tra trắc nghiệm CÁ NHÂN HÓA AI &amp; PROMPT ENGINEERING</li>
+<li><strong>Thực hành tạo hình ảnh AI và Video AI</strong> (7 bài học)</li>
+<li>Bài 14: Link tài liệu TẠO ẢNH AI &amp; VIDEO AI</li>
+<li>Bài 15: Kỹ thuật tạo ảnh AI</li>
+<li>Bài 16: Kỹ thuật chỉnh sửa ảnh AI</li>
+<li>Bài 17: Thực hành đổi mặt nhân vật AI</li>
+<li>Bài 18: Thực hành tạo video AI</li>
+<li>Bài 19: Hoàn thiện video AI</li>
+<li>Bài 20: Bài kiểm tra trắc nghiệm TẠO ẢNH &amp; VIDEO AI</li>
+<li><strong>Gemini canvas - công cụ chỉnh sửa văn bản toàn diện</strong> (13 bài học)</li>
+<li>Bài 21: Link tài liệu GEMINI CANVAS</li>
+<li>Bài 22: Giới thiệu về Gemini Canvas</li>
+<li>Bài 23: Soạn email Phần 1 Tạo thư nháp</li>
+<li>Bài 24: Soạn email Phần 2 Sửa bố cục &amp; người nhận</li>
+<li>Bài 25: Soạn email Phần 3 Chia sẻ email</li>
+<li>Bài 26: Soạn email Phần 4 Gửi email từ AI</li>
+<li>Bài 27: Viết báo cáo Phần 1 Soạn nội dung</li>
+<li>Bài 28: Viết báo cáo Phần 2 Xuất dạng WORD và WEBSITE</li>
+<li>Bài 29: Tạo slide bài học</li>
+<li>Bài 30: Xây app báo giá không cần biết lập trình</li>
+<li>Bài 31: Thực hành nghiên cứu sâu</li>
+<li>Bài 32: Thực hành tạo bài hát AI (Gemini, Suno)</li>
+<li>Bài 33: Bài kiểm tra trắc nghiệm CANVAS GEMINI</li>
+<li><strong>Các chức năng trong hệ sinh thái GOOGLE WORKSPACE</strong> (11 bài học)</li>
+<li>Bài 34: Link tài liệu AI GOOGLE WORKSPACE</li>
+<li>Bài 35: Ứng dụng Youtube Music trên máy tính &amp; điện thoại</li>
+<li>Bài 36: AI điều khiển Google Calendar (Máy tính &amp; Điện thoại)</li>
+<li>Bài 37: AI điều khiển Google Keep</li>
+<li>Bài 38: AI điều khiển Google Note</li>
+<li>Bài 39: AI kiểm soát email cá nhân</li>
+<li>Bài 40: Ứng dụng Google Appscript điều khiển Google Tài liệu</li>
+<li>Bài 41: Ứng dụng AI tạo code VBA điều khiển file Excel</li>
+<li>Bài 42: Tạo Dashboard AI siêu tốc</li>
+<li>Bài 43: Nâng cấp Dashboard AI</li>
+<li>Bài 44: Bài kiểm tra trắc nghiệm AI GOOGLE WORKSPACE</li>
+<li><strong>(UPDATE 2026) NOTEBOOK GEMINI TOÀN TẬP</strong> (12 bài học)</li>
+<li>Bài 45: Link tài liệu NOTEBOOK toàn tập</li>
+<li>Bài 46: Giới thiệu về Gemini Notebook</li>
+<li>Bài 47: TH1 Tạo Notebook &amp; Nạp nguồn</li>
+<li>Bài 48: TH2 So sánh văn bản cũ và mới</li>
+<li>Bài 49: TH3 Trích xuất thông tin hợp đồng</li>
+<li>Bài 50: TH4 Phân tích dữ liệu excel</li>
+<li>Bài 51: TH5 Tạo đầu ra video, audio, mindmap</li>
+<li>Bài 52: TH5 Tạo slide trình bày</li>
+<li>Bài 53: TH5 Tạo báo cáo tùy chọn</li>
+<li>Bài 54: TH5 Tạo quiz, flashcard, bảng dữ liệu</li>
+<li>Bài 55: TH6 Gọi Notebook từ Gemini và chia sẻ</li>
+<li>Bài 56: Bài trắc nghiệm NOTEBOOK GEMINI</li>
+<li><strong>THỰC HÀNH TẠO SKILL -TRỢ LÝ CÁ NHÂN TOÀN DIỆN &amp; ĐA NĂNG</strong> (7 bài học)</li>
+<li>Bài 57: Link tài liệu - Trợ lý cá nhân</li>
+<li>Bài 58: Giới thiệu về SKILL</li>
+<li>Bài 59: TH1 Tạo SKILL đơn giản</li>
+<li>Bài 60: TH1 Kiểm tra SKILL đã tạo</li>
+<li>Bài 61: TH2 Tạo SKILL Soạn công văn</li>
+<li>Bài 62: TH3 Yêu cầu AI tự tạo SKILL</li>
+<li>Bài 63: Bài trắc nghiệm Gemini SKILL</li>
+<li><strong>Google Antigravity - Tự động hóa mọi việc trên máy tính</strong> (4 bài học)</li>
+<li>Bài 64: Link tài liệu</li>
+<li>Bài 65: Hướng dẫn cài đặt Antigravity</li>
+<li>Bài 66: Thực hành đổi tên Hóa đơn tự động</li>
+<li>Bài 67: Xuất báo cáo Excel / DOCX / PPTX / HTML</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>5. ChatGPT Thực Chiến: Biến AI Thành Cỗ Máy In Tiền</h3>
+<ul>
+<li>URL: https://unica.vn/chatgpt-thuc-chien-bien-ai-thanh-co-may-in-tien</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 999.000đ -&gt; 499.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 3 giờ 25 phút; 30 bài giảng</li>
+<li>Giảng viên: Nguyễn Văn Sơn; mục trên trang: AI &amp; Công nghệ</li>
+<li>Trang ghi: 4.9 sao, 22 đánh giá; 145 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Biết cách sử dụng ChatGPT để tăng năng suất làm việc và tiết kiệm hàng giờ lao động mỗi ngày.</li>
+<li>Thành thạo kỹ năng viết Prompt thực chiến để tạo nội dung, marketing, bán hàng và chăm sóc khách hàng.</li>
+<li>Xây dựng hệ thống kiếm tiền với AI thông qua Affiliate Marketing, sáng tạo nội dung và kinh doanh online.</li>
+<li>Biết cách ứng dụng ChatGPT kết hợp các công cụ AI khác để tự động hóa công việc và tạo nguồn thu nhập mới.</li>
+<li>Tạo được nội dung Facebook, TikTok, YouTube và Zalo nhanh hơn gấp nhiều lần so với cách làm truyền thống.</li>
+<li>Xây dựng quy trình biến ý tưởng thành sản phẩm số, khóa học hoặc dịch vụ có thể bán được trên thị trường.</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 6 Phần • 36 Bài 36 bài giảng • 3 giờ 25 phút):<ul>
+<li><strong>Giải phẫu giao diện &amp; cài đặt</strong> (4 bài học)</li>
+<li>Bài 1: Bức tranh toàn cảnh &amp; Chọn "Vũ khí"</li>
+<li>Bài 2: Giải phẫu giao diện chính</li>
+<li>Bài 3: Cài đặt "Cá nhân hóa" (Custom Instructions)</li>
+<li>Bài 4: Kích hoạt "Bộ nhớ" (Memory)</li>
+<li><strong>Khám phá tính năng chuyên sâu</strong> (6 bài học)</li>
+<li>Bài 5: Tính năng Web Browsing (Tìm kiếm mạng)</li>
+<li>Bài 6: Tính năng Canvas (Phòng phẫu thuật nội dung)</li>
+<li>Bài 7: Tính năng Voice (Giọng nói)</li>
+<li>Bài 8: Tính năng Vision (Thị giác)</li>
+<li>Bài 9: Tính năng Image 2.0 (Vẽ ảnh &amp; Viết tiếng Việt)</li>
+<li>Bài 10: Tính năng Data Analysis (Phân tích dữ liệu)</li>
+<li><strong>Tư duy giao việc cho máy móc</strong> (4 bài học)</li>
+<li>Bài 11: 3 Nguyên tắc vàng khi dùng AI</li>
+<li>Bài 12: Công thức 4C thần thánh</li>
+<li>Bài 13: Kỹ thuật Đưa bài mẫu (Few-Shot)</li>
+<li>Bài 14: Kỹ thuật Chuỗi tư duy (Chain of Thought)</li>
+<li><strong>Ứng dụng thực chiến - marketing &amp; bán hàng</strong> (7 bài học)</li>
+<li>Bài 15:  Vẽ chân dung khách hàng</li>
+<li>Bài 16: Lên kế hoạch Content 30 ngày</li>
+<li>Bài 17: Viết bài Facebook Viral &amp; Quảng cáo</li>
+<li>Bài 18: Viết bài Blog chuẩn SEO</li>
+<li>Bài 19: Viết kịch bản Video Ngắn (TikTok/Reels)</li>
+<li>Bài 20: Viết kịch bản Livestream bán hàng.</li>
+<li>Bài 21: Xử lý từ chối &amp; Telesale</li>
+<li><strong>Ứng dụng thực chiến - quản trị &amp; văn phòng</strong> (4 bài học)</li>
+<li>Bài 22: Tóm tắt tài liệu &amp; Sơ đồ tư duy</li>
+<li>Bài 23: Tự động hóa Slide thuyết trình</li>
+<li>Bài 24: Viết JD Tuyển dụng &amp; Câu hỏi phỏng vấn</li>
+<li>Bài 25: Viết Quy trình vận hành (SOP)</li>
+<li><strong>Đỉnh cao nhân bản - Tạo trợ lý ảo (CUSTOM GPTS)</strong> (5 bài học)</li>
+<li>Bài 26: Custom GPTs là gì?</li>
+<li>Bài 27:  Lắp ráp Trợ lý ảo (Cấu hình cơ bản)</li>
+<li>Bài 28: Bơm "Kiến thức" cho Bot</li>
+<li>Bài 29: Thực hành 1: Tạo Trợ lý Copywriter.</li>
+<li>Bài 30: Thực hành 2: Tạo "Mồi câu" tìm khách hàng.</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>6. GPT-4 Turbo - Sức Mạnh Khủng Khiếp Của 1 Siêu AI</h3>
+<ul>
+<li>URL: https://unica.vn/gpt-4-turbo-suc-manh-khung-khiep-cua-1-sieu-ai</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 1.990.000đ -&gt; 999.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 2 giờ 48 phút; 14 bài giảng</li>
+<li>Giảng viên: Hồ Đức Dũng; mục trên trang: Lập Trình &amp; CNTT</li>
+<li>Trang ghi: 5.0 sao, 8 đánh giá; 116 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Hiểu về nội dung bản nâng cấp GPT-4 Turbo</li>
+<li>Biết cách sử dụng các tính năng GPT-4 Turbo</li>
+<li>Biết cách kết hợp giữa các plugin trong GPT-4</li>
+<li>Biết cách tạo ra các trợ lý GPT riêng và ứng dụng GPT-4 Turbo vào kinh doanh</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 3 Phần • 17 Bài 17 bài giảng • 2 giờ 48 phút):<ul>
+<li><strong>Giới Thiệu Khóa học</strong> (1 bài học)</li>
+<li>Bài 1: Giới Thiệu Khóa học</li>
+<li><strong>Các Tính Năng của GPT-4 Turbo</strong> (4 bài học)</li>
+<li>Bài 2: Nội Dung Công Bố Bản Nâng Cấp GPT 4-Turbo Từ OPENAI</li>
+<li>Bài 3: Kiến Thức Cập Nhật Và Cựa Sổ Ngữ Cảnh</li>
+<li>Bài 4: Tiết Kiệm Hiệu Suất Và Chi Phí</li>
+<li>Bài 5: Tích Hợp Đa Phương Tiện Trên 1  Nền Tảng</li>
+<li><strong>Hướng Dẫn Sử Dụng Và Khai Thác Các Tính Năng GPT-4 Turbo</strong> (9 bài học)</li>
+<li>Bài 6: Tạo Tài Khoản GPT-4 Turbo</li>
+<li>Bài 7: Công Nghệ Tạo Hình Ảnh Với DALL-E 3</li>
+<li>Bài 8: Tích Hợp Tính Năng Duyệt Web Broswing và  Data Analysis</li>
+<li>Bài 9: Cài Đặt Plugins</li>
+<li>Bài 10: Tạo Video Từ văn bản</li>
+<li>Bài 11: Tạo Video Từ hình ảnh</li>
+<li>Bài 12: Plugin phân tích Onpage Website</li>
+<li>Bài 13: Viết Bài chuẩn SEO</li>
+<li>Bài 14: Tạo Trợ Lý GPT Riêng</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>7. Khóa học ChatGPT: 12 cách kiếm tiền và x10 năng suất công việc</h3>
+<ul>
+<li>URL: https://unica.vn/khoa-hoc-chatgpt-12-cach-kiem-tien-va-x10-nang-suat-cong-viec</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 1.200.000đ -&gt; 699.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 2 giờ 43 phút; 42 bài giảng</li>
+<li>Giảng viên: Nguyễn Văn Lâm; mục trên trang: Lập Trình &amp; CNTT</li>
+<li>Trang ghi: 4.8 sao, 28 đánh giá; 127 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Bạn sẽ có một tài khoản ChatGPT để có thể thử nghiệm.</li>
+<li>Biết sử dụng ChatGPT đúng cách, tiết kiệm ít nhất 50% thời gian, x10 năng suất.</li>
+<li>Nắm được 99 kỹ thuật “ra lệnh” để dùng chatGPT cho công việc và đời sống.</li>
+<li>Dùng ChatGPT để tìm ra business model, branding, plan marketing, plan content đa kênh</li>
+<li>Sử dụng ChatGPT để sáng tạo nội dung quảng cáo, kịch bản, website, youtube, tiktok, email,… Chuẩn Marketing.</li>
+<li>Biết kết hợp ChatGPT với các AI khác để kiếm tiền.</li>
+<li>Sở hữu 12 ý tưởng ứng dụng ChatGPT để kiếm tiền bền vững.</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 8 Phần • 50 Bài 50 bài giảng • 2 giờ 43 phút):<ul>
+<li><strong>Giới thiệu chung về khóa học và Tư duy để sử dụng ChatGPT hiệu quả</strong> (2 bài học)</li>
+<li>Bài 1: Giới thiệu mục lục khóa học</li>
+<li>Bài 2: ChatGPT là gì? Tư duy để sử dụng ChatGPT hiệu quả</li>
+<li><strong>Ứng dụng ChatGPT trong công việc hàng ngày</strong> (11 bài học)</li>
+<li>Bài 3: Sử dụng ChatGPT như một người trợ lý</li>
+<li>Bài 4: Tìm kiếm mọi kiến thức với ChatGPT</li>
+<li>Bài 5: Xử lý thông tin như một chuyên gia</li>
+<li>Bài 6: Làm CV, chuẩn bị phỏng vấn, tuyển dụng</li>
+<li>Bài 7: Tự tạo to do list, quản lý thời gian hiệu quả</li>
+<li>Bài 8: Tăng x3 hiệu quả Word, Excel, Powerpoint</li>
+<li>Bài 9: Đưa ra ý tưởng về mọi thứ trên đời</li>
+<li>Bài 10: Đưa ra đánh giá, lời khuyên chuyên gia</li>
+<li>Bài 11: ChatGPT hỗ trợ thiết kế hình ảnh</li>
+<li>Bài 12: Để ChatGPT viết báo cáo chuyên nghiệp</li>
+<li>Bài 13: Khắc phục một số lỗi thường gặp khi dùng ChatGPT</li>
+<li><strong>Ứng dụng ChatGPT trong marketing, kinh doanh, Plan Content</strong> (4 bài học)</li>
+<li>Bài 14: Xây dựng kế hoạch kinh doanh với ChatGPT</li>
+<li>Bài 15: Xây dựng Branding với ChatGPT</li>
+<li>Bài 16: Xây dựng kế hoạch Marketing với ChatGPT</li>
+<li>Bài 17: Xây dựng kế hoạch nội dung 365 ngày</li>
+<li><strong>Ứng dụng ChatGPT để sáng tạo nội dung chuyên sâu</strong> (6 bài học)</li>
+<li>Bài 18: Viết bài chuẩn SEO chuyên sâu trên 3000 từ</li>
+<li>Bài 19: Tích hợp ChatGPT tự động viết bài trên website</li>
+<li>Bài 20: Viết kịch bản, quảng cáo chuẩn Marketing</li>
+<li>Bài 21: Tư duy lựa chọn thông điệp quảng cáo</li>
+<li>Bài 22: Xây dựng nội dung cho kênh Youtube, TikTok dễ dàng</li>
+<li>Bài 23: Kết hợp với Content dựng sẵn + ChatGPT xây dựng nội dung MXH trong 5s</li>
+<li><strong>Kết hợp ChatGPT với những AI và các công cụ mạnh mẽ khác</strong> (5 bài học)</li>
+<li>Bài 24: Cách dùng AI tạo slide tiết kiệm 90% thời gian (1 nút nhấn)</li>
+<li>Bài 25: Kết hợp ChatGPT &amp; Midjourney để viết truyện</li>
+<li>Bài 26: Sử dụng Midjourney để sáng tạo ảnh cho truyện p2</li>
+<li>Bài 27: Giải pháp AI tạo âm thanh hay hơn người</li>
+<li>Bài 28: Chia sẻ những công cụ hữu ích Kind Content thường dùng</li>
+<li><strong>99 mẹo/ câu Prompt để sử dụng ChatGPT hiệu quả hơn x10 lần</strong> (1 bài học)</li>
+<li>Bài 29: 99 mẹo/ câu Prompt để sử dụng ChatGPT hiệu quả hơn x10 lần</li>
+<li><strong>Ứng dụng ChatGPT để kiếm tiền</strong> (12 bài học)</li>
+<li>Bài 30: Nhận viết content cho khách hàng</li>
+<li>Bài 31: Tạo hình ảnh và bán trên etsy, amazon</li>
+<li>Bài 32: Xây dựng blog/ website chuyên nghiệp</li>
+<li>Bài 33: Xây dựng Website và bán trên Flippa</li>
+<li>Bài 34: Xây dựng Fanpage, Instagram</li>
+<li>Bài 35: Xây dựng kênh Youtube TikTok Reel</li>
+<li>Bài 36: Xây dựng thương hiệu cá nhân</li>
+<li>Bài 37: Viết eBook, Template Content</li>
+<li>Bài 38: Xây dựng khóa học</li>
+<li>Bài 39: Affiliate Marketing</li>
+<li>Bài 40: Xây dựng cộng đồng trên Facebook</li>
+<li>Bài 41: Xây dựng công ty dễ dàng hơn</li>
+<li><strong>Tổng kết khóa học</strong> (1 bài học)</li>
+<li>Bài 42: Tổng kết khóa học: Nhắc nhở và thông báo tài liệu liên quan</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>8. Làm Chủ Nghệ Thuật Viết Prompt với ChatGPT từ Cơ Bản đến ứng dụng</h3>
+<ul>
+<li>URL: https://unica.vn/lam-chu-nghe-thuat-viet-prompt-voi-chatgpt-tu-co-ban-den-ung-dung</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 999.000đ -&gt; 499.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 6 giờ 45 phút; 32 bài giảng</li>
+<li>Giảng viên: Nguyễn Trọng Quân; mục trên trang: Tin Học Văn Phòng</li>
+<li>Trang ghi: 4.5 sao, 2 đánh giá; 91 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Hiểu rõ bản chất của Prompt Engineering và vai trò của nó trong thời đại AI</li>
+<li>Biết cách viết prompt rõ ràng, chính xác, dễ điều hướng đầu ra từ ChatGPT và các AI tương tự.</li>
+<li>Thành thạo các kỹ thuật cơ bản và kỹ thuật nâng cao khi thiết kế prompt: zero-shot, few-shot, chain-of-thought, role-bas</li>
+<li>Tự tin ứng dụng ChatGPT để:  Viết nội dung sáng tạo: blog, quảng cáo, bài post mạng xã hội ,viết email,phân tích kinh</li>
+<li>Biết cách thiết kế workflow tự động hóa kết hợp ChatGPT với các công cụ như Google Sheets, n8n</li>
+<li>Xây dựng thư viện prompt mẫu cá nhân để sử dụng và phát triển lâu dài.</li>
+<li>Rèn luyện tư duy, phát triển kỹ năng sử dụng AI trong cộng việc và cuộc sống</li>
+<li>Sẵn sàng bước tiếp vào các kỹ năng nâng cao hơn: sử dụng plugin ChatGPT, xây chatbot cá nhân hóa, triển khai RAG.</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 7 Phần • 39 Bài 39 bài giảng • 6 giờ 45 phút):<ul>
+<li><strong>Giới Thiệu</strong> (4 bài học)</li>
+<li>Bài 1: Giới thiệu khóa học Chatbot Prompt Foundation: Làm Chủ Nghệ Thuật Viết Prompt</li>
+<li>Bài 2: Giới thiệu về mô hình ngôn ngữ lớn LLM (Large Language Models)</li>
+<li>Bài 3: Giới thiệu về ChatGPT và ứng dụng trong cuộc sống</li>
+<li>Bài 4: Hướng dẫn tạo tài khoản và khám phá ChatGPT</li>
+<li><strong>Kiểm soát và tùy chỉnh quyền riêng tư</strong> (3 bài học)</li>
+<li>Bài 5: Rủi ro của chatbot AI và các biện pháp an toàn đối với doanh nghiệp</li>
+<li>Bài 6: Bảo vệ quyền riêng tư trong kỷ nguyên trí tuệ nhân tạo</li>
+<li>Bài 7: "Đạo Đức Của AI" - Các vấn đề về đạo đưc khi sử dụng ChatbotAI</li>
+<li><strong>NGUYÊN TẮC VIẾT PROMPT CHO AI CƠ BẢN</strong> (3 bài học)</li>
+<li>Bài 8: NGUYÊN TẮC VIẾT PROMPT CƠ BẢN PHẦN 1</li>
+<li>Bài 9: NGUYÊN TẮC VIẾT PROMPT CƠ BẢN PHẦN 2</li>
+<li>Bài 10: NGUYÊN TẮC VIẾT PROMPT CƠ BẢN PHẦN 3</li>
+<li><strong>Tìm hiểu về prompt engineering</strong> (4 bài học)</li>
+<li>Bài 11: Prompt là gì? Vì sao quan trọng?</li>
+<li>Bài 12: Cấu trúc tiêu chuẩn của 1 prompt căn bản</li>
+<li>Bài 13: Cấu trúc đầy đủ của 1 prompt</li>
+<li>Bài 14: Tổng hợp các kỹ thuật Prompt Engineering</li>
+<li><strong>Kỹ Thuật Prompt Cơ Bản (Text-based Prompting)</strong> (4 bài học)</li>
+<li>Bài 15: System Prompt :Lời nhắc hệ thống</li>
+<li>Bài 16: Role Prompting : Nhờ ChatGPT đóng vai để trả lời</li>
+<li>Bài 17: Zero-Shot Prompting :Tận dụng kho tang kiến thức khổng lồ của ChatGPT</li>
+<li>Bài 18: Few - shot Prompting : Dạy học cấp tốc cho ChatGPT</li>
+<li><strong>Kỹ thuật Tạo Suy Luận (Thought Generation)</strong> (6 bài học)</li>
+<li>Bài 19: Chain-of-Thought Prompting : Nâng tầm ChatGPT với “Suy luận logic“</li>
+<li>Bài 20: Self-Consistency Prompting : Giúp ChatGPT tự nhìn nhận và sửa sai</li>
+<li>Bài 21: Reflexion Prompting : Giúp Chat GPT“soi gương” và tự hoàn thiện mình</li>
+<li>Bài 22: Zero-Shot Chain of Thought (Zero-shot-CoT) : Khơi gợi tư duy cho Chatbot AI</li>
+<li>Bài 23: Tree of Thoughts Promting : Khám Phá Tư Duy Đa Chiều của ChatBot</li>
+<li>Bài 24: Instruction Prompting Đưa ra hướng dẫn rõ ràng cho AI</li>
+<li><strong>Ứng dụng AI trong công việc</strong> (8 bài học)</li>
+<li>Bài 25: Giới thiệu Công Cụ Tạo Prompt Chuyên nghiệp</li>
+<li>Bài 26: Prompt viết Email đúng Chuẩn với Chỉ 3 Phút</li>
+<li>Bài 27: Brainstorm ý tưởng với AI,Team work nhanh ra quyết định chuẩn</li>
+<li>Bài 28: Cách tạo slide chuyên nghiệp chỉ trong vài phút bằng GAMA AI</li>
+<li>Bài 29: Hướng dẫn nhanh tạo Inforgraphic với Gemini</li>
+<li>Bài 30: Xuất Inforgraphic thành file trong Gemini (pdf , image , powperpoint</li>
+<li>Bài 31: Hướng dẫn Vẽ flowchart quy trình bằng ChatGPT và Gemini</li>
+<li>Bài 32: Tóm tắt cuộc họp bằng Notebook LLM</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>9. Làm Chủ Các Công Cụ AI Đỉnh Cao Mới Nhất</h3>
+<ul>
+<li>URL: https://unica.vn/huong-dan-su-dung-cac-cong-cu-ai-hieu-qua-nhat</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 1.990.000đ -&gt; 597.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 8 giờ 51 phút; 59 bài giảng</li>
+<li>Giảng viên: Đức Tuệ Nam; mục trên trang: AI &amp; Công nghệ</li>
+<li>Trang ghi: 4.7 sao, 10 đánh giá; 35 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Sử dụng thành thạo các công cụ AI hàng đầu như Invideo AI, Microsoft Design, suno... từ cơ bản đến nâng cao</li>
+<li>Ứng dụng công cụ AI vào công việc một cách hiệu quả nhất, giúp bạn tiết kiệm thời gian và tăng hiệu suất công việc.</li>
+<li>Sáng tạo nội dung độc đáo, từ video, hình ảnh đến âm nhạc</li>
+<li>Áp dụng linh hoạt các công cụ vào mọi khía cạnh của công việc và cuộc sống.</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 22 Phần • 81 Bài 81 bài giảng • 8 giờ 51 phút):<ul>
+<li><strong>Giới Thiệu Khóa Học</strong> (3 bài học)</li>
+<li>Bài 1: Giới thiệu khóa học</li>
+<li>Bài 2: Danh sách công cụ AI trong khóa học</li>
+<li>Bài 3: Lộ trình học tập hiệu quả</li>
+<li><strong>Các Lưu Ý Quan Trọng</strong> (7 bài học)</li>
+<li>Bài 4: Cách dùng các tài khoản AI miễn phí</li>
+<li>Bài 5: Cách đăng ký không giới hạn số email</li>
+<li>Bài 6: Cách sử dụng công cụ AI trên máy tính và điện thoại</li>
+<li>Bài 7: Cách đăng ký trả phí của các công cụ AI</li>
+<li>Bài 8: Cách hủy đăng ký các công cụ AI</li>
+<li>Bài 9: Dịch bất kỳ ngôn ngữ nào sang tiếng Việt nhanh chóng khi dùng AI</li>
+<li>Bài 10: Cách truy cập nhanh các trang AI không cần phải nhớ</li>
+<li><strong>Suno - Sáng tạo bài hát đẳng cấp</strong> (6 bài học)</li>
+<li>Bài 11: Hướng dẫn sử dụng Suno (trên máy tính)</li>
+<li>Bài 12: Hướng dẫn sử dụng Suno (trên điện thoại)</li>
+<li>Bài 13: Tạo MV bài hát từ Suno hoàn chỉnh (Phần 1)</li>
+<li>Bài 14: BÀI TẬP 1</li>
+<li>Bài 15: Tạo MV bài hát từ Suno hoàn chỉnh (Phần 2)</li>
+<li>Bài 16: BÀI TẬP 2</li>
+<li><strong>Gamma - Tạo Slide thuyết trình và Website bán hàng nhanh chóng</strong> (6 bài học)</li>
+<li>Bài 17: Hướng dẫn sử dụng Gamma</li>
+<li>Bài 18: BÀI TẬP</li>
+<li>Bài 19: Hướng dẫn chỉnh sửa Gamma trên chính Gamma</li>
+<li>Bài 20: Hướng dẫn sử dụng Gamma trên điện thoại</li>
+<li>Bài 21: Thêm form đăng ký thông tin khách hàng trên landing page tạo bởi Gamma</li>
+<li>Bài 22: BÀI TẬP</li>
+<li><strong>Mokker AI - Thay background sản phẩm chuyên nghiệp, đẳng cấp</strong> (2 bài học)</li>
+<li>Bài 23: Hướng dẫn sử dụng Mokker trên máy tính</li>
+<li>Bài 24: BÀI TẬP</li>
+<li><strong>TTSFree - Chuyển đổi Văn Bản thành Giọng Nói nhanh chóng</strong> (1 bài học)</li>
+<li>Bài 25: Hướng dẫn sử dụng TTSFree</li>
+<li><strong>Elevenlabs - Chuyển văn bản thành giọng nói đẳng cấp</strong> (1 bài học)</li>
+<li>Bài 26: Cách sử dụng Elevenlabs để chuyển văn bản thành lời thoại chi tiết</li>
+<li><strong>Minimax - Chuyển đổi văn bản thành giọng nói chất lượng cao</strong> (1 bài học)</li>
+<li>Bài 27: Nhân bản giọng nói với Minimax miễn phí</li>
+<li><strong>Invideo AI - Sáng tạo video tự động</strong> (2 bài học)</li>
+<li>Bài 28: Hướng dẫn sử dụng Invideo AI</li>
+<li>Bài 29: Tùy biến video tạo bởi Invideo để không có logo bản quyền</li>
+<li><strong>D-ID - Tạo MC ảo nhanh chóng</strong> (3 bài học)</li>
+<li>Bài 30: Hướng dẫn sử dụng D-ID</li>
+<li>Bài 31: Hướng dẫn cách sử dụng D-ID miễn phí lâu dài</li>
+<li>Bài 32: Cách xóa logo D-ID nhanh chóng</li>
+<li><strong>Heygen - Nhân bản phiên bản AI của chính mình</strong> (4 bài học)</li>
+<li>Bài 33: Cách đăng ký cài đặt công cụ Heygen</li>
+<li>Bài 34: Cách tạo phiên bản AI của chính mình với Heygen</li>
+<li>Bài 35: Cách khiến Heygen nói chuẩn giọng của mình (phần 1)</li>
+<li>Bài 36: Cách khiến Heygen nói chuẩn giọng của mình (phần 2)</li>
+<li><strong>Canva AI - Đơn giản hóa tạo hình ảnh với AI</strong> (1 bài học)</li>
+<li>Bài 37: Hướng dẫn tạo hình ảnh AI với Canva AI hình ảnh đơn giản, miễn phí</li>
+<li><strong>Dreamina - Sáng Tạo Hình Ảnh Đẳng Cấp Đa Năng</strong> (1 bài học)</li>
+<li>Bài 38: Hướng dẫn sử dụng Dreamina chi tiết</li>
+<li><strong>Microsoft Design - Sáng tạo hình ảnh không giới hạn</strong> (2 bài học)</li>
+<li>Bài 39: Hướng dẫn sử dụng Microsoft Design</li>
+<li>Bài 40: Cách đăng ký tài khoản Microsoft Design không cần xác thực phức tạp</li>
+<li><strong>Shakker - Tạo ảnh đỉnh cao, nhất quán nhân vật chân thực</strong> (1 bài học)</li>
+<li>Bài 41: Tạo ảnh AI nhất quán khuôn mặt nhanh chóng với Shakker AI</li>
+<li><strong>HailuoAI - Tạo video minh họa ngắn từ văn bản hoặc hình ảnh có sẵn</strong> (1 bài học)</li>
+<li>Bài 42: Hướng dẫn sử dụng HailuoAI</li>
+<li><strong>Kling AI - Sáng tạo hình ảnh và video phá cách</strong> (1 bài học)</li>
+<li>Bài 43: Hướng dẫn sử dụng Kling AI</li>
+<li><strong>WeShopAI - Thay đổi người mẫu, nền sản phẩm</strong> (2 bài học)</li>
+<li>Bài 44: Hướng dẫn sử dụng WeShopAI</li>
+<li>Bài 45: Cách thay đổi khuôn mặt mình muốn vào mẫu ảnh do WeShopAI tạo ra</li>
+<li><strong>AI Face Swap - Thay mặt chính mình vào bất kỳ hình ảnh nào nhanh chóng</strong> (1 bài học)</li>
+<li>Bài 46: Cách truy cập và sử dụng hoán đổi khuôn mặt Face Swap</li>
+<li><strong>Capcut - Trình chỉnh sửa video đỉnh cao</strong> (7 bài học)</li>
+<li>Bài 47: Cách cài đặt capcut trên máy tính và điện thoại</li>
+<li>Bài 48: Hướng dẫn sử dụng Capcut - Cơ bản</li>
+<li>Bài 49: Hướng dẫn sử dụng Capcut - Âm thanh</li>
+<li>Bài 50: Hướng dẫn sử dụng Capcut - Văn bản</li>
+<li>Bài 51: Hướng dẫn sử dụng Capcut - Hiệu ứng</li>
+<li>Bài 52: Hướng dẫn sử dụng Capcut - Làm đẹp ngoại hình</li>
+<li>Bài 53: Hướng dẫn sử dụng Capcut - Keyframe</li>
+<li><strong>Canva - Thiết kế đỉnh cao</strong> (4 bài học)</li>
+<li>Bài 54: Đăng ký tài khoản và thông tin giao diện trang thiết kế Canva</li>
+<li>Bài 55: Cách tạo 1 trang thiết kế mới trong canva</li>
+<li>Bài 56: Cách tùy chỉnh thiết kế 1 trang cụ thể trong canva</li>
+<li>Bài 57: Cách tạo 1 file thiết kế chuyên nghiệp dành cho người không giỏi thiết kế</li>
+<li><strong>NotebookLM - Học Tập Và Nghiên Cứu Siêu Tốc Từ Nhiều Nguồn Dữ Liệu</strong> (2 bài học)</li>
+<li>Bài 58: Giới thiệu và cài đặt dữ liệu nguồn cho NotebookLM</li>
+<li>Bài 59: Khai thác dữ liệu nguồn hiệu quả</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>10. Master 28+ AI Tools - Làm Chủ 28 Công Cụ AI Phổ Biến Nhất</h3>
+<ul>
+<li>URL: https://unica.vn/master-28-ai-tools</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 2.000.000đ -&gt; 697.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 9.1 giờ (API); 28 bài giảng</li>
+<li>Số học viên theo API danh mục: 134; điểm 4.8 (41 đánh giá); giảng viên: Đội ngũ Unica</li>
+<li>Trang khoá trả về lỗi <code>UNEXPECTED_ERROR</code> (cả curl và scroll-read) nên không đọc được mục nội dung khoá học. Để trống.</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: B (chỉ tên/giá/số liệu từ API danh mục)</li>
+</ul>
+<h3>11. Ứng Dụng AI Phát Triển Bản Thân Không Giới Hạn</h3>
+<ul>
+<li>URL: https://unica.vn/ung-dung-ai-phat-trien-ban-than-khong-gioi-han</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 650.000đ -&gt; 199.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 49 phút; 14 bài giảng</li>
+<li>Giảng viên: Đức Tuệ Nam; mục trên trang: AI &amp; Công nghệ</li>
+<li>Trang ghi: 4.5 sao, 30 đánh giá; 213 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Hiểu và tận dụng sức mạnh AI phát triển bản thân không giới hạn</li>
+<li>Ứng dụng AI trong mọi lĩnh vực công việc và cuộc sống</li>
+<li>Nắm vững cách đặt câu lệnh promt để AI cho kết quả tốt nhất</li>
+<li>Từng bước vận dụng và sáng tạo AI, nâng cao hiệu suất</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 3 Phần • 17 Bài 17 bài giảng • 49 phút):<ul>
+<li><strong>Giới thiệu khóa học</strong> (3 bài học)</li>
+<li>Bài 1: AI và Tương Lai Phát Triển Cá Nhân</li>
+<li>Bài 2: Tài nguyên sử dụng trong lớp học</li>
+<li>Bài 3: Link truy cập file câu lệnh</li>
+<li><strong>Cài đặt ChatGPT</strong> (2 bài học)</li>
+<li>Bài 4: Cài đặt ChatGPT trên máy tính</li>
+<li>Bài 5: Cài đặt ChatGPT trên điện thoại</li>
+<li><strong>Ứng dụng AI trong học tập và nghiên cứu</strong> (9 bài học)</li>
+<li>Bài 6: Ứng dụng AI tóm tắt nội dung để học tập nhanh chóng</li>
+<li>Bài 7: Sử dụng siêu trợ lý để tóm tắt thông tin nhanh hơn</li>
+<li>Bài 8: Cài đặt công cụ trích xuất văn bản từ bất kỳ video nào</li>
+<li>Bài 9: Siêu Trợ Lý tóm tắt nội dung</li>
+<li>Bài 10: Dùng AI giải thích mọi thứ thật đơn giản</li>
+<li>Bài 11: Link truy cập trợ lý giải thích mọi thứ một cách đơn giản</li>
+<li>Bài 12: Học tập bất kỳ điều gì một cách nhanh chóng</li>
+<li>Bài 13: Sử dụng Siêu trợ lý Học tập bất kỳ điều gì theo đúng mục đích</li>
+<li>Bài 14: Link truy cập trợ lý Học tập bất kỳ điều gì theo đúng mục đích</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>12. AI ứng dụng trong ghi chú cuộc họp và khai thác ý tưởng</h3>
+<ul>
+<li>URL: https://unica.vn/AI-ung-dung-trong-ghi-chu-cuoc-hop-và-khai-thac-y-tuong</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 999.000đ -&gt; 100.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 1 giờ 8 phút; 18 bài giảng</li>
+<li>Giảng viên: Phạm Đăng Duy; mục trên trang: Lập Trình &amp; CNTT</li>
+<li>Trang ghi: 4.8 sao, 25 đánh giá; 99 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Ứng dụng thành thạo các công cụ AI vào quá trình brainstorming, từ đó tăng hiệu quả sáng tạo cá nhân và doanh nghiệp.</li>
+<li>Nâng cao khả năng tự động hóa việc ghi chú, tổng hợp ý chính &amp; quản lý thông tin trong các cuộc họp với AI</li>
+<li>Phát triển kỹ năng nghiên cứu, phân tích &amp; trình bày báo cáo, đáp ứng tiêu chuẩn nghiên cứu hiện đại</li>
+<li>Xây dựng tư duy đổi mới và kỹ năng tổ chức brainstorm nhóm với sự hỗ trợ của AI</li>
+<li>Tự động hóa ghi chú và tóm tắt cuộc họp bằng AI</li>
+<li>Truy xuất, chia sẻ, và hành động dựa trên ghi chú một cách chuyên nghiệp</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 5 Phần • 23 Bài 23 bài giảng • 1 giờ 8 phút):<ul>
+<li><strong>Nền tảng &amp; phương pháp ghi chú hiệu quả trong cuộc họp</strong> (4 bài học)</li>
+<li>Bài 1: Giới thiệu</li>
+<li>Bài 2: Vì sao ghi chú là kỹ năng quan trọng trong cuộc họp?</li>
+<li>Bài 3: Nguyên tắc ghi chú hiệu quả</li>
+<li>Bài 4: Hiệu quả công việc bắt đầu từ ghi chú</li>
+<li><strong>Ứng dụng AI vào ghi chú cuộc họp</strong> (5 bài học)</li>
+<li>Bài 5: Cài đặt và làm chủ công cụ AI ghi chú cuộc họp</li>
+<li>Bài 6: Tự động ghi chú &amp; quy trình xử lý sau họp</li>
+<li>Bài 7: Tự động hóa mọi cuộc họp với AI Meeting Kits</li>
+<li>Bài 8: Quản lý sau họp thông minh với Workflows</li>
+<li>Bài 9: Tổng kết phần 1 + 2</li>
+<li><strong>Hiểu rõ brainstorm - nền tảng cho sáng tạo và tăng trưởng</strong> (4 bài học)</li>
+<li>Bài 10: Giới thiệu</li>
+<li>Bài 11: Những thách thức thường gặp khi brainstorming và cách khắc phục</li>
+<li>Bài 12: Vai trò của Brainstorm trong sự sáng tạo và tăng trưởng doanh nghiệp</li>
+<li>Bài 13: Brainstorming: Cơ hội nâng tầm sự nghiệp</li>
+<li><strong>Kỹ thuật Brainstorm hiệu quả - từ số lượng đến chất lượng</strong> (1 bài học)</li>
+<li>Bài 14: Số lượng tạo nên chất lượng – Bí quyết để brainstorming hiệu quả</li>
+<li><strong>Ứng dụng AI - Nâng tầm Brainstorm hiện đại</strong> (4 bài học)</li>
+<li>Bài 15: Tối ưu buổi brainstorming với công cụ hỗ trợ sáng tạo từ AI</li>
+<li>Bài 16: Bí quyết brainstorm với AI-Từ yêu cầu đầu vào đến ý tưởng mở rộng</li>
+<li>Bài 17: Tối ưu hóa brainstorm: Nhóm ý tưởng tự động bằng AI</li>
+<li>Bài 18: Tổ chức buổi brainstorm thông minh hơn với AI</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>13. Ứng dụng AI cho nhân viên văn phòng</h3>
+<ul>
+<li>URL: https://unica.vn/ung-dung-ai-cho-nhan-vien-van-phong</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 389.000đ -&gt; 249.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 3 giờ 56 phút; 39 bài giảng</li>
+<li>Giảng viên: Nguyễn Văn Sự( SỰ AI); mục trên trang: AI &amp; Công nghệ</li>
+<li>Trang ghi: 4.4 sao, 7 đánh giá; 23 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Nắm vững cách AI hoạt động, biết lựa chọn công cụ phù hợp cho từng công việc để làm nhanh hơn và hiệu quả hơn</li>
+<li>Tạo được các AI Agent theo từng vai trò như trợ lý văn phòng, viết nội dung, phân tích dữ liệu, nghiên cứu thông tin...</li>
+<li>Biết cách kết nối AI với dữ liệu và các công cụ làm việc để tự động xử lý tác vụ lặp lại, tạo báo cáo và tiết kiệm nhiều</li>
+<li>Đóng gói các AI Agent thành quy trình chuẩn, dễ dàng chia sẻ cho đồng nghiệp hoặc triển khai trong doanh nghiệp, tạo lợi</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 4 Phần • 43 Bài 43 bài giảng • 3 giờ 56 phút):<ul>
+<li><strong>Tổng quan về AI văn phòng</strong> (9 bài học)</li>
+<li>Bài 1: Giới thiệu về khóa học ứng dụng AI cho văn phòng</li>
+<li>Bài 2: Làn sóng cắt giảm nhân sự vì AI</li>
+<li>Bài 3: Ai sẽ bị AI thay thế</li>
+<li>Bài 4: Từ chi tiết đến tư duy chiến lược</li>
+<li>Bài 5: AI có thể làm gì tại thời điểm hiện tại</li>
+<li>Bài 6: AI vẫn chưa làm được gì</li>
+<li>Bài 7: Nguyên tắc giao việc cho AI</li>
+<li>Bài 8: Chọn AI nào để đạt hiệu quả</li>
+<li>Bài 9: Trắc nghiệm Phần 1</li>
+<li><strong>Ứng dụng AI cho văn phòng</strong> (8 bài học)</li>
+<li>Bài 10: Phong cách làm việc với Global Instruction</li>
+<li>Bài 11: Tạo Memory và Chat History</li>
+<li>Bài 12: Chọn đúng AI Model và Effort</li>
+<li>Bài 13: Sử dụng tab trình duyệt trong cửa sổ chat AI claude</li>
+<li>Bài 14: Cài đặt AI trong Excel</li>
+<li>Bài 15: Cài đặt AI trên Word</li>
+<li>Bài 16: Cài đặt AI trên Powerpoint</li>
+<li>Bài 17: Trắc nghiệm Phần 2</li>
+<li><strong>Artifact và Connector trong Claude</strong> (11 bài học)</li>
+<li>Bài 18: Tổng quang Phần 3. Kiểm soát quy trình làm việc với Claude xây dựng AI agent</li>
+<li>Bài 19: Thực hành với Artifact</li>
+<li>Bài 20: Kết nối AI với bên thứ ba Gmail và Google Drive trên ChatGPT</li>
+<li>Bài 21: Schedule đặt lịch cho AI làm việc tự động hàng ngày</li>
+<li>Bài 22: Vì sao nên tách nhỏ AI thành từng agent</li>
+<li>Bài 23: Vận hành 3 nhân viên AI và bài tập về nhà</li>
+<li>Bài 24: Giải bài tập về nhà (Phần 1)</li>
+<li>Bài 25: Giải bài tập về nhà (Phần 2)</li>
+<li>Bài 26: Giải bài tập về nhà (Phần 3)</li>
+<li>Bài 27: Giải bài tập về nhà (Phần 4)</li>
+<li>Bài 28: Trắc nghiệm Phần 3</li>
+<li><strong>Skill và Plugin trong Claude</strong> (11 bài học)</li>
+<li>Bài 29: Skill là gì và 3 loại skill</li>
+<li>Bài 30: Cài skill Anthropic, demo Web Artifact Builder</li>
+<li>Bài 31: Plugin là gì và cách cài gỡ plugin</li>
+<li>Bài 32: Plugin Data và skill build dashboard báo cáo kinh doanh</li>
+<li>Bài 33: Tự tạo Skill với Skill Creator</li>
+<li>Bài 34: Tự tạo Skill cấu trúc prompt và gọi Skill Creator</li>
+<li>Bài 35: Skill Creator bổ sung thông tin thiếu, xác nhận và xuất</li>
+<li>Bài 36: Kiểm thử và cài Skill vừa tạo, 3 nguồn skill và lấy skill</li>
+<li>Bài 37: Tạo Plugin Creator, kịch bản Trợ lý hành chính</li>
+<li>Bài 38: Cài và kiểm thử Plugin Trợ lý hành chính, kho skill PowerPoint</li>
+<li>Bài 39: Trắc nghiệm Phần 4</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>14. Copilot Pro Office: Tăng tốc công việc với AI</h3>
+<ul>
+<li>URL: https://unica.vn/copilot-pro-office-tang-toc-cong-viec-voi-ai</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 399.000đ -&gt; 299.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 48 phút; 25 bài giảng</li>
+<li>Giảng viên: Trần Anh Trung; mục trên trang: Tin Học Văn Phòng</li>
+<li>Trang ghi: 4.6 sao, 20 đánh giá; 121 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Hiểu rõ cách hoạt động của Copilot Pro trong Excel, Word và PowerPoint – không cần kiến thức lập trình</li>
+<li>Thực hành các tình huống thực tế như tạo báo cáo nhanh, tóm tắt tài liệu, phân tích dữ liệu và thiết kế slide chuyên ngh</li>
+<li>Nắm được cách viết prompt hiệu quả, giúp AI hiểu đúng và hỗ trợ tối ưu công việc</li>
+<li>Tăng tốc công việc hằng ngày, tiết kiệm hàng giờ mỗi tuần với các thao tác tự động và gợi ý thông minh</li>
+<li>Cập nhật tư duy làm việc mới thời AI – nhanh, chính xác và chuyên nghiệp hơn.</li>
+<li>File bài tập &amp; tài nguyên thực hành để ứng dụng ngay sau mỗi bài học.</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 4 Phần • 29 Bài 29 bài giảng • 48 phút):<ul>
+<li><strong>Giới thiệu khóa học Copilot Pro</strong> (3 bài học)</li>
+<li>Bài 1: Giới thiệu về khóa học và các nội dung chính sẽ học</li>
+<li>Bài 2: Lưu ý khi tham gia khóa học</li>
+<li>Bài 3: Hướng dẫn đăng ký Copilot Pro</li>
+<li><strong>Ứng dụng Copilot trên Word</strong> (8 bài học)</li>
+<li>Bài 4: Giới thiệu ứng dụng Copilot trên Word</li>
+<li>Bài 5: Tạo bài viết mới trên Word bằng AI</li>
+<li>Bài 6: Tóm tắt văn bản có sẵn trên Word bằng Copilot</li>
+<li>Bài 7: Chuyển văn bảng dạng text thành dạng bảng</li>
+<li>Bài 8: Tạo hình ảnh minh họa bằng AI</li>
+<li>Bài 9: Dịch văn bản tự động trên Word bằng AI</li>
+<li>Bài 10: Sử dụng thư viện prompt có sẵn trên Copilot</li>
+<li>Bài 11: Tổng kết bài học ứng dụng Copilot trên Word</li>
+<li><strong>Ứng dụng Copilot trên Excel</strong> (8 bài học)</li>
+<li>Bài 12: Giới thiệu Copilot ứng dụng trên Excel</li>
+<li>Bài 13: Định dạng bảng và đếm số lượng giá trị</li>
+<li>Bài 14: Tạo Pivot table bằng AI</li>
+<li>Bài 15: Tạo biểu đồ cột bằng AI</li>
+<li>Bài 16: Tạo cột mới kèm công thức tính toán bằng AI</li>
+<li>Bài 17: Ghép nhiều cột bằng AI</li>
+<li>Bài 18: Tạo biểu đồ tròn bằng AI</li>
+<li>Bài 19: Tổng kết bài học ứng dụng Copilot trên Excel</li>
+<li><strong>Ứng dụng Copilot trên PowerPoint</strong> (6 bài học)</li>
+<li>Bài 20: Giới thiệu về Copilot trên PowerPoint</li>
+<li>Bài 21: Tự động tạo bài thuyết trình mới bằng AI</li>
+<li>Bài 22: Tóm tắt nội dung bài thuyết trình đã có sẵn</li>
+<li>Bài 23: Thêm slide mới cho bài thuyết trình bằng AI</li>
+<li>Bài 24: Lưu ý để xem bài giảng hiệu quả</li>
+<li>Bài 25: Tóm tắt bài học và gợi ý sử dụng thư viện Prompt</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>15. AI + Google Sheets: Tự động hóa &amp; Báo cáo hiệu quả cho dân văn phòng</h3>
+<ul>
+<li>URL: https://unica.vn/ai-google-sheets-tu-dong-hoa-bao-cao-hieu-qua-cho-dan-van-phong</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 900.000đ -&gt; 399.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 2 giờ 35 phút; 12 bài giảng</li>
+<li>Giảng viên: Tô Văn Thuật; mục trên trang: Tin Học Văn Phòng</li>
+<li>Trang ghi: 4.6 sao, 38 đánh giá; 527 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Giảm 50–70% thao tác thủ công nhờ tự động hóa quy trình xử lý dữ liệu.</li>
+<li>Thành thạo các công cụ và hàm nâng cao, kết hợp với AI để tối ưu công việc.</li>
+<li>Biết cách khai thác AI hỗ trợ phân tích, tổng hợp và trình bày dữ liệu khoa học.</li>
+<li>Tạo dashboard sinh động, dễ theo dõi, hỗ trợ ra quyết định nhanh chóng.</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 4 Phần • 16 Bài 16 bài giảng • 2 giờ 35 phút):<ul>
+<li><strong>Khởi động</strong> (4 bài học)</li>
+<li>Bài 1: Giới thiệu nội dung khoá học Al + Google Sheets</li>
+<li>Bài 2: Báo cáo bán hàng - Trò chuyện với Al</li>
+<li>Bài 3: Làm quen Al trong Google Sheets</li>
+<li>Bài 4: So sánh cách làm thủ công - dùng Al</li>
+<li><strong>Công thức dễ như trò chuyện</strong> (3 bài học)</li>
+<li>Bài 5: Công thức dễ như trò chuyện - Key then chốt</li>
+<li>Bài 6: Công thức dễ như trò chuyện - Bài tập</li>
+<li>Bài 7: Dữ liệu sạch, báo cáo chuẩn</li>
+<li><strong>Tự động hóa công việc</strong> (3 bài học)</li>
+<li>Bài 8: Tự động hoá công việc - Gửi Email nhắc nhở công việc tự động</li>
+<li>Bài 9: Tự động hoá công việc - Di chuyển công việc hoàn thành</li>
+<li>Bài 10: Tự động hoá công việc - Gửi Email phiếu lương hàng loạt</li>
+<li><strong>Tổng kết và ứng dụng thực tế</strong> (2 bài học)</li>
+<li>Bài 11: Tổng kết &amp; Ứng dụng thực tế - Input - Process - Output</li>
+<li>Bài 12: Tổng kết &amp; Ứng dụng thực tế - Case Study - Tuyển Dụng - Hướng đi tiếp theo</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>16. Ứng Dụng AI Thành Thạo Soạn Giáo Án, Slide, Trò Chơi, Video</h3>
+<ul>
+<li>URL: https://unica.vn/ung-dung-ai-thanh-thao-soan-giao-an-slide-tro-choi-video</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 3.500.000đ -&gt; 999.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 8 giờ 2 phút; 82 bài giảng</li>
+<li>Giảng viên: Nguyễn Văn Quân; mục trên trang: Lập Trình &amp; CNTT</li>
+<li>Trang ghi: 4.8 sao, 6 đánh giá; 40 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Ứng dụng AI soạn Giáo án theo chuẩn SGK, kiến thức, kỹ năng nhanh gọn từ ảnh/PDF/tiêu đề với câu lệnh (prompt) mẫu.</li>
+<li>Tạo slide giảng dạy chuyên nghiệp với Gamma, bố cục đẹp, có ghi chú tự động.</li>
+<li>Ra đề thi, lập ma trận, đáp án và chấm bài nhanh – nhất quán – đúng chuẩn, nhận xét chi tiết cho từng học sinh.</li>
+<li>Thiết kế trò chơi, mini game, video minh hoạ, tạo sơ đồ tư duy giúp tiết học sinh động hơn.</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>17. Ứng Dụng AI Trong Soạn Giáo Án, Tạo Slide, Viết SKKN</h3>
+<ul>
+<li>URL: https://unica.vn/ung-dung-ai-trong-soan-giao-an-tạo-slide-viet-skkn</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 1.500.000đ -&gt; 599.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 4 giờ 48 phút; 55 bài giảng</li>
+<li>Giảng viên: Nguyễn Văn Quân; mục trên trang: Lập Trình &amp; CNTT</li>
+<li>Trang ghi: 4.0 sao, 10 đánh giá; 51 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Giúp các thầy cô soạn giáo án theo chuẩn SGK, chuẩn CTPT bằng AI từ ảnh/PDF/Word chỉ trong 5–10 phút.</li>
+<li>Tạo slide bài giảng hiện đại với Gamma, bố cục đẹp, có ghi chú tự động.</li>
+<li>Tạo sơ đồ tư duy, ra đề thi, tạo đáp án/ma trận, chấm bài thi một cách nhanh chóng, chính xác.</li>
+<li>Viết sáng kiến kinh nghiệm đúng cấu trúc có minh chứng, hạn chế trùng lặp, hoàn thành 30–60 phút.</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>18. Ứng Dụng AI Tạo Trò Chơi, Video Giảng Dạy</h3>
+<ul>
+<li>URL: https://unica.vn/ung-dung-ai-tao-tro-choi-video-giang-day</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 1.690.000đ -&gt; 649.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 3 giờ 40 phút; 33 bài giảng</li>
+<li>Giảng viên: Nguyễn Văn Quân; mục trên trang: Lập Trình &amp; CNTT</li>
+<li>Trang ghi: 4.8 sao, 11 đánh giá; 51 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Giúp Thầy/cô tạo nhanh video giới thiệu/củng cố bài học bằng AI theo đúng quy trình SGK từng bước.</li>
+<li>Thiết kế trò chơi tương tác từ nội dung SGK: quiz, vòng quay, lật thẻ… chạy được ngay.</li>
+<li>Thành thạo bộ câu lệnh (Prompt) mẫu và biết tùy biến theo môn học, cấp học, mục tiêu tiết dạy.</li>
+<li>Xây dựng quy trình dạy học hiện đại, tăng hứng thú và tương tác lớp học rõ rệt.</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>19. Ôn luyện hiệu quả cùng Trợ lý AI - Dành cho học sinh THPT</h3>
+<ul>
+<li>URL: https://unica.vn/on-luyen-hieu-qua-cung-tro-ly-ai-danh-cho-hoc-sinh-thpt</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 899.000đ -&gt; 399.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 2 giờ 24 phút; 27 bài giảng</li>
+<li>Giảng viên: Nga Pham; mục trên trang: AI &amp; Công nghệ</li>
+<li>Trang ghi: chưa có đánh giá; 1 học viên (số trên trang)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Tự thiết lập trợ lý AI ôn thi trên Gemini, bám sát SGK, đề cương và mục tiêu điểm số</li>
+<li>Xây dựng kế hoạch ôn thi 6 bước với mục tiêu đo lường được và lịch ôn luyện phù hợp</li>
+<li>Viết prompt theo công thức CREATE để AI giải thích từng bước, tạo đề luyện, chỉ lỗi sai thay vì giải hộ hay viết hộ</li>
+<li>Áp dụng quy trình ACFI để biến câu trả lời của AI thành kiến thức của chính mình</li>
+<li>Kiểm chứng câu trả lời của AI bằng tháp 3 tầng nhớ – hiểu – vận dụng, đối chiếu SGK để phát hiện lỗi sai, số liệu bịa</li>
+<li>Chọn bộ công cụ AI phù hợp từng mục tiêu theo công thức 1 + 2</li>
+<li>Thiết lập tài khoản AI an toàn, bảo vệ dữ liệu cá nhân và dùng AI trung thực, đúng quy định của nhà trường</li>
+<li>Nhận diện sớm dấu hiệu phụ thuộc AI, giữ sức khỏe số và cân bằng việc học trong mùa ôn thi</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 6 Phần • 33 Bài 33 bài giảng • 2 giờ 24 phút):<ul>
+<li><strong>Giới thiệu tổng quan về AI</strong> (5 bài học)</li>
+<li>Bài 1: AI là gì</li>
+<li>Bài 2: Sử dụng AI thông minh</li>
+<li>Bài 3: Siêu năng lực của con người</li>
+<li>Bài 4: Học tập thông minh cùng AI</li>
+<li>Bài 5: Test module 1</li>
+<li><strong>Lựa chọn công cụ AI và thiết lập sử dụng an toàn</strong> (4 bài học)</li>
+<li>Bài 6: Đánh giá nhu cầu học tập và lựa chọn công cụ AI phù hợp - Phần 1</li>
+<li>Bài 7: Đánh giá nhu cầu học tập và lựa chọn công cụ AI phù hợp - Phần 2</li>
+<li>Bài 8: Thiết lập tài khoản AI và bảo mật thông tin</li>
+<li>Bài 9: Test module 2</li>
+<li><strong>Huấn luyện AI trở thành trợ lý giúp ôn thi - luyện tập hiệu quả</strong> (8 bài học)</li>
+<li>Bài 10: Xây dựng hệ thống ôn thi cùng AI - Phần 1</li>
+<li>Bài 11: Xây dựng hệ thống ôn thi cùng AI - Phần 2</li>
+<li>Bài 12: Xây dựng AI Persona</li>
+<li>Bài 13: Thiết lập trợ lý AI - Phần 1</li>
+<li>Bài 14: Thiết lập trợ lý AI - Phần 2</li>
+<li>Bài 15: Ôn luyện hiệu quả cùng quy trình ACFI - Phần 1</li>
+<li>Bài 16: Ôn luyện hiệu quả cùng quy trình ACFI - Phần 2</li>
+<li>Bài 17: Test module 3</li>
+<li><strong>Kỹ năng viết prompt</strong> (5 bài học)</li>
+<li>Bài 18: Prompt và công thức CREATE - Phần 1</li>
+<li>Bài 19: Prompt và công thức CREATE - Phần 2</li>
+<li>Bài 20: Prompt cho từng bước ACFI</li>
+<li>Bài 21: Thực hành</li>
+<li>Bài 22: Test module 4</li>
+<li><strong>An toàn số và Đạo đức trong học tập</strong> (4 bài học)</li>
+<li>Bài 23: Ranh giới đạo đức và công dân số có trách nhiệm</li>
+<li>Bài 24: Sức khỏe số</li>
+<li>Bài 25: Nhận diện dấu hiệu phụ thuộc AI</li>
+<li>Bài 26: Test module 5</li>
+<li><strong>Test cuối khóa</strong> (1 bài học)</li>
+<li>Bài 27: Test cuối khóa</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h3>20. Học tập thông minh cùng Trợ lý AI - Dành cho học sinh THCS</h3>
+<ul>
+<li>URL: https://unica.vn/hoc-tap-thong-minh-cung-tro-ly-ai-danh-cho-hoc-sinh-thcs</li>
+<li>Giá niêm yết -&gt; giá bán (ngày đọc 2026-12-03): 869.000đ -&gt; 399.000đ</li>
+<li>Hình thức: khoá học video tự học (online, trên Unica); 2 giờ 22 phút; 25 bài giảng</li>
+<li>Giảng viên: Nga Pham; mục trên trang: AI &amp; Công nghệ</li>
+<li>Trang ghi: chưa có đánh giá; 0 học viên (trang không ghi số)</li>
+<li>Đối tượng: trang không có mục riêng (để trống)</li>
+<li>Trang ghi "Bạn sẽ học được gì":<ul>
+<li>Phân biệt AI thực sự làm được gì và giới hạn của AI - nhận diện 3 bẫy phổ biến khiến học sinh "thông minh ảo"</li>
+<li>Đánh giá nhu cầu học tập cá nhân, chọn đúng công cụ AI và thiết lập tài khoản an toàn</li>
+<li>Xây dựng "AI Persona" - huấn luyện một trợ lý AI học tập cá nhân hóa theo mục tiêu riêng</li>
+<li>Áp dụng hệ thống ACFI (Ask - Check - Feedback - Internalize) để học sâu hơn thay vì copy-paste</li>
+<li>Viết prompt đúng công thức cho từng nhóm nhiệm vụ học tập, và tự sửa được prompt sai</li>
+<li>Viết prompt đúng công thức cho từng nhóm nhiệm vụ học tập, và tự sửa được prompt sai</li>
+<li>Xác lập ranh giới đạo đức, bảo vệ sức khỏe số và tự nhận diện dấu hiệu phụ thuộc AI</li>
+</ul>
+</li>
+<li>Nội dung khóa học (trang ghi: 6 Phần • 31 Bài 31 bài giảng • 2 giờ 22 phút):<ul>
+<li><strong>Giới thiệu tổng quan về AI</strong> (5 bài học)</li>
+<li>Bài 1: AI là gì</li>
+<li>Bài 2: Sử dụng AI thông minh</li>
+<li>Bài 3: Siêu năng lực của con người</li>
+<li>Bài 4: Học tập thông minh cùng AI</li>
+<li>Bài 5: Test module 1</li>
+<li><strong>Lựa chọn công cụ AI và thiết lập sử dụng an toàn</strong> (3 bài học)</li>
+<li>Bài 6: Đánh giá nhu cầu học tập và lựa chọn công cụ AI phù hợp</li>
+<li>Bài 7: Thiết lập tài khoản AI và bảo mật thông tin</li>
+<li>Bài 8: Test module 2</li>
+<li><strong>Huấn luyện AI trở thành trợ lý học tập</strong> (8 bài học)</li>
+<li>Bài 9: Các bước xây dựng hệ thống học tập cùng AI - Phần 1</li>
+<li>Bài 10: Các bước xây dựng hệ thống học tập cùng AI - Phần 2</li>
+<li>Bài 11: Các bước xây dựng hệ thống học tập cùng AI - Phần 3</li>
+<li>Bài 12: Xây dựng AI Persona - Phần 1</li>
+<li>Bài 13: Xây dựng AI Persona - Phần 2</li>
+<li>Bài 14: Thiết lập trợ lý AI</li>
+<li>Bài 15: Quy trình ACFI</li>
+<li>Bài 16: Test module 3</li>
+<li><strong>Kỹ năng viết prompt</strong> (5 bài học)</li>
+<li>Bài 17: Prompt và công thức CREATE - Phần 1</li>
+<li>Bài 18: Prompt và công thức CREATE - Phần 2</li>
+<li>Bài 19: Prompt cho từng bước ACFI</li>
+<li>Bài 20: Thực hành trọn vòng ACFI</li>
+<li>Bài 21: Test module 4</li>
+<li><strong>An toàn số và Đạo đức trong học tập</strong> (3 bài học)</li>
+<li>Bài 22: Ranh giới đạo đức và công dân số có trách nhiệm</li>
+<li>Bài 23: Sức khỏe số</li>
+<li>Bài 24: Nhận diện dấu hiệu phụ thuộc AI</li>
+<li><strong>Kiểm tra cuối khóa</strong> (1 bài học)</li>
+<li>Bài 25: Test cuối khóa</li>
+</ul>
+</li>
+<li>Nguồn: trang khoá (SSR) + API danh mục api.unica.vn; đọc 2026-12-03; tin: A</li>
+</ul>
+<h2>Giới hạn</h2>
+<ul>
+<li>https://unica.vn/master-28-ai-tools: trang trả lỗi UNEXPECTED_ERROR (curl và scroll-read, 2026-12-03), nên khoá 10 thiếu nội dung khoá học.</li>
+<li>Trang không có mục "đối tượng" riêng; cột đối tượng để trống. Giá là giá trên API danh mục lúc đọc, chưa ghi đợt giảm giá. Số học viên trên trang và trên API danh mục lệch nhau ở nhiều khoá (ví dụ khoá 3: 376 trang, 283 API); báo cáo ghi số trên trang.</li>
+<li>Chưa xem video học thử.</li>
+<li>Danh mục "Công cụ AI" và "Trí tuệ nhân tạo" được lấy qua API child-detail; danh mục AI nằm dưới các nhóm khác chưa quét.</li>
+</ul>
+<h2>Site mới thấy</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:511px"><colgroup><col style="width:175px"><col style="width:171px"><col style="width:165px"></colgroup>
+<thead>
+<tr>
+<th>URL</th>
+<th>Là gì</th>
+<th>Vì sao đáng chú ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>https://api.unica.vn/v1/category/detail?alias=ai-cong-nghe&amp;page=1&amp;limit=100&amp;sort_by=learn-most</td>
+<td>API công khai danh sách khoá theo danh mục của Unica</td>
+<td>Lấy được danh sách, giá, số học viên mà trang danh mục JS không hiện</td>
+</tr>
+<tr>
+<td>https://aiclaude.unica.vn</td>
+<td>Landing Claude của Unica (link ở trang chủ)</td>
+<td>Thuộc phần 3</td>
+</tr>
+<tr>
+<td>https://aiagent.unica.vn</td>
+<td>Landing AI agent của Unica</td>
+<td>Thuộc phần 3</td>
+</tr>
+<tr>
+<td>https://aiauto.unica.vn</td>
+<td>Landing AI automation của Unica</td>
+<td>Thuộc phần 3</td>
+</tr>
+<tr>
+<td>https://aikinhdoanh.unica.vn</td>
+<td>Landing AI kinh doanh của Unica</td>
+<td>Thuộc phần 2</td>
+</tr>
+<tr>
+<td>https://openclaw.unica.vn</td>
+<td>Landing OpenClaw của Unica</td>
+<td>Thuộc phần 3</td>
+</tr>
+</tbody>
+</table></div><div class="src">Nguồn: <code>research/vn-ai-course-unica-1of3-2026-12-03.md</code> (bản .md cho agent đọc)</div></main></body></html>

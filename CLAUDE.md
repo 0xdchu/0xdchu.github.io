@@ -1,7 +1,7 @@
 # 0xdchu.github.io (repo renamed from 0xdonniechu.github.io, 2026-11-25): static research and planning pages published with GitHub Pages
 
 ## What it does
-69 static HTML pages (plus about 47 markdown files and 16 images: png, jpg, svg), no build step, no JavaScript (no `<script>` tags), Google Fonts via CSS links on 68 of 69 pages. Folders: `research`, `pm`, `marketing`, `hermes`, `intro-video`; top-level `index.html`, `thesis.html`, `synthesis.html`, `debrief-2026-10-31.html`. `.nojekyll` is present; `vercel.json` only sets `cleanUrls=false`.
+269 static HTML pages (plus about 47 markdown files and 16 images: png, jpg, svg), no build step, no JavaScript (no `<script>` tags), Google Fonts via CSS links on 68 of 69 pages. Folders: `research`, `pm`, `marketing`, `hermes`, `intro-video`; top-level `index.html`, `thesis.html`, `synthesis.html`, `debrief-2026-10-31.html`. `.nojekyll` is present; `vercel.json` only sets `cleanUrls=false`.
 GitHub Pages serves branch `main` from `/` (legacy build) at https://0xdchu.github.io/. A push or merge to `main` publishes every changed page publicly.
 A bug costs: a wrong or private claim, a leaked token or private name goes live. No data is lost.
 
