@@ -1,0 +1,401 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Lương Minh Thanh (Jovis): khoá học AI, nội dung công bố (phần 2/3: ChatGPT, NotebookLM, năng suất, dữ liệu) (2026-12-03)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--bg:#fff;--accent:#1d4ed8;--soft:#f6f7f9;--col-odd:#faf8f5;--col-even:#ffffff;--th-odd:#f1ede6;--th-even:#e8edf5}
+@media (prefers-color-scheme:dark){:root{--fg:#e8e8e8;--muted:#9a9a9a;--line:#333;--bg:#121212;--accent:#7aa2ff;--soft:#1c1c1c;--col-odd:#1a1917;--col-even:#121212;--th-odd:#24221f;--th-even:#1c2026}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:24px 18px 80px}
+a{color:var(--accent)}
+h1{font-size:1.7rem;line-height:1.3;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:1.8em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4em 0 .4em}
+p,li{max-width:75ch}
+code{font:.88em "JetBrains Mono",ui-monospace,monospace;background:var(--soft);padding:.1em .35em;border-radius:4px}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow:auto}
+pre code{background:none;padding:0}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block;margin:1em 0;background:#fff}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+th:last-child,td:last-child{border-right:none}
+td:nth-child(odd){background:var(--col-odd)}
+td:nth-child(even){background:var(--col-even)}
+th{position:sticky;top:0;font-weight:600}
+th:nth-child(odd){background:var(--th-odd)}
+th:nth-child(even){background:var(--th-even)}
+tr:last-child td{border-bottom:none}
+blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--accent);background:var(--soft)}
+.top{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.src{font-size:.85rem;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+.list li{margin:.35em 0}
+.date{color:var(--muted);font-size:.85rem;margin-left:.4em}
+.group{margin-top:1.6em}
+</style></head><body><main><div class="top"><a href="../index.html">← Tất cả báo cáo</a></div><h1>Lương Minh Thanh (Jovis): khoá học AI, nội dung công bố (phần 2/3: ChatGPT, NotebookLM, năng suất, dữ liệu) (2026-12-03)</h1>
+<ul>
+<li>Phạm vi: các khoá AI của giảng viên Lương Minh Thanh (Jovis). Ngày đọc: 2026-12-03. Nguồn chính: các trang khoá Gitiho (gitiho.com/khoa-hoc/...), Unica (unica.vn/...), Udemy; nội dung chương lấy từ report Gitiho 1/3, 2/3, 3/3 và Unica 2/3 cùng ngày.</li>
+<li>Giới thiệu (trang Gitiho): "Lương Minh Thanh Jovis", 10 năm kinh nghiệm đào tạo công nghệ; trang giảng viên ghi 31 khoá, 4,9/5, 381 đánh giá. Có nhắc "Jovis Academy" trong một bài tặng tài nguyên âm thanh. Không tìm thấy site riêng (đã tìm web).</li>
+<li>Ghi chú danh tính: Unica ghi "Lương Minh Thanh" (không có Jovis); khoá Udemy đồng giảng viên ghi "Lương Minh Thanh". Giả định cùng một người vì cùng chủ đề video AI và AI marketing; chưa xác nhận bằng trang riêng.</li>
+</ul>
+<div class="tw"><table style="table-layout:fixed;min-width:264px"><colgroup><col style="width:90px"><col style="width:174px"></colgroup>
+<thead>
+<tr>
+<th>Nhãn</th>
+<th>Nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>đọc trực tiếp trang bán/trang khoá (Gitiho, Unica, Udemy)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>bên thứ ba / trang bán lại / bài tổng hợp</td>
+</tr>
+<tr>
+<td>C</td>
+<td>chỉ có tên</td>
+</tr>
+</tbody>
+</table></div>
+<p>Số học viên, đánh giá là số nền tảng tự hiển thị ("tự công bố"). Udemy không hiện giá ở nội dung đọc được: ô giá để trống.</p>
+<ul>
+<li>Cách chia: xem file 1of3. Phần này gồm 6 khoá Gitiho.</li>
+<li>Đơn vị này có tổng 14 khoá AI công khai; report này gồm các khoá: Thủ thuật huấn luyện ChatGPT; ChatGPT ứng dụng; NotebookLM Zero to Hero; AI Mastery; Claude và ChatGPT cho phân tích dữ liệu tài chính-kế toán-pháp lý; Workshop chuẩn hóa và phân tích dữ liệu.</li>
+</ul>
+<h2>Bảng tổng quan</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:969px"><colgroup><col style="width:205px"><col style="width:164px"><col style="width:139px"><col style="width:151px"><col style="width:220px"><col style="width:90px"></colgroup>
+<thead>
+<tr>
+<th>Tên</th>
+<th>Hình thức / độ dài</th>
+<th>Giá niêm yết -&gt; bán (VND)</th>
+<th>Đối tượng</th>
+<th>Nguồn</th>
+<th>Tin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thủ thuật huấn luyện và sử dụng ChatGPT</td>
+<td>2 chương, 9 bài, 1h39</td>
+<td>199.000 -&gt; 99.000</td>
+<td>người làm văn phòng, kinh doanh</td>
+<td>https://gitiho.com/khoa-hoc/thu-thuat-huan-luyen-chatgpt-cho-cong-viec</td>
+<td>A</td>
+</tr>
+<tr>
+<td>ChatGPT ứng dụng: tối ưu công việc, năng suất, sáng tạo</td>
+<td>8 chương, 77 bài, 11h48</td>
+<td>990.000 -&gt; 499.000</td>
+<td>nhiều nhóm</td>
+<td>https://gitiho.com/khoa-hoc/ung-dung-chatgpt-vao-cong-viec-toi-uu-hieu-qua-nang-cao-nang-suat-sang-tao</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Tuyệt đỉnh NotebookLM Zero to Hero</td>
+<td>8 chương, 66 bài, 7h07</td>
+<td>bán 499.000</td>
+<td>người đi làm</td>
+<td>https://gitiho.com/khoa-hoc/tuyet-dinh-ung-dung-notebooklm-tu-zero-to-hero-khoa-hoc-mien-phi-tang-tron-bo-ebook</td>
+<td>A</td>
+</tr>
+<tr>
+<td>AI Mastery: công cụ đột phá cho công việc hằng ngày</td>
+<td>9 chương, 88 bài, 17h59</td>
+<td>1.099.000 -&gt; 599.000</td>
+<td>người đi làm</td>
+<td>https://gitiho.com/khoa-hoc/ai-mastery-cong-cu-dot-pha-cho-cong-viec-hang-ngay</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Claude và ChatGPT cho phân tích dữ liệu Tài Chính - Kế Toán - Pháp Lý</td>
+<td>4 chương, 48 bài</td>
+<td>xem mục chi tiết</td>
+<td>tài chính, kế toán, pháp lý</td>
+<td>https://gitiho.com/khoa-hoc/claude-va-chatgpt-cho-dan-tai-chinh-ke-toan-phap-ly-phan-tich-xu-ly-du-lieu-theo-tinh-huong-thuc-te</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Workshop AI chuẩn hóa và phân tích dữ liệu thực chiến</td>
+<td>1 chương, 2 bài, 1h48</td>
+<td>bán 99.000</td>
+<td>người xử lý Excel</td>
+<td>https://gitiho.com/khoa-hoc/workshop-ung-dung-ai-chuan-hoa-va-phan-tich-du-lieu-thuc-chien</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Khoá chi tiết</h2>
+<h3>Thủ thuật huấn luyện và sử dụng ChatGPT</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/thu-thuat-huan-luyen-chatgpt-cho-cong-viec (đọc 2026-12-03, tin A)</li>
+<li>Giới thiệu ngắn trên trang: Thủ thuật để sử dụng ChatGPT tốt hơn cho công việc và Kinh doanh</li>
+<li>Giá: niêm yết 199,000đ -&gt; bán 99,000đ (trang ghi tiết kiệm 50%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 05/03/26; học viên đăng ký (tự công bố): 5,583</li>
+<li>Đối tượng (trang ghi): Người tìm hiểu AI ChatGPT Ứng dụng cho công việc / Người làm kinh doanh / Người làm văn phòng</li>
+<li>Học được gì (trang ghi): Ứng dụng ChatGPT để phát triển bản thân và tối ưu công việc văn phòng của bạn / Ứng dụng ChatGPT để phát triển công việc kinh doanh của bạn</li>
+<li>Gồm: Video 1h 39m giờ học Article 0 bài viết chuyên môn Material 4 tài liệu đính kèm Exam questions 1 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 2 Chương, 9 bài giảng, 1h 39m giờ học</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Thủ thuật Huấn luyện ChatGPT trở thành Trợ lý ảo (9 bài giảng, 1 giờ 39 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>TỔNG KẾT KHÓA HỌC (1 bài giảng, 0 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>Khóa học ChatGPT ứng dụng: Tối ưu công việc, nâng cao năng suất và sáng tạo</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/ung-dung-chatgpt-vao-cong-viec-toi-uu-hieu-qua-nang-cao-nang-suat-sang-tao (đọc 2026-12-03, tin A)</li>
+<li>Giới thiệu ngắn trên trang: Ứng dụng ChatGPT vào công việc: Tối ưu hiệu quả, nâng cao năng suất và sáng tạo Tuyệt đỉnh ChatGPT - Ứng dụng toàn diện để phát triển. Đây là khóa học ChatGPT ứng dụng tốt nhất dành cho bạn. Nội dung xuyên suốt trong khóa học sẽ hướng dẫn bạn tạo ra những nội dung chất lượng để phục vụ học tập, công</li>
+<li>Giá: niêm yết 990,000đ -&gt; bán 499,000đ (trang ghi tiết kiệm 49%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 17/04/26; học viên đăng ký (tự công bố): 4,072</li>
+<li>Đối tượng (trang ghi): Nhà kinh doanh, khởi nghiệp muốn phát triển công việc kinh doanh tận dụng sức mạnh của công nghệ / Các Giám đốc muốn sử dụng ChatGPT để lãnh đạo các nhóm hiệu quả hơn / Giáo viên muốn ứng dụng ChatGPT để biện soạn tài liệu, phát triển công việc đào tạo / Học sinh, sinh viên muốn ứng dụng ChatGPT phục vụ học tập, dịch thuật, tiểu luận và phát triển bản t</li>
+<li>Học được gì (trang ghi): Ứng dụng ChatGPT để phát triển bản thân và tối ưu công việc văn phòng của bạn / Ứng dụng ChatGPT để phát triển công việc kinh doanh của bạn / Các kỹ thuật dành cho ChatGPT để tạo ra content Youtube thu hút / Các kỹ thuật để đánh giá và cải thiện chất lượng nội dung từ ChatGPT / Cách Tính toán và quản lý bảng tính Excel chuyên nghiệp cùng ChatGPT / Sử </li>
+<li>Gồm: Video 11h 48m giờ học Article 0 bài viết chuyên môn Material 16 tài liệu đính kèm Exam questions 5 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 8 Chương, 77 bài giảng, 11h 48m giờ học</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Công nghệ tuyệt vời mang tên ChatGPT (16 bài giảng, 1 giờ 52 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Kỹ thuật đặt câu lệnh từ căn bản tới nâng cao (13 bài giảng, 1 giờ 39 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Ứng dụng ChatGPT để tối ưu công việc văn phòng của bạn (13 bài giảng, 2 giờ 58 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>UPDATE 2026 - Áp dụng Python làm sạch, chuẩn hóa và trực quan dữ liệu (9 bài giảng, 1 giờ 43 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Ứng dụng ChatGPT để phục vụ việc học tập và phát triển bản thân (học sinh – sinh viên) (7 bài giảng, 53 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Ứng dụng ChatGPT để phát triển kinh doanh - Marketing của bạn (10 bài giảng, 1 giờ 43 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>BIG UPDATE - Huấn luyện ChatGPT trở thành trợ lý ảo (7 bài giảng, 53 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Tổng kết (2 bài giảng, 2 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>Tuyệt đỉnh ứng dụng NotebookLM từ Zero to Hero (tặng trọn bộ Ebook kèm khóa)</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/tuyet-dinh-ung-dung-notebooklm-tu-zero-to-hero-khoa-hoc-mien-phi-tang-tron-bo-ebook (đọc 2026-12-03, tin A)</li>
+<li>Giá: bán 499,000đ; niêm yết không hiển thị (trang ghi tiết kiệm 100%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 10/11/26; học viên đăng ký (tự công bố): 721</li>
+<li>Đối tượng (trang ghi): Người đi làm và quản lý muốn dùng AI để đọc, tóm tắt và khai thác tài liệu, báo cáo / Marketer và người làm nội dung cần nghiên cứu nhanh và biến tài liệu thành sản phẩm / Giảng viên, sinh viên và người nghiên cứu làm việc nhiều với giáo trình, tài liệu / Chủ doanh nghiệp nhỏ và freelancer muốn dựng trợ lý tri thức từ tài liệu của mình</li>
+<li>Học được gì (trang ghi): Hiểu NotebookLM là gì, khác gì ChatGPT hay Gemini thường và khi nào nên dùng / Tạo notebook và nạp nguồn từ PDF, Google Docs, trang web và video YouTube / Hỏi đáp trực tiếp với tài liệu và đọc câu trả lời luôn kèm trích dẫn nguồn / Tạo nhanh bản tóm tắt, FAQ, study guide và briefing từ hàng trăm trang tài liệu / Tạo Audio Overview, bản podcast tự động</li>
+<li>Gồm: Video 7h 07m giờ học Article 0 bài viết chuyên môn Material 12 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 8 Chương, 66 bài giảng, 7h 07m giờ học</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Chương 1: Giới thiệu chương trình và tham gia nhóm cộng đồng (4 bài giảng, 3 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Chương 2: Để ứng dụng NotebookLM hiệu quả (11 bài giảng, 58 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Chương 3: Nâng cao: Biến NotebookLM thành chuyên gia (13 bài giảng, 1 giờ 18 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Chương 4: Thực chiến: Tra cứu văn bản pháp lý và soạn văn bản chuẩn NĐ30/CP (8 bài giảng, 1 giờ 5 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Chương 5: Tự động hóa công việc với NotebookLM + Gemini + Google App Script (6 bài giảng, 48 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Chương 6: Siêu trợ lý với Gemini Notebook kết nối Antigravity (10 bài giảng, 1 giờ 33 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Chương 7: Quà tặng Bonus 100 câu lệnh chuyên sâu theo ngành nghề trên NotebookLM (1 bài giảng, 0 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Chương 8: HOT - Siêu trợ lý Claude kết nối với Gemini Notebook (13 bài giảng, 1 giờ 20 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>AI Mastery: Ứng dụng công cụ đột phá để tối ưu công việc hằng ngày</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/ai-mastery-cong-cu-dot-pha-cho-cong-viec-hang-ngay (đọc 2026-12-03, tin A)</li>
+<li>Giới thiệu ngắn trên trang: Tuyệt đỉnh ứng dụng AI cho công việc thực tế tại Doanh nghiệp Khóa học "Tuyệt đỉnh ứng dụng AI cho công việc thực tế tại Doanh nghiệp" là chương trình ứng dụng hệ thống AIxThanh PROMPT – một Framework được giảng viên nghiên cứu và thiết kế để giúp bạn đặt câu lệnh - viết Prompt thông minh, có cấu tr</li>
+<li>Giá: niêm yết 1,099,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 45%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 10/10/25; học viên đăng ký (tự công bố): 695</li>
+<li>Đối tượng (trang ghi): Nhân viên văn phòng muốn tăng năng suất làm việc nhờ ứng dụng AI / Chuyên viên marketing, nhân sự, tài chính… cần tối ưu hóa công việc hằng ngày bằng các kỹ thuật Prompt / Người quản lý, leader muốn khai thác tiềm năng của AI để hỗ trợ ra quyết định và giao tiếp với phòng ban / Người mới bắt đầu khám phá AI nhưng chưa biết bắt đầu từ đâu / Người làm côn</li>
+<li>Học được gì (trang ghi): Hiểu rõ cấu trúc và nguyên tắc xây dựng Prompt, cách tương tác với mô hình AI hiệu quả cho các tác vụ công việc thực tế / Ứng dụng hệ thống Prompt mà giảng viên đã nghiên cứu để ứng dụng triển khai công việc hiệu quả / Tự xây dựng được thư viện Prompt cá nhân để tối ưu và tái sử dụng trong giải quyết các tình huống cụ thể: viết email, phân tích dữ liệ</li>
+<li>Gồm: Video 17h 59m giờ học Article 0 bài viết chuyên môn Material 33 tài liệu đính kèm Exam questions 1 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 9 Chương, 88 bài giảng, 17h 59m giờ học</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Xây dựng Mindset về AI (bắt buộc cần học và không được bỏ) (15 bài giảng, 1 giờ 33 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Hệ thống AIxThanh Prompt Framework (6 bài giảng, 44 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Thực hành viết Prompt gợi mở theo tình huống công việc (7 bài giảng, 1 giờ 17 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Thực hành Prompt tối ưu theo tình huống công việc (25 bài giảng, 5 giờ 56 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Cá nhân hóa Gemini và phân tích dữ liệu chuyên sâu (6 bài giảng, 1 giờ 20 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Thực hành Prompt giải quyết vấn đề thực tế (11 bài giảng, 2 giờ 39 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Thực hành tạo và quản lý các trợ lý ảo thông minh (10 bài giảng, 2 giờ 22 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Thực hành tạo sáng tạo ấn phẩm chuyên nghiệp với AI (7 bài giảng, 2 giờ 0 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>Tổng kết khóa học (2 bài giảng, 4 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>Tuyệt đỉnh Claude và ChatGPT dành cho phân tích dữ liệu Tài Chính – Kế Toán – Pháp Lý thực chiến</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/claude-va-chatgpt-cho-dan-tai-chinh-ke-toan-phap-ly-phan-tich-xu-ly-du-lieu-theo-tinh-huong-thuc-te (đọc 2026-12-03, tin A)</li>
+<li>Giá: niêm yết 898,500đ -&gt; bán 599,000đ (trang ghi tiết kiệm 33%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 18/11/26; học viên đăng ký (tự công bố): 512</li>
+<li>Đối tượng (trang ghi): Nhân viên kế toán, tài chính (AP, AR, kế toán tổng hợp, FA) muốn xử lý số liệu nhanh hơn / Cán bộ pháp chế, legal muốn dùng AI rà soát hợp đồng và lập báo cáo / Kế toán trưởng, trưởng nhóm tài chính, trưởng pháp chế muốn chuẩn hóa cách cả đội dùng AI / Người đi làm thành thạo Excel nhưng chưa rành AI, muốn ứng dụng vào đúng nghiệp vụ hằng ngày / Không y</li>
+<li>Học được gì (trang ghi): Ẩn danh và bảo mật dữ liệu tài chính khi dùng AI với công cụ độc quyền của giảng viên phát triển / Đưa file Excel, PDF, sổ cái vào ChatGPT và Claude (đã ẩn danh) để phân tích mà không cần lập trình / Đối chiếu số liệu kế toán: hóa đơn với PO, ngân hàng với sổ cái, VAT, Prepaid, và xuất báo cáo chênh lệch / Phân tích biến động chi phí, tính khấu hao, t</li>
+<li>Gồm: Video 7h 26m giờ học Article 0 bài viết chuyên môn Material 3 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 4 Chương, 48 bài giảng, 7h 26m giờ học</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Chương 1: Nhập môn AI cho dân số liệu &amp; Thiết lập bộ công cụ (16 bài giảng, 1 giờ 54 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Chương 2: Đưa dữ liệu vào AI và làm sạch số liệu (9 bài giảng, 1 giờ 16 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Chương 3: So sánh và đối chiếu số liệu và phát hiện sai lệch, bất thường (10 bài giảng, 57 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Chương 4: Phân tích biến động và tính toán (13 bài giảng, 3 giờ 16 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>Workshop Ứng dụng AI chuẩn hóa và phân tích dữ liệu thực chiến</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/workshop-ung-dung-ai-chuan-hoa-va-phan-tich-du-lieu-thuc-chien (đọc 2026-12-03, tin A)</li>
+<li>Giá: bán 99,000đ; niêm yết không hiển thị (trang ghi tiết kiệm 100%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 08/09/26; học viên đăng ký (tự công bố): 45</li>
+<li>Đối tượng (trang ghi): Có nhiều file Excel nhưng mất nhiều thời gian tổng hợp / Dữ liệu thường xuyên bị sai định dạng / Không biết bắt đầu làm sạch dữ liệu từ đâu / Mất nhiều thời gian kiểm tra dữ liệu thủ công / AI phân tích ra kết quả nhưng không biết cách kiểm chứng / Muốn sử dụng Python nhưng không có nền tảng lập trình / Muốn ứng dụng ChatGPT hoặc Claude vào công việc dữ</li>
+<li>Học được gì (trang ghi): Phát hiện dữ liệu thiếu, sai, trùng và bất thường / Làm sạch và chuẩn hóa dữ liệu với AI / Sử dụng AI hỗ trợ xử lý dữ liệu bằng Python / Xây dựng benchmark để kiểm tra chất lượng dữ liệu / Phân tích dữ liệu và tìm insight với AI / Kiểm chứng lại kết quả và số liệu do AI tạo ra / Ẩn danh thông tin nhạy cảm</li>
+<li>Gồm: Video 1h 48m giờ học Article 0 bài viết chuyên môn Material 1 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 1 Chương, 2 bài giảng, 1h 48m giờ học</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Chương học (2 bài giảng, 1 giờ 48 phút)</li>
+</ol>
+</li>
+</ul>
+<h2>Giới hạn</h2>
+<ul>
+<li>Một số chương chỉ có tên chương trong report nguồn; xem link để thấy tên bài.</li>
+</ul>
+<h2>Site mới thấy</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:594px"><colgroup><col style="width:201px"><col style="width:173px"><col style="width:220px"></colgroup>
+<thead>
+<tr>
+<th>URL</th>
+<th>Là gì</th>
+<th>Vì sao đáng chú ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>https://gitiho.com/teacher/</td>
+<td>trang giảng viên Gitiho</td>
+<td>trang giảng viên của Jovis không mở được (HTTP 403 khi thử lối tắt); tên lấy từ trang từng khoá</td>
+</tr>
+<tr>
+<td>https://www.udemy.com/courses/search/?q=L%C6%B0%C6%A1ng%20Minh%20Thanh</td>
+<td>tìm kiếm Udemy theo tên</td>
+<td>chỉ thấy 1 khoá đồng giảng viên</td>
+</tr>
+</tbody>
+</table></div><div class="src">Nguồn: <code>research/vn-ai-course-luong-minh-thanh-2of3-2026-12-03.md</code> (bản .md cho agent đọc)</div></main></body></html>

@@ -1,0 +1,166 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Hebum (HebumTeam): khoá học AI, nội dung công bố (phần 3/3) (2026-12-03)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--bg:#fff;--accent:#1d4ed8;--soft:#f6f7f9;--col-odd:#faf8f5;--col-even:#ffffff;--th-odd:#f1ede6;--th-even:#e8edf5}
+@media (prefers-color-scheme:dark){:root{--fg:#e8e8e8;--muted:#9a9a9a;--line:#333;--bg:#121212;--accent:#7aa2ff;--soft:#1c1c1c;--col-odd:#1a1917;--col-even:#121212;--th-odd:#24221f;--th-even:#1c2026}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:24px 18px 80px}
+a{color:var(--accent)}
+h1{font-size:1.7rem;line-height:1.3;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:1.8em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4em 0 .4em}
+p,li{max-width:75ch}
+code{font:.88em "JetBrains Mono",ui-monospace,monospace;background:var(--soft);padding:.1em .35em;border-radius:4px}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow:auto}
+pre code{background:none;padding:0}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block;margin:1em 0;background:#fff}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+th:last-child,td:last-child{border-right:none}
+td:nth-child(odd){background:var(--col-odd)}
+td:nth-child(even){background:var(--col-even)}
+th{position:sticky;top:0;font-weight:600}
+th:nth-child(odd){background:var(--th-odd)}
+th:nth-child(even){background:var(--th-even)}
+tr:last-child td{border-bottom:none}
+blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--accent);background:var(--soft)}
+.top{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.src{font-size:.85rem;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+.list li{margin:.35em 0}
+.date{color:var(--muted);font-size:.85rem;margin-left:.4em}
+.group{margin-top:1.6em}
+</style></head><body><main><div class="top"><a href="../index.html">← Tất cả báo cáo</a></div><h1>Hebum (HebumTeam): khoá học AI, nội dung công bố (phần 3/3) (2026-12-03)</h1>
+<p>Phạm vi: các khoá AI của Hebum Team (hebum.com.vn). Ngày đọc: 2026-12-03. Cách chia 3 phần: 1 = khoá Dify/n8n dạy theo buổi hoặc theo nghề (HR); 2 = khoá Dify dạng bài video và workshop; 3 = n8n + Gen AI marketing. Nguồn chính: trang liệt kê 31 khoá https://hebum.com.vn/education/page-listing-grid-education (4 trang, <code>?page=2..4</code>) và trang từng khoá. Đọc bằng WebFetch; các trang khoá nặng (hơn 300k ký tự) được tải bằng curl rồi bỏ script/ảnh nhúng để đọc văn bản.</p>
+<p>Nhãn tin: A = đọc trực tiếp trang bán của đơn vị; B = bên thứ ba; C = chỉ có tên. Giá, thời lượng là tự công bố.</p>
+<p>Đơn vị này có tổng 9 khoá AI công khai; report này gồm các khoá: AI agent and automation workflow với n8n; Khám phá tự động hoá n8n, Dify, WordPress; Tư duy marketing ứng dụng Gen AI.</p>
+<h2>Giới thiệu đơn vị</h2>
+<p>Hebum Team, bán file mẫu (BI, BA), khoá học (finance, supply chain, marketing, ERP) và tư vấn cho cá nhân và doanh nghiệp tại Việt Nam, tự mô tả trên trang khoá. Kênh: hebum.com.vn, YouTube @hebumhocdatapowerbi, TikTok @hebumai, Facebook group, Zalo 0947841045. Bán trên site riêng, cần tài khoản để mua. Mọi khoá ghi tác giả "Hebum", không nêu tên giảng viên. Trang khoá đều có 0 đánh giá.</p>
+<h2>Tổng quan</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:1031px"><colgroup><col style="width:206px"><col style="width:175px"><col style="width:167px"><col style="width:173px"><col style="width:220px"><col style="width:90px"></colgroup>
+<thead>
+<tr>
+<th>Tên</th>
+<th>Hình thức/độ dài</th>
+<th>Giá niêm yết -&gt; giá bán (VND)</th>
+<th>Đối tượng</th>
+<th>Nguồn</th>
+<th>Tin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI agent and automation workflow với n8n</td>
+<td>Zoom, 3 buổi x 2,5h (7,5h)</td>
+<td>3.000.000 -&gt; 1.555.000</td>
+<td>Người mới, tự động hoá việc văn phòng</td>
+<td>tin-hoc-van-phong/ai-agent-and-automation-workflow-vi-n8n/</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Khám phá tự động hoá cùng n8n, Dify, WordPress</td>
+<td>8 mục, không ghi giờ</td>
+<td>10.000.000 -&gt; 3.939.393</td>
+<td>Người muốn tự động hoá, dùng AI, không code</td>
+<td>tin-hoc-van-phong/kham-pha-suc-manh-tu-dong-hoa-cong-viec-cung-n8n-dify-wordpress/</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Tư duy marketing ứng dụng Gen AI, ChatGPT, Gemini, Copilot, prompt</td>
+<td>Bài học, 7 phần, không ghi giờ</td>
+<td>3.000.000 -&gt; 799.000</td>
+<td>Marketer, người làm content</td>
+<td>gen-ai/tu-duy-marketing-ung-dung-thuc-hanh-gen-ai-sang-tao-noi-dung-seo-cho-marketing/</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<p>Giá đọc 2026-12-03. URL đầy đủ: thêm tiền tố <code>https://hebum.com.vn/education/category/</code>.</p>
+<h2>1. AI agent and automation workflow với n8n</h2>
+<ul>
+<li>Hình thức: online qua Zoom, 3 buổi, mỗi buổi 2,5 giờ. Không ghi lịch khai giảng, bản ghi, chứng chỉ. Giảng viên: không nêu.</li>
+<li>Đối tượng: người mới, không cần là chuyên gia công nghệ, muốn tự động hoá việc văn phòng lặp lại.</li>
+<li>Giá: 3.000.000đ niêm yết, 1.555.000đ bán.</li>
+<li>Syllabus:<ul>
+<li>Buổi 1, Nền tảng: tổng quan AI Agent, n8n, JSON; workflow đầu tiên với Manual Trigger, Set, LLM node; trường Fixed và Expression; Memory và System Message nâng cao; chia sẻ workflow; thực hành.</li>
+<li>Buổi 2, Tool và kỹ thuật nâng cao: tool cho agent (App AI Tools, HTTP Request, Workflow Tool); node IF, Filter, Merge, Split Out, Limit, Loop Over Items, Wait, Execute Once; prompt engineering nâng cao; lấy API key Google, OpenAI; thực hành.</li>
+<li>Buổi 3, Ứng dụng thực tế: ứng dụng RAG trong n8n; Code node chạy JavaScript; JavaScript cơ bản và dùng ChatGPT, Claude, Deepseek hỗ trợ viết code; dùng workflow làm backend qua webhook, nối giao diện để làm web app; thực hành, tổng kết, hỏi đáp.</li>
+</ul>
+</li>
+<li>Công cụ: n8n (khuyên dùng Cloud, dùng thử 14 ngày, trang nói có mã giảm 50%; có thể tự host theo hướng dẫn), LLM node, API key, ChatGPT/Claude/Deepseek.</li>
+<li>Đầu ra/hỗ trợ: workflow tự động hoá việc văn phòng, AI Agent, ứng dụng RAG, web app chạy trên webhook; hỏi đáp trực tiếp, hướng dẫn lấy API key, tài liệu tự host n8n, Zalo.</li>
+<li>Nguồn: https://hebum.com.vn/education/category/tin-hoc-van-phong/ai-agent-and-automation-workflow-vi-n8n/ (2026-12-03). Tin: A.</li>
+</ul>
+<h2>2. Khám phá sức mạnh tự động hoá công việc cùng khoá n8n, Dify, WordPress</h2>
+<ul>
+<li>Hình thức: 8 mục, không ghi giờ; nhóm "Tin học văn phòng". Giá: 10.000.000đ niêm yết, 3.939.393đ bán.</li>
+<li>Đối tượng: người muốn tăng năng suất, tự động hoá xử lý dữ liệu, dùng AI, không cần code.</li>
+<li>Syllabus:<ol>
+<li>n8n là gì, Manual và Trigger.</li>
+<li>Viết ứng dụng đọc tin nhắn với n8n.</li>
+<li>JSON và binary trong n8n.</li>
+<li>Split, merge trong n8n.</li>
+<li>Cài Telegram với n8n, gửi tin nhắn qua Telegram.</li>
+<li>Merge, Split Out, Aggregate.</li>
+<li>Làm tin nhắn và hướng dẫn làm dự án thực tế với n8n.</li>
+<li>Dự án đăng bài dùng n8n, Dify và WordPress.</li>
+</ol>
+</li>
+<li>Trang còn nêu chatbot và ứng dụng AI, tự động hoá marketing. Công cụ: n8n, Dify, Telegram, WordPress. Hỗ trợ: nhóm follow-up, Facebook group, kho template (tự công bố).</li>
+<li>Nguồn: https://hebum.com.vn/education/category/tin-hoc-van-phong/kham-pha-suc-manh-tu-dong-hoa-cong-viec-cung-n8n-dify-wordpress/ (2026-12-03, curl). Tin: A.</li>
+</ul>
+<h2>3. Tư duy marketing trong ứng dụng Gen AI, ChatGPT, Gemini, Copilot, prompt engineering cho content và SEO</h2>
+<ul>
+<li>Hình thức: bài học, 7 phần; không ghi giờ. Giá: 3.000.000đ niêm yết, 799.000đ bán. Giảng viên: không nêu. Đối tượng: không ghi rõ; nội dung hợp marketer, người làm content.</li>
+<li>Syllabus:<ol>
+<li>Giới thiệu: Gen AI cho marketing, chuyển đổi số, content/SEO.</li>
+<li>Nền tảng marketing: digital marketing, quy trình lập kế hoạch, hiểu khách hàng.</li>
+<li>Kế hoạch kinh doanh và marketing: giới thiệu công ty, sản phẩm, lập kế hoạch thực hành.</li>
+<li>Công nghệ và quy trình marketing.</li>
+<li>Dùng ChatGPT: ứng dụng và lợi ích cơ bản.</li>
+<li>Thực hành AI content marketing (6.1 đến 6.9): tổng quan; AI content và prompt cơ bản; bước 1 lập kế hoạch kinh doanh bằng dynamic prompt; bước 2 chân dung khách hàng; bước 3.1 kế hoạch content; 3.2 gợi ý hình ảnh; 4.1 AIDA với chatbot; 4.2 AIDA với Google Sheets tích hợp AI; 4.3 PAS; 4.4 BAB; bước 5 công thức SEO, viết blog và sách bằng AI (trang đánh số 6.8 hai lần).</li>
+<li>Kết: hướng dẫn mua, đăng nhập hebum.com.vn.</li>
+</ol>
+</li>
+<li>Công cụ: ChatGPT, Gemini, Microsoft Copilot, Google Sheets tích hợp AI, ChatGPT 4.0 tạo ảnh (tính năng trả phí).</li>
+<li>Đầu ra: kế hoạch marketing, persona, kế hoạch content, gợi ý hình cho designer, ad copy AIDA/PAS/BAB, bài blog chuẩn SEO. Cần tài khoản mua trên site.</li>
+<li>Nguồn: https://hebum.com.vn/education/category/gen-ai/tu-duy-marketing-ung-dung-thuc-hanh-gen-ai-sang-tao-noi-dung-seo-cho-marketing/ (2026-12-03). Tin: A.</li>
+</ul>
+<h2>Giới hạn</h2>
+<ul>
+<li>Trang YouTube @hebumhocdatapowerbi/playlists: WebFetch chỉ trả về khung điều hướng, chưa xem playlist, video giới thiệu nào.</li>
+<li>Các trang khoá không ghi ngày khai giảng, thời lượng tổng (trừ khoá n8n AI agent), chứng chỉ, hoàn tiền.</li>
+<li>22/31 khoá bị loại vì không phải nội dung AI (xem report 1of3 mục "Khoá đã loại").</li>
+</ul>
+<h2>Site mới thấy</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:544px"><colgroup><col style="width:192px"><col style="width:169px"><col style="width:183px"></colgroup>
+<thead>
+<tr>
+<th>URL</th>
+<th>Là gì</th>
+<th>Vì sao đáng chú ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>https://hebum.com.vn/education/page-listing-grid-education</td>
+<td>Trang liệt kê 31 khoá của Hebum</td>
+<td>Nhóm "Gen AI" bán nhiều khoá Dify giá 499.000 đến 8.000.000đ</td>
+</tr>
+<tr>
+<td>https://www.tiktok.com/@hebumai</td>
+<td>TikTok của Hebum về AI</td>
+<td>Kênh bán khoá AI, chưa xem</td>
+</tr>
+<tr>
+<td>https://www.youtube.com/@hebumhocdatapowerbi</td>
+<td>YouTube Hebum</td>
+<td>Kênh chính, chưa đọc được playlist</td>
+</tr>
+</tbody>
+</table></div><div class="src">Nguồn: <code>research/vn-ai-course-hebum-3of3-2026-12-03.md</code> (bản .md cho agent đọc)</div></main></body></html>

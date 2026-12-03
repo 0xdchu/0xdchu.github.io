@@ -1,0 +1,558 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bạch Cảnh Kỳ: khoá học AI, nội dung công bố (phần 1/3: Claude, NotebookLM, hành chính công) (2026-12-03)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--bg:#fff;--accent:#1d4ed8;--soft:#f6f7f9;--col-odd:#faf8f5;--col-even:#ffffff;--th-odd:#f1ede6;--th-even:#e8edf5}
+@media (prefers-color-scheme:dark){:root{--fg:#e8e8e8;--muted:#9a9a9a;--line:#333;--bg:#121212;--accent:#7aa2ff;--soft:#1c1c1c;--col-odd:#1a1917;--col-even:#121212;--th-odd:#24221f;--th-even:#1c2026}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:24px 18px 80px}
+a{color:var(--accent)}
+h1{font-size:1.7rem;line-height:1.3;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:1.8em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4em 0 .4em}
+p,li{max-width:75ch}
+code{font:.88em "JetBrains Mono",ui-monospace,monospace;background:var(--soft);padding:.1em .35em;border-radius:4px}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow:auto}
+pre code{background:none;padding:0}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block;margin:1em 0;background:#fff}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+th:last-child,td:last-child{border-right:none}
+td:nth-child(odd){background:var(--col-odd)}
+td:nth-child(even){background:var(--col-even)}
+th{position:sticky;top:0;font-weight:600}
+th:nth-child(odd){background:var(--th-odd)}
+th:nth-child(even){background:var(--th-even)}
+tr:last-child td{border-bottom:none}
+blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--accent);background:var(--soft)}
+.top{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.src{font-size:.85rem;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+.list li{margin:.35em 0}
+.date{color:var(--muted);font-size:.85rem;margin-left:.4em}
+.group{margin-top:1.6em}
+</style></head><body><main><div class="top"><a href="../index.html">← Tất cả báo cáo</a></div><h1>Bạch Cảnh Kỳ: khoá học AI, nội dung công bố (phần 1/3: Claude, NotebookLM, hành chính công) (2026-12-03)</h1>
+<ul>
+<li>Phạm vi: các khoá AI của Bạch Cảnh Kỳ (Founder và CEO BCK Academy) trên Gitiho và Udemy. Ngày đọc: 2026-12-03. Nguồn chính: https://gitiho.com/teacher/491651-bach-canh-ky (11 khoá, 2.974 học viên, 4,6/5 từ 56 đánh giá), tìm kiếm Udemy theo tên, trang từng khoá; chương Gitiho lấy từ report Gitiho cùng ngày.</li>
+<li>Giới thiệu (trang Gitiho): tư vấn và đào tạo AI và marketing cho doanh nghiệp, hơn 10 năm; tự công bố đã dạy trực tiếp hơn 18.000 học viên.</li>
+<li>Cách chia: 1/3 Claude, NotebookLM, hành chính công (6 khoá); 2/3 AI agent, vibe coding, giáo viên (6 khoá); 3/3 video AI, AI marketing, automation (6 khoá).</li>
+</ul>
+<div class="tw"><table style="table-layout:fixed;min-width:264px"><colgroup><col style="width:90px"><col style="width:174px"></colgroup>
+<thead>
+<tr>
+<th>Nhãn</th>
+<th>Nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>đọc trực tiếp trang bán/trang khoá (Gitiho, Unica, Udemy)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>bên thứ ba / trang bán lại / bài tổng hợp</td>
+</tr>
+<tr>
+<td>C</td>
+<td>chỉ có tên</td>
+</tr>
+</tbody>
+</table></div>
+<p>Số học viên, đánh giá là số nền tảng tự hiển thị ("tự công bố"). Udemy không hiện giá ở nội dung đọc được: ô giá để trống.</p>
+<ul>
+<li>Đơn vị này có tổng 18 khoá AI công khai (8 Gitiho + 10 Udemy, nhiều khoá trùng chủ đề giữa hai sàn).</li>
+<li>Đã loại (không phải AI): Gitiho: TikTok Ads Foundation, TikTok Shop cơ bản, chọn sản phẩm khi kinh doanh; Udemy: xây kênh TikTok, Affiliate TikTok, livestream, Shopee Master, chọn sản phẩm, TikTok Marketing, TikTok Shop.</li>
+<li>Report này gồm các khoá: Claude AI 2026 (Gitiho), NotebookLM (Gitiho), AI trong công tác hành chính công (Gitiho), Làm chủ Claude AI (Udemy), NotebookLM cho doanh nghiệp (Udemy), AI và chuyển đổi số cho cán bộ xã phường (Udemy).</li>
+</ul>
+<h2>Bảng tổng quan</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:941px"><colgroup><col style="width:190px"><col style="width:171px"><col style="width:135px"><col style="width:135px"><col style="width:220px"><col style="width:90px"></colgroup>
+<thead>
+<tr>
+<th>Tên</th>
+<th>Hình thức / độ dài</th>
+<th>Giá niêm yết -&gt; bán (VND)</th>
+<th>Đối tượng</th>
+<th>Nguồn</th>
+<th>Tin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Khóa Học Claude AI 2026 (Gitiho)</td>
+<td>13 chương, 44 bài, 4h37</td>
+<td>898.500 -&gt; 549.000</td>
+<td>dân văn phòng</td>
+<td>https://gitiho.com/khoa-hoc/lam-chu-claude-ai-2026-ung-dung-thuc-chien-cho-dan-van-phong</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Ứng Dụng NotebookLM (Gemini Notebook) (Gitiho)</td>
+<td>9 chương, 28 bài, 3h45</td>
+<td>748.500 -&gt; 499.000</td>
+<td>dân văn phòng</td>
+<td>https://gitiho.com/khoa-hoc/ung-dung-notebooklm-gemini-notebook-ai-thuc-chien-cho-dan-van-phong</td>
+<td>A</td>
+</tr>
+<tr>
+<td>AI Trong Công Tác Hành Chính Công (Gitiho)</td>
+<td>9 chương, 33 bài, 2h47</td>
+<td>1.500.000 -&gt; 599.000</td>
+<td>cán bộ hành chính</td>
+<td>https://gitiho.com/khoa-hoc/ung-dung-ai-trong-cong-tac-hanh-chinh-cong</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Làm Chủ Claude AI công việc văn phòng (Udemy)</td>
+<td>13 chương, 43 bài, 4h37</td>
+<td>không hiện</td>
+<td>văn phòng</td>
+<td>https://www.udemy.com/course/lam-chu-claude-ai-ung-dung-thuc-chien-cong-viec-van-phong/</td>
+<td>A</td>
+</tr>
+<tr>
+<td>NotebookLM AI cho Doanh Nghiệp (Udemy)</td>
+<td>9 chương, 30 bài, 4h18</td>
+<td>không hiện</td>
+<td>văn phòng, quản lý</td>
+<td>https://www.udemy.com/course/notebooklm-ai-ung-dung-thuc-chien-cho-doanh-nghiep/</td>
+<td>A</td>
+</tr>
+<tr>
+<td>AI và Chuyển đổi số cho Cán bộ Công chức Xã Phường (Udemy)</td>
+<td>10 chương, 37 bài, 3h23</td>
+<td>không hiện</td>
+<td>cán bộ xã/phường</td>
+<td>https://www.udemy.com/course/khoa-hoc-ai-chuyen-oi-so-cho-can-bo-cong-chuc-xa-phuong/</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Khoá chi tiết</h2>
+<h3>Khóa Học Claude AI 2026: Ứng Dụng Thực Chiến Cho Dân Văn Phòng</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/lam-chu-claude-ai-2026-ung-dung-thuc-chien-cho-dan-van-phong (đọc 2026-12-03, tin A)</li>
+<li>Giá: niêm yết 898,500đ -&gt; bán 549,000đ (trang ghi tiết kiệm 38%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 18/11/26; học viên đăng ký (tự công bố): 901</li>
+<li>Đối tượng (trang ghi): Nhân viên văn phòng muốn dùng AI để làm việc nhanh hơn mà không cần biết lập trình / Người đã nghe về Claude AI nhưng chưa biết bắt đầu từ đâu / Ai đang dùng ChatGPT nhưng muốn thử công cụ mạnh hơn, thông minh hơn / Người thường xuyên xử lý file PDF, Excel, Word và muốn tiết kiệm ít nhất 2 giờ/ngày / Nhân viên kế toán, marketing, nhân sự muốn có trợ lý </li>
+<li>Học được gì (trang ghi): Sử dụng thành thạo Claude AI để xử lý email, báo cáo, file Excel ngay trong tuần đầu / Tạo Projects cá nhân — biến Claude thành trợ lý AI hiểu đúng công việc của riêng bạn / Xây dựng Claude Skills để tự động hóa tác vụ lặp lại — tạo 1 lần, dùng mãi không cần làm lại / Nghiên cứu thị trường và phân tích đối thủ nhanh hơn 10 lần so với tìm kiếm thủ công</li>
+<li>Gồm: Video 4h 37m giờ học Article 0 bài viết chuyên môn Material 3 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 13 Chương, 44 bài giảng, 4h 37m giờ học</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>GIỚI THIỆU TỔNG QUAN KHÓA HỌC (2 bài giảng, 1 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>THIẾT LẬP CLAUDE AI CHO NGƯỜI MỚI (5 bài giảng, 30 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>HIỂU CÁCH CLAUDE SUY NGHĨ ĐỂ LÀM VIỆC HIỆU QUẢ (3 bài giảng, 19 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>PHẦN 4. KỸ NĂNG RA LỆNH CHO AI (3 bài giảng, 22 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>XỬ LÝ TÀI LIỆU VÀ DỮ LIỆU VỚI CLAUDE (4 bài giảng, 31 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>NGHIÊN CỨU THÔNG TIN VÀ PHÂN TÍCH THỊ TRƯỜNG (3 bài giảng, 10 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>XÂY DỰNG KHÔNG GIAN LÀM VIỆC AI RIÊNG (3 bài giảng, 23 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>TẠO QUY TRÌNH TỰ ĐỘNG HÓA VỚI CLAUDE SKILLS (5 bài giảng, 47 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>HƯỚNG DẪN LÀM VIDEO AI VỚI CLAUDE CODE (1 bài giảng, 9 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="10">
+<li>AI AGENT THỰC CHIẾN VỚI CLAUDE COWORK (6 bài giảng, 32 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="11">
+<li>ĐƯA CLAUDE AI VÀO CÔNG VIỆC HẰNG NGÀY (5 bài giảng, 30 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="12">
+<li>Claude Code – Xây Dựng Website Không Cần Viết Code (2 bài giảng, 17 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="13">
+<li>Tổng kết &amp; Quà Tặng (2 bài giảng, 0 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>Ứng Dụng NotebookLM (Gemini Notebook) AI Thực Chiến Cho Dân Văn Phòng</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/ung-dung-notebooklm-gemini-notebook-ai-thuc-chien-cho-dan-van-phong (đọc 2026-12-03, tin A)</li>
+<li>Giá: niêm yết 748,500đ -&gt; bán 499,000đ (trang ghi tiết kiệm 33%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 04/09/26; học viên đăng ký (tự công bố): 293</li>
+<li>Đối tượng (trang ghi): Nhân viên văn phòng muốn ứng dụng AI để tra cứu tài liệu, tổng hợp báo cáo và nâng cao hiệu suất làm việc / Trưởng nhóm, quản lý và lãnh đạo doanh nghiệp muốn tối ưu quy trình làm việc, quản lý tri thức và ra quyết định dựa trên dữ liệu / Chủ doanh nghiệp đang tìm kiếm giải pháp ứng dụng AI để số hóa tài liệu, quy trình và tri thức nội bộ / Nhân sự, Mar</li>
+<li>Học được gì (trang ghi): Làm chủ NotebookLM (Gemini Notebook) từ cơ bản đến nâng cao để ứng dụng hiệu quả trong công việc / Xây dựng và quản lý kho tri thức AI từ tài liệu, báo cáo và dữ liệu doanh nghiệp / Tra cứu, tóm tắt, phân tích và so sánh tài liệu nhanh chóng bằng NotebookLM / Ứng dụng NotebookLM để nghiên cứu thị trường, phân tích đối thủ và hỗ trợ ra quyết định / Tạo</li>
+<li>Gồm: Video 3h 45m giờ học Article 0 bài viết chuyên môn Material 0 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 9 Chương, 28 bài giảng, 3h 45m giờ học</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Tổng Quan Về Khóa Học (2 bài giảng, 1 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Khởi Động Cùng NotebookLM AI (3 bài giảng, 22 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Xây Dựng Trợ Lý AI Cho Công Việc Văn Phòng (5 bài giảng, 48 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Phân Tích Tài Liệu Chuyên Sâu Với AI (2 bài giảng, 20 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Ứng Dụng NotebookLM Trong Học Tập Và Quản Lý (3 bài giảng, 28 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Kỹ Thuật Sử Dụng NotebookLM Chuyên Nghiệp (2 bài giảng, 12 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Ứng Dụng NotebookLM Trong Marketing Và Truyền Thông (9 bài giảng, 1 giờ 25 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>An Toàn Dữ Liệu Khi Ứng Dụng AI (1 bài giảng, 5 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>Tổng Kết (1 bài giảng, 0 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>Khóa Học Trí Tuệ Nhân Tạo Ứng Dụng AI Trong Công Tác Hành Chính Công</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/ung-dung-ai-trong-cong-tac-hanh-chinh-cong (đọc 2026-12-03, tin A)</li>
+<li>Giới thiệu ngắn trên trang: Khóa học trang bị tư duy và kỹ năng ứng dụng AI vào công tác hành chính công một cách an toàn, đúng quy định và hiệu quả.</li>
+<li>Giá: niêm yết 1,500,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 60%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 21/11/26; học viên đăng ký (tự công bố): 366</li>
+<li>Đối tượng (trang ghi): Cán bộ, công chức đang công tác tại UBND xã, phường, thị trấn / Công chức Văn phòng – Thống kê, Tư pháp – Hộ tịch, Địa chính – Xây dựng, Văn hóa – Xã hội, Tài chính – Kế toán / Lãnh đạo cơ quan, đơn vị muốn ứng dụng AI nâng cao hiệu quả điều hành và tham mưu / Cán bộ phụ trách truyền thông, tuyên truyền pháp luật tại cơ sở / Đơn vị hành chính mong muốn </li>
+<li>Học được gì (trang ghi): Hiểu đúng vai trò của AI trong công việc công vụ, biết cách sử dụng công nghệ một cách an toàn, có kiểm soát và phù hợp quy định pháp luật / Biết cách đặt câu lệnh rõ ràng, có cấu trúc để AI xử lý chính xác các nghiệp vụ như soạn thảo văn bản, tổng hợp báo cáo, tra cứu pháp luật, xây dựng nội dung truyền thông / Ứng dụng AI hỗ trợ soạn thảo theo đúng </li>
+<li>Gồm: Video 2h 47m giờ học Article 0 bài viết chuyên môn Material 5 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 9 Chương, 33 bài giảng, 2h 47m giờ học</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Giới thiệu chung về khóa học (3 bài giảng, 3 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Giới thiệu ChatGPT và Thiết lập công cụ phục vụ công việc hành chính (6 bài giảng, 23 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Kỹ năng xây dựng câu lệnh (Prompt) hiệu quả trong công việc hành chính (5 bài giảng, 20 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Phương pháp sử dụng AI hỗ trợ soạn thảo văn bản hành chính (2 bài giảng, 10 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Ứng dụng AI nâng cao hiệu quả truyền thông và tuyên truyền pháp luật (4 bài giảng, 22 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Hướng dẫn xây dựng video tuyên truyền pháp luật hiệu quả (3 bài giảng, 30 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Phương pháp ứng dụng AI trong tra cứu và tổng hợp văn bản pháp luật (6 bài giảng, 37 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Xây dựng hệ thống trợ lý ảo AI theo chức năng từng phòng, ban (3 bài giảng, 18 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>Tổng kết (1 bài giảng, 0 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>Làm Chủ Claude AI: Ứng Dụng Thực Chiến Công Việc Văn Phòng (Udemy)</h3>
+<ul>
+<li>URL: https://www.udemy.com/course/lam-chu-claude-ai-ung-dung-thuc-chien-cong-viec-van-phong/ (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên hiển thị: Bạch Cảnh Kỳ. Cập nhật 11/2026</li>
+<li>Quy mô: 13 chương, 43 bài, 4 giờ 37 phút; 409 học viên, 4,8/5 (62 đánh giá) (tự công bố)</li>
+<li>Giá: trang không hiện</li>
+<li>Đối tượng: nhân viên văn phòng, quản lý, chủ doanh nghiệp, marketing, HR, kế toán, hành chính, người mới. Không cần kinh nghiệm AI hay lập trình</li>
+<li>Công cụ: Claude (Projects, Skills, Cowork, extension Word/Excel, Claude Code), Gmail, Google Drive</li>
+<li>Đầu ra / hỗ trợ: hơn 30 tình huống mẫu; nhóm hỗ trợ Zalo</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Giới thiệu (2 bài, 2 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Claude AI cơ bản: thiết lập và tùy chỉnh (5 bài, 30 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Cơ chế hoạt động của Claude (3 bài, 19 phút): bộ nhớ, token, context window</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Giao tiếp với Claude đúng cách (3 bài, 22 phút): prompt cho kế toán, marketing, nhân sự</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Làm chủ file và dữ liệu (4 bài, 32 phút): bảo vệ dữ liệu, PDF/Excel/Word, phân tích Excel</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Tra cứu và nghiên cứu thị trường (3 bài, 11 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Projects (3 bài, 23 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Claude Skills (5 bài, 48 phút): tạo skill từ A đến Z, SKILL.md</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>Cài đặt và dùng Claude Cowork (6 bài, 32 phút): xử lý 50 file Excel, scheduled tasks</li>
+</ol>
+</li>
+<li>
+<ol start="10">
+<li>Biến Claude thành trợ lý AI cho công việc (5 bài, 31 phút): tích hợp Word/Excel, nhân viên marketing 24/7</li>
+</ol>
+</li>
+<li>
+<ol start="11">
+<li>Claude Code: xây website không cần viết code (17 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="12">
+<li>Tạo video bằng AI với Claude Code (9 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="13">
+<li>Tổng kết</li>
+</ol>
+</li>
+</ul>
+<p>Chương 11-13 chỉ có tên, thời lượng (từ dữ liệu cấu trúc của trang).</p>
+<h3>NotebookLM AI: Ứng Dụng Thực Chiến Cho Doanh Nghiệp (Udemy)</h3>
+<ul>
+<li>URL: https://www.udemy.com/course/notebooklm-ai-ung-dung-thuc-chien-cho-doanh-nghiep/ (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên hiển thị: Bạch Cảnh Kỳ (Founder BCK Academy). Cập nhật 8/2026</li>
+<li>Quy mô: 9 chương, 30 bài, 4 giờ 18 phút; 89 học viên, 5,0/5 (13 đánh giá) (tự công bố)</li>
+<li>Giá: trang không hiện</li>
+<li>Đối tượng: nhân viên văn phòng, quản lý, HCNS, marketing, kinh doanh, kế toán, CSKH, đào tạo, giáo viên, freelancer. Cần tài khoản Google</li>
+<li>Công cụ: NotebookLM, Gemini (notebook, Spark), Antigravity</li>
+<li>Đầu ra: hơn 20 case study; trợ lý AI từ tài liệu nội bộ; chứng chỉ Udemy</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Giới thiệu (2 bài, 2 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Tổng quan NotebookLM và cài đặt cơ bản (3 bài, 22 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>NotebookLM trong công việc văn phòng (5 bài, 48 phút): chính sách nhân sự, phân tích lương thưởng, sổ tay AI theo phòng ban</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Phân tích và tra cứu tài liệu (2 bài, 20 phút): so sánh luật cũ và mới</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Học tập và nghiên cứu (3 bài, 29 phút): thư ký AI cho cuộc họp</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Bí quyết dùng NotebookLM chuyên nghiệp (2 bài, 13 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Bảo mật dữ liệu doanh nghiệp (1 bài, 6 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>NotebookLM thực chiến cho Marketing (11 bài, 1 giờ 57 phút): nghiên cứu thị trường, slide, infographic, Gemini Spark, kết nối Antigravity</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>Tổng kết (1 bài, 1 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>AI &amp; Chuyển đổi số cho Cán bộ Công chức Xã Phường (Udemy)</h3>
+<ul>
+<li>URL: https://www.udemy.com/course/khoa-hoc-ai-chuyen-oi-so-cho-can-bo-cong-chuc-xa-phuong/ (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên hiển thị: Bạch Cảnh Kỳ. Xuất bản 04/11/2026</li>
+<li>Quy mô: 10 chương, 37 bài, 3 giờ 23 phút; 137 học viên, 4,9/5 (12 đánh giá) (tự công bố)</li>
+<li>Giá: trang không hiện</li>
+<li>Đối tượng: cán bộ, công chức xã/phường; lãnh đạo UBND và tổ dân phố; cán bộ truyền thông. Cần biết dùng máy tính cơ bản, có email</li>
+<li>Công cụ: ChatGPT, Google Apps Script/Form, Gemini (Spark), Antigravity</li>
+<li>Đầu ra: công văn, báo cáo, nội dung tuyên truyền, trợ lý ảo theo phòng ban</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Giới thiệu (3 bài, 4 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Tổng quan ChatGPT và cài đặt cơ bản (6 bài, 24 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Kỹ năng viết prompt cơ bản cho cán bộ hành chính (5 bài, 20 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Soạn văn bản hành chính với AI (2 bài, 11 phút): thể thức theo Nghị định 30/2020/NĐ-CP</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Tra cứu và tổng hợp văn bản pháp luật (6 bài, 37 phút): sổ tay pháp lý điện tử, ghi chú họp, slide, infographic</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Truyền thông và tuyên truyền pháp luật (6 bài, 49 phút): kế hoạch 30 chủ đề Facebook, Google Form bằng Apps Script, Gemini Spark</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Video tuyên truyền (2 bài, 14 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Trợ lý ảo cho từng phòng ban (3 bài, 18 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>AI Agent: tự động hóa (2 bài, 24 phút): Antigravity, Gemini làm gia sư tiếng Anh</li>
+</ol>
+</li>
+<li>
+<ol start="10">
+<li>Tổng kết và quà tặng (2 bài, 3 phút)</li>
+</ol>
+</li>
+</ul>
+<h2>Giới hạn</h2>
+<ul>
+<li>Giá Udemy không hiện trong nội dung đọc được; để trống. Giá Gitiho lấy từ report Gitiho cùng ngày.</li>
+<li>Không mở được site riêng bckacademy.vn (không phân giải tên miền). Chưa đọc Facebook, YouTube, TikTok của giảng viên.</li>
+<li>Hồ sơ giảng viên Udemy không đọc được (read-blocked: mọi bậc bị chặn); danh sách khoá Udemy lấy từ trang tìm kiếm.</li>
+</ul>
+<h2>Site mới thấy</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:591px"><colgroup><col style="width:220px"><col style="width:173px"><col style="width:198px"></colgroup>
+<thead>
+<tr>
+<th>URL</th>
+<th>Là gì</th>
+<th>Vì sao đáng chú ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>https://www.udemy.com/courses/search/?q=B%E1%BA%A1ch%20C%E1%BA%A3nh%20K%E1%BB%B3&amp;lang=vi</td>
+<td>tìm kiếm Udemy theo tên</td>
+<td>liệt kê 17 khoá của Bạch Cảnh Kỳ, hồ sơ giảng viên Udemy không đọc được</td>
+</tr>
+<tr>
+<td>https://gitiho.com/teacher/491651-bach-canh-ky</td>
+<td>trang giảng viên Gitiho</td>
+<td>11 khoá, 2.974 học viên</td>
+</tr>
+</tbody>
+</table></div><div class="src">Nguồn: <code>research/vn-ai-course-bach-canh-ky-1of3-2026-12-03.md</code> (bản .md cho agent đọc)</div></main></body></html>

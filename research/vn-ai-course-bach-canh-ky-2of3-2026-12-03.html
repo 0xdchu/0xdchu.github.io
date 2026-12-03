@@ -1,0 +1,513 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bạch Cảnh Kỳ: khoá học AI, nội dung công bố (phần 2/3: AI agent, vibe coding, giáo viên) (2026-12-03)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--bg:#fff;--accent:#1d4ed8;--soft:#f6f7f9;--col-odd:#faf8f5;--col-even:#ffffff;--th-odd:#f1ede6;--th-even:#e8edf5}
+@media (prefers-color-scheme:dark){:root{--fg:#e8e8e8;--muted:#9a9a9a;--line:#333;--bg:#121212;--accent:#7aa2ff;--soft:#1c1c1c;--col-odd:#1a1917;--col-even:#121212;--th-odd:#24221f;--th-even:#1c2026}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:24px 18px 80px}
+a{color:var(--accent)}
+h1{font-size:1.7rem;line-height:1.3;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:1.8em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4em 0 .4em}
+p,li{max-width:75ch}
+code{font:.88em "JetBrains Mono",ui-monospace,monospace;background:var(--soft);padding:.1em .35em;border-radius:4px}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow:auto}
+pre code{background:none;padding:0}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block;margin:1em 0;background:#fff}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+th:last-child,td:last-child{border-right:none}
+td:nth-child(odd){background:var(--col-odd)}
+td:nth-child(even){background:var(--col-even)}
+th{position:sticky;top:0;font-weight:600}
+th:nth-child(odd){background:var(--th-odd)}
+th:nth-child(even){background:var(--th-even)}
+tr:last-child td{border-bottom:none}
+blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--accent);background:var(--soft)}
+.top{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.src{font-size:.85rem;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+.list li{margin:.35em 0}
+.date{color:var(--muted);font-size:.85rem;margin-left:.4em}
+.group{margin-top:1.6em}
+</style></head><body><main><div class="top"><a href="../index.html">← Tất cả báo cáo</a></div><h1>Bạch Cảnh Kỳ: khoá học AI, nội dung công bố (phần 2/3: AI agent, vibe coding, giáo viên) (2026-12-03)</h1>
+<ul>
+<li>Phạm vi: các khoá AI của Bạch Cảnh Kỳ (Founder và CEO BCK Academy) trên Gitiho và Udemy. Ngày đọc: 2026-12-03. Nguồn chính: https://gitiho.com/teacher/491651-bach-canh-ky (11 khoá, 2.974 học viên, 4,6/5 từ 56 đánh giá), tìm kiếm Udemy theo tên, trang từng khoá; chương Gitiho lấy từ report Gitiho cùng ngày.</li>
+<li>Giới thiệu (trang Gitiho): tư vấn và đào tạo AI và marketing cho doanh nghiệp, hơn 10 năm; tự công bố đã dạy trực tiếp hơn 18.000 học viên.</li>
+<li>Cách chia: 1/3 Claude, NotebookLM, hành chính công (6 khoá); 2/3 AI agent, vibe coding, giáo viên (6 khoá); 3/3 video AI, AI marketing, automation (6 khoá).</li>
+</ul>
+<div class="tw"><table style="table-layout:fixed;min-width:264px"><colgroup><col style="width:90px"><col style="width:174px"></colgroup>
+<thead>
+<tr>
+<th>Nhãn</th>
+<th>Nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>đọc trực tiếp trang bán/trang khoá (Gitiho, Unica, Udemy)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>bên thứ ba / trang bán lại / bài tổng hợp</td>
+</tr>
+<tr>
+<td>C</td>
+<td>chỉ có tên</td>
+</tr>
+</tbody>
+</table></div>
+<p>Số học viên, đánh giá là số nền tảng tự hiển thị ("tự công bố"). Udemy không hiện giá ở nội dung đọc được: ô giá để trống.</p>
+<ul>
+<li>Đơn vị này có tổng 18 khoá AI công khai (8 Gitiho + 10 Udemy, nhiều khoá trùng chủ đề giữa hai sàn).</li>
+<li>Đã loại (không phải AI): Gitiho: TikTok Ads Foundation, TikTok Shop cơ bản, chọn sản phẩm khi kinh doanh; Udemy: xây kênh TikTok, Affiliate TikTok, livestream, Shopee Master, chọn sản phẩm, TikTok Marketing, TikTok Shop.</li>
+<li>Report này gồm các khoá: AI Agent với Antigravity (Gitiho), Vibe Coding For Beginners (Gitiho), AI trong giảng dạy cho giáo viên (Gitiho), Xây dựng hệ thống AI Agent với Antigravity (Udemy), Vibe Coding cơ bản (Udemy), AI dành cho giáo viên (Udemy).</li>
+</ul>
+<h2>Bảng tổng quan</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:888px"><colgroup><col style="width:182px"><col style="width:170px"><col style="width:135px"><col style="width:91px"><col style="width:220px"><col style="width:90px"></colgroup>
+<thead>
+<tr>
+<th>Tên</th>
+<th>Hình thức / độ dài</th>
+<th>Giá niêm yết -&gt; bán (VND)</th>
+<th>Đối tượng</th>
+<th>Nguồn</th>
+<th>Tin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ứng dụng AI Agent với Antigravity (Gitiho)</td>
+<td>7 chương, 29 bài, 3h30</td>
+<td>748.500 -&gt; 599.000</td>
+<td>doanh nghiệp</td>
+<td>https://gitiho.com/khoa-hoc/ung-dung-ai-agent-voi-antigravity-tu-dong-hoa-cong-viec-va-quy-trinh-doanh-nghiep</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Vibe Coding For Beginners (Gitiho)</td>
+<td>8 chương, 25 bài, 2h42</td>
+<td>999.000 -&gt; 599.000</td>
+<td>người mới</td>
+<td>https://gitiho.com/khoa-hoc/vibe-coding-for-beginners-tu-zero-den-app-thuc-chien-voi-ai</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Ứng dụng AI trong giảng dạy cho giáo viên (Gitiho)</td>
+<td>10 chương, 32 bài, 3h38</td>
+<td>999.000 -&gt; 599.000</td>
+<td>giáo viên</td>
+<td>https://gitiho.com/khoa-hoc/khoa-hoc-ung-dung-ai-trong-giang-day-danh-cho-giao-vien</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Hệ Thống AI Agent cho Doanh Nghiệp với Antigravity (Udemy)</td>
+<td>8 chương, 32 bài, 4h01</td>
+<td>không hiện</td>
+<td>doanh nghiệp</td>
+<td>https://www.udemy.com/course/xay-dung-he-thong-ai-agent-cho-doanh-nghiep-voi-antigravity/</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Vibe Coding Cơ Bản (Udemy)</td>
+<td>8 chương, 26 bài, 2h59</td>
+<td>không hiện</td>
+<td>người mới</td>
+<td>https://www.udemy.com/course/khoa-hoc-vibe-coding-co-ban-cho-nguoi-moi-bat-au/</td>
+<td>A</td>
+</tr>
+<tr>
+<td>AI Dành Cho Giáo Viên (Udemy)</td>
+<td>13 chương, 40 bài, 5h27</td>
+<td>không hiện</td>
+<td>giáo viên</td>
+<td>https://www.udemy.com/course/khoa-hoc-ai-danh-cho-giao-vien-ung-dung-ai-trong-giang-day/</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Khoá chi tiết</h2>
+<h3>Ứng dụng AI Agent với Antigravity: Tự động hóa công việc và quy trình doanh nghiệp</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/ung-dung-ai-agent-voi-antigravity-tu-dong-hoa-cong-viec-va-quy-trinh-doanh-nghiep (đọc 2026-12-03, tin A)</li>
+<li>Giá: niêm yết 748,500đ -&gt; bán 599,000đ (trang ghi tiết kiệm 19%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 20/11/26; học viên đăng ký (tự công bố): 72</li>
+<li>Đối tượng (trang ghi): Nhân viên văn phòng muốn tự động hóa công việc, tiết kiệm thời gian với AI Agent / Chủ doanh nghiệp, nhà quản lý muốn tối ưu quy trình và nâng cao năng suất bằng AI / Nhân viên marketing, kinh doanh muốn dùng AI nghiên cứu thị trường và tìm kiếm khách hàng / Người mới, không biết lập trình muốn tự xây dựng AI Agent, ứng dụng và website / Nhân viên văn p</li>
+<li>Học được gì (trang ghi): Sử dụng thành thạo Antigravity để thiết lập, cá nhân hóa và vận hành AI Agent / Xây dựng hệ thống AI Agent với Knowledge, Workflow, Skill và Rule / Tự động hóa công việc văn phòng như xử lý tài liệu, tổng hợp báo cáo và nghiên cứu thông tin / Ứng dụng AI Agent trong doanh nghiệp để hỗ trợ marketing, kinh doanh / Kết nối Antigravity với NotebookLM để k</li>
+<li>Gồm: Video 3h 30m giờ học Article 0 bài viết chuyên môn Material 0 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 7 Chương, 29 bài giảng, 3h 30m giờ học</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Bắt đầu hành trình học AI Agent (3 bài giảng, 2 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Làm quen và thiết lập Antigravity (6 bài giảng, 40 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Những kiến thức cần biết để làm việc hiệu quả với AI Agent (7 bài giảng, 52 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Thực hành ứng dụng AI Agent vào công việc hằng ngày (4 bài giảng, 42 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Ứng dụng AI Agent trong marketing, kinh doanh và quản lý tri thức (4 bài giảng, 41 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Tự xây dựng ứng dụng và website bằng Vibe Coding (4 bài giảng, 30 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Hoàn thành khóa học (1 bài giảng, 0 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>Vibe Coding For Beginners: Từ Zero Đến App Thực Chiến Với AI</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/vibe-coding-for-beginners-tu-zero-den-app-thuc-chien-voi-ai (đọc 2026-12-03, tin A)</li>
+<li>Giá: niêm yết 999,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 40%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 19/03/26; học viên đăng ký (tự công bố): 181</li>
+<li>Đối tượng (trang ghi): Không cần biết lập trình — chỉ cần có máy tính và kết nối internet / Ai có ý tưởng muốn biến thành ứng dụng thực tế / Marketer, designer, chủ doanh nghiệp muốn tự làm sản phẩm số / Người muốn học AI ứng dụng thực tế, không lý thuyết / Người đã thử học code nhưng bỏ cuộc vì quá khó và tốn thời gian / Freelancer, content creator muốn tạo tool AI riêng phụ</li>
+<li>Học được gì (trang ghi): Tự build ứng dụng AI hoàn chỉnh mà không cần viết code / Viết PRD chuẩn để AI hiểu đúng ý và tự động lập trình / Deploy app lên internet miễn phí, chạy được ngay / Tạo ứng dụng phục vụ công việc thực tế: soạn văn bản, tạo ảnh, thumbnail tự động / Ra khỏi khóa học với ít nhất 1 sản phẩm thực chiến của chính mình / Thiết kế giao diện ứng dụng chuyên ngh</li>
+<li>Gồm: Video 2h 42m giờ học Article 0 bài viết chuyên môn Material 2 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 8 Chương, 25 bài giảng, 2h 42m giờ học</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Giới thiệu (3 bài giảng, 2 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Mindset &amp; Khái Niệm Cốt Lõi Của Vibe Coding (2 bài giảng, 6 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>No-Code → Vibe Coding: Lộ Trình Tư Duy Lập Trình Với AI (4 bài giảng, 23 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Vibe Coding Mastery: Prompt Engineering Từ UX/UI Design Đến Production-Ready Cod (5 bài giảng, 48 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Final Project: Tự Build Ứng Dụng AI Giải Quyết Bài Toán Công Việc Thực Tế (3 bài giảng, 23 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Xây Dựng Website Đầu Tiên Không Cần Viết Code (2 bài giảng, 17 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Hướng Dẫn Vibe Coding: Tạo Ứng Dụng AI Trên Google Flow (4 bài giảng, 39 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Tổng kết &amp; Quà Tặng (2 bài giảng, 0 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>Khóa học ứng dụng AI trong giảng dạy dành cho giáo viên</h3>
+<ul>
+<li>URL: https://gitiho.com/khoa-hoc/khoa-hoc-ung-dung-ai-trong-giang-day-danh-cho-giao-vien (đọc 2026-12-03, tin A)</li>
+<li>Giới thiệu ngắn trên trang: Khóa Học AI Dành Cho Giáo Viên, Ứng Dụng AI Trong Giảng Dạy, Chuyển đổi số, AI trong giáo dục, AI hỗ trợ giảng dạy</li>
+<li>Giá: niêm yết 999,000đ -&gt; bán 599,000đ (trang ghi tiết kiệm 40%) (số hiển thị ngày đọc, có đếm ngược ưu đãi)</li>
+<li>Cập nhật: 25/09/26; học viên đăng ký (tự công bố): 226</li>
+<li>Đối tượng (trang ghi): Giáo viên mầm non, tiểu học, THCS, THPT: Muốn tạo giáo án, slide, trò chơi học tập sinh động, giúp học sinh hứng thú hơn / Giảng viên đại học, trung tâm đào tạo: Cần ứng dụng AI để nâng cao hiệu quả giảng dạy và quản lý lớp học / Cán bộ quản lý giáo dục: Muốn cập nhật xu hướng chuyển đổi số và đưa AI vào công tác quản lý, đánh giá / Người làm trong lĩnh</li>
+<li>Học được gì (trang ghi): Thành thạo 9 kỹ năng ứng dụng AI trong giảng dạy, từ soạn giáo án, làm slide, tạo đề kiểm tra, đến thiết kế trò chơi và học liệu số / Trọn bộ 50+ Prompt AI chuyên biệt cho giáo viên (áp dụng ngay cho mầm non, tiểu học, THCS, THPT). Bộ template giáo án, slide, quiz, poster, trò chơi học tập được thiết kế sẵn, chỉ cần tải về và áp dụng ngay / Danh sách </li>
+<li>Gồm: Video 3h 38m giờ học Article 0 bài viết chuyên môn Material 1 tài liệu đính kèm Exam questions 0 đề thi ghi nhớ kiến thức</li>
+<li>Quy mô: 10 Chương, 32 bài giảng, 3h 38m giờ học</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Giới thiệu chung về khóa học (4 bài giảng, 7 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Tổng quan về AI trong giáo dục (3 bài giảng, 13 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Kỹ thuật viết câu lệnh (Prompt) đúng cách (4 bài giảng, 25 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Sử dụng AI tạo hình ảnh minh họa bài giảng (3 bài giảng, 24 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Ứng dụng AI để tạo bài hát và hội thoại (3 bài giảng, 25 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Ứng dụng AI trong thiết kế video minh họa học tập (3 bài giảng, 31 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Tạo game học tập bằng AI (3 bài giảng, 23 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Ứng dụng AI trong thiết kế nội dung giảng dạy (2 bài giảng, 19 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>Ứng dụng AI làm video minh họa bài giảng (5 bài giảng, 46 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="10">
+<li>Tổng kết và Quà tặng đặc biệt (2 bài giảng, 0 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>Xây Dựng Hệ Thống AI Agent Cho Doanh Nghiệp Với Antigravity (Udemy)</h3>
+<ul>
+<li>URL: https://www.udemy.com/course/xay-dung-he-thong-ai-agent-cho-doanh-nghiep-voi-antigravity/ (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên hiển thị: Bạch Cảnh Kỳ. Cập nhật 11/2026</li>
+<li>Quy mô: 8 chương, 32 bài, 4 giờ 1 phút; 95 học viên, 4,9/5 (17 đánh giá) (tự công bố)</li>
+<li>Giá: trang không hiện</li>
+<li>Đối tượng: chủ doanh nghiệp, CEO, quản lý; nhân sự marketing, sales, HR, vận hành; người dùng ChatGPT/Gemini/Claude muốn chuyển sang AI agent. Không cần biết lập trình</li>
+<li>Công cụ: Google Antigravity (2.0, CLI, IDE, SDK), NotebookLM, Node.js, Git, GitHub, Vercel</li>
+<li>Đầu ra: agent theo Knowledge, Workflow, Skill, Rule; chứng chỉ Udemy</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Giới thiệu (3 bài, 3 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Làm chủ Antigravity cơ bản (6 bài, 40 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Cơ chế hoạt động của AI (7 bài, 52 phút): chi phí, bảo mật, Knowledge và Workflow, Skills, Rules</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Ứng dụng thực chiến (4 bài, 43 phút): dọn kho file, cập nhật thị trường và đối thủ, trợ lý văn bản pháp luật, viết sách</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>AI Agent trong marketing, kinh doanh và quản trị tri thức (4 bài, 52 phút): tìm lead, nghiên cứu khách hàng, kết nối NotebookLM</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>AI Agent cho HR (3 bài, 21 phút): trích xuất 50 CV, chấm điểm, email phỏng vấn</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Vibe coding với Antigravity (4 bài, 30 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Tổng kết (1 bài, 1 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>Khóa Học Vibe Coding Cơ Bản Cho Người Mới Bắt Đầu (Udemy)</h3>
+<ul>
+<li>URL: https://www.udemy.com/course/khoa-hoc-vibe-coding-co-ban-cho-nguoi-moi-bat-au/ (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên hiển thị: Bạch Cảnh Kỳ. Cập nhật 6/2026</li>
+<li>Quy mô: 8 chương, 26 bài, 2 giờ 59 phút; 282 học viên, 4,9/5 (24 đánh giá) (tự công bố)</li>
+<li>Giá: trang không hiện</li>
+<li>Đối tượng: nhân viên văn phòng, chủ doanh nghiệp nhỏ, freelancer, marketing/content, giáo viên. Không cần biết lập trình</li>
+<li>Công cụ: Google AI Studio, Google Stitch, Antigravity, Claude Code, Google Flow, Vercel, Node.js, Git, GitHub</li>
+<li>Đầu ra: app tối ưu ảnh sản phẩm, app thumbnail YouTube, app soạn văn bản, website đầu tiên, app làm video AI; chứng chỉ Udemy</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Giới thiệu (3 bài, 3 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Khái niệm vibe coding (2 bài, 7 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Từ no-code đến vibe coding (4 bài, 23 phút): PRD</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Kỹ năng prompting vibe code (5 bài, 48 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Dự án ứng dụng phục vụ công việc (4 bài, 39 phút): publish Vercel, API key, Antigravity</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Website đầu tiên không cần code (2 bài, 17 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Ứng dụng AI trên Google Flow (4 bài, 40 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Tổng kết và quà tặng (2 bài, 3 phút)</li>
+</ol>
+</li>
+</ul>
+<h3>Khóa Học AI Dành Cho Giáo Viên - Ứng Dụng AI Trong Giảng Dạy (Udemy)</h3>
+<ul>
+<li>URL: https://www.udemy.com/course/khoa-hoc-ai-danh-cho-giao-vien-ung-dung-ai-trong-giang-day/ (đọc 2026-12-03, tin A)</li>
+<li>Giảng viên hiển thị: Bạch Cảnh Kỳ. Cập nhật 9/2026</li>
+<li>Quy mô: 13 chương, 40 bài, 5 giờ 27 phút; 1.153 học viên, 4,7/5 (67 đánh giá), nhãn Highest Rated (tự công bố)</li>
+<li>Giá: trang không hiện</li>
+<li>Đối tượng: giáo viên mọi cấp, chuyên gia đào tạo/e-learning, quản lý giáo dục. Cần tin học cơ bản</li>
+<li>Công cụ: ChatGPT, Gemini, Google AI Studio, Suno, Canva, Gamma AI, NotebookLM</li>
+<li>Đầu ra: giáo án, slide, đề kiểm tra, ảnh, video, game học tập, app; chứng chỉ Udemy</li>
+</ul>
+<p>Module (chương) như trang ghi:</p>
+<ul>
+<li>
+<ol>
+<li>Giới thiệu chung (4 bài, 9 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Tổng quan AI trong giáo dục (3 bài, 14 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Kỹ thuật viết prompt (4 bài, 25 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>AI tạo hình ảnh minh họa bài giảng (3 bài, 25 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>AI tạo bài hát và hội thoại (3 bài, 26 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>AI tạo video minh họa học tập (5 bài, 1 giờ 1 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>AI tạo game học tập (5 bài, 40 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Thiết kế nội dung giảng dạy với AI (2 bài, 20 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>AI làm video minh họa bài giảng (4 bài, 49 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="10">
+<li>Tạo app ứng dụng trong giảng dạy (2 bài, 24 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="11">
+<li>NotebookLM trong quản lý và đào tạo tại trường học (17 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="12">
+<li>AI Agent: tối ưu hiệu suất (15 phút)</li>
+</ol>
+</li>
+<li>
+<ol start="13">
+<li>Tổng kết và quà tặng (2 phút)</li>
+</ol>
+</li>
+</ul>
+<p>Chương 11-13 chỉ có tên và thời lượng.</p>
+<h2>Giới hạn</h2>
+<ul>
+<li>Giá Udemy không hiện trong nội dung đọc được; để trống. Giá Gitiho lấy từ report Gitiho cùng ngày.</li>
+<li>Không mở được site riêng bckacademy.vn (không phân giải tên miền). Chưa đọc Facebook, YouTube, TikTok của giảng viên.</li>
+<li>Hồ sơ giảng viên Udemy không đọc được (read-blocked: mọi bậc bị chặn); danh sách khoá Udemy lấy từ trang tìm kiếm.</li>
+</ul>
+<h2>Site mới thấy</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:591px"><colgroup><col style="width:220px"><col style="width:173px"><col style="width:198px"></colgroup>
+<thead>
+<tr>
+<th>URL</th>
+<th>Là gì</th>
+<th>Vì sao đáng chú ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>https://www.udemy.com/courses/search/?q=B%E1%BA%A1ch%20C%E1%BA%A3nh%20K%E1%BB%B3&amp;lang=vi</td>
+<td>tìm kiếm Udemy theo tên</td>
+<td>liệt kê 17 khoá của Bạch Cảnh Kỳ, hồ sơ giảng viên Udemy không đọc được</td>
+</tr>
+<tr>
+<td>https://gitiho.com/teacher/491651-bach-canh-ky</td>
+<td>trang giảng viên Gitiho</td>
+<td>11 khoá, 2.974 học viên</td>
+</tr>
+</tbody>
+</table></div><div class="src">Nguồn: <code>research/vn-ai-course-bach-canh-ky-2of3-2026-12-03.md</code> (bản .md cho agent đọc)</div></main></body></html>

@@ -1,0 +1,789 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Unica: khoá học AI, nội dung công bố (phần 2/3: AI marketing, content, video, ảnh/thiết kế, bán hàng, kiếm tiền, AI Business) (2026-12-03)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--bg:#fff;--accent:#1d4ed8;--soft:#f6f7f9;--col-odd:#faf8f5;--col-even:#ffffff;--th-odd:#f1ede6;--th-even:#e8edf5}
+@media (prefers-color-scheme:dark){:root{--fg:#e8e8e8;--muted:#9a9a9a;--line:#333;--bg:#121212;--accent:#7aa2ff;--soft:#1c1c1c;--col-odd:#1a1917;--col-even:#121212;--th-odd:#24221f;--th-even:#1c2026}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:24px 18px 80px}
+a{color:var(--accent)}
+h1{font-size:1.7rem;line-height:1.3;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:1.8em 0 .6em;padding-top:.4em;border-top:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4em 0 .4em}
+p,li{max-width:75ch}
+code{font:.88em "JetBrains Mono",ui-monospace,monospace;background:var(--soft);padding:.1em .35em;border-radius:4px}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow:auto}
+pre code{background:none;padding:0}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block;margin:1em 0;background:#fff}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+th:last-child,td:last-child{border-right:none}
+td:nth-child(odd){background:var(--col-odd)}
+td:nth-child(even){background:var(--col-even)}
+th{position:sticky;top:0;font-weight:600}
+th:nth-child(odd){background:var(--th-odd)}
+th:nth-child(even){background:var(--th-even)}
+tr:last-child td{border-bottom:none}
+blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid var(--accent);background:var(--soft)}
+.top{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.src{font-size:.85rem;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+.list li{margin:.35em 0}
+.date{color:var(--muted);font-size:.85rem;margin-left:.4em}
+.group{margin-top:1.6em}
+</style></head><body><main><div class="top"><a href="../index.html">← Tất cả báo cáo</a></div><h1>Unica: khoá học AI, nội dung công bố (phần 2/3: AI marketing, content, video, ảnh/thiết kế, bán hàng, kiếm tiền, AI Business) (2026-12-03)</h1>
+<p>Phạm vi: nội dung công bố trên unica.vn (chợ khoá học online của Công ty CP đào tạo trực tuyến Unica, Hà Nội, https://unica.vn). Ngày đọc: 2026-12-03. Chia 3 phần theo chủ đề: 1/3 ChatGPT, prompt, văn phòng, giáo dục; 2/3 (file này) marketing, content, video AI, ảnh/thiết kế, bán hàng, kiếm tiền, workshop AI Business; 3/3 agent, n8n, vibe coding, lập trình, data, automation, Claude.</p>
+<p>Nguồn chính: trang khoá <code>https://unica.vn/&lt;slug&gt;</code> (nội dung SSR, đọc bằng curl) và API công khai của chính trang tìm kiếm <code>https://api.unica.vn/v1/courses/search?key=...</code> (giá, học viên, đánh giá). Trang danh mục <code>https://unica.vn/course/ai</code> chỉ báo "Không thể tải danh mục khóa học" (đã thử curl và scroll-read), nên số khoá lấy từ tìm kiếm.</p>
+<div class="tw"><table style="table-layout:fixed;min-width:244px"><colgroup><col style="width:90px"><col style="width:154px"></colgroup>
+<thead>
+<tr>
+<th>Nhãn</th>
+<th>Nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>đọc trực tiếp trang/API của unica.vn</td>
+</tr>
+<tr>
+<td>B</td>
+<td>bên thứ ba</td>
+</tr>
+<tr>
+<td>C</td>
+<td>chỉ có tên</td>
+</tr>
+</tbody>
+</table></div>
+<p>Số học viên, đánh giá là số tự công bố, chưa kiểm chứng.</p>
+<p>Số khoá AI (có nguồn): tìm "AI" trên unica.vn trả 636 kết quả thô, gồm cả khoá không liên quan (ví dụ "Bạn Là Ai", "bất kỳ ai"); nguồn: https://api.unica.vn/v1/courses/search?key=AI, đọc 2026-12-03. Gộp 24 từ khoá tìm kiếm (AI, ChatGPT, Gemini, Veo, Suno, Midjourney, Canva AI, n8n, agent, vibe coding, ...) được 633 khoá khác nhau; trong đó 86 khoá có thuật ngữ AI ở tên hoặc mô tả (con số này có thể thiếu khoá không chứa từ khoá tìm). Trong 86 khoá đó, nhóm phần 2 đếm tay theo tên khoảng 40 khoá (gồm cả sách/ebook đi kèm). Độ tin: A cho số tìm kiếm, ước lượng cho phần chia nhóm.</p>
+<p>Unica có tổng khoảng 86 khoá AI công khai (theo cách đếm trên); report này gồm 24 khoá + 1 workshop AI Business.</p>
+<p>Cách chọn: trong nhóm phần 2, ưu tiên số học viên cao, rồi độ mới (2025-2026), rồi gồm đủ chủ đề (video, ảnh/thiết kế, nhạc, SEO, bán hàng, BĐS, kiếm tiền). Bỏ các sách/ebook, khoá đã thuộc phần 1 và 3. Hai khoá ChatGPT có chữ "kiếm tiền" (mục 20, 21) lấy vào phần này theo tên; có thể trùng phần 1.</p>
+<p>Đã loại: các khoá giao tiếp/bán hàng không có AI (ví dụ "25 chiêu thức phát triển kỹ năng giao tiếp...", "Digital Sales - Bán hàng cho bất kỳ ai", "Biên Kịch Bạn Là Ai") vì chỉ khớp chữ "ai" tiếng Việt.</p>
+<h2>Tổng quan</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:978px"><colgroup><col style="width:52px"><col style="width:189px"><col style="width:175px"><col style="width:164px"><col style="width:90px"><col style="width:218px"><col style="width:90px"></colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Khoá</th>
+<th>Hình thức/độ dài</th>
+<th>Giá niêm yết -&gt; giá bán</th>
+<th>Học viên</th>
+<th>Nguồn</th>
+<th>Tin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tạo Video Triệu View Với Capcut &amp; AI</td>
+<td>5.4 giờ, 117 bài, online tự học</td>
+<td>868.000đ -&gt; 268.000đ</td>
+<td>2228 học viên</td>
+<td>https://unica.vn/tao-video-trieu-view-voi-capcut-va-ai</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Khóa Học Youtube AI - Thu nhập 1000$ mỗi tháng</td>
+<td>1.9 giờ, 13 bài, online tự học</td>
+<td>268.000đ -&gt; 198.000đ</td>
+<td>1615 học viên</td>
+<td>https://unica.vn/youtube-ai</td>
+<td>A (chỉ API)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Khóa Học Chuyên Sâu Canva AI</td>
+<td>10.4 giờ, 55 bài, online tự học</td>
+<td>9.800.000đ -&gt; 4.900.000đ</td>
+<td>838 học viên</td>
+<td>https://unica.vn/khoa-hoc-chuyen-sau-canva-ai</td>
+<td>A</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Thiết kế và Sáng tạo hình ảnh bằng Canva và AI</td>
+<td>5.4 giờ, 26 bài, online tự học</td>
+<td>999.000đ -&gt; 599.000đ</td>
+<td>775 học viên</td>
+<td>https://unica.vn/thiet-ke-va-sang-tao-hinh-anh-bang-ai</td>
+<td>A</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Kịch Bản Video AI - Biến ý tưởng thành video triệu views</td>
+<td>2.7 giờ, 53 bài, online tự học</td>
+<td>368.000đ -&gt; 268.000đ</td>
+<td>531 học viên</td>
+<td>https://unica.vn/kich-ban-video-ai-bien-y-tuong-thanh-video-trieu-views</td>
+<td>A</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Cầm tay chỉ việc làm Video AI</td>
+<td>1.9 giờ, 10 bài, online tự học</td>
+<td>999.000đ -&gt; 599.000đ</td>
+<td>477 học viên</td>
+<td>https://unica.vn/cam-tay-chi-viec-lam-video-ai</td>
+<td>A</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Làm chủ quay dựng Video điện thoại &amp; Viết kịch bản AI từ A-Z</td>
+<td>1.9 giờ, 21 bài, online tự học</td>
+<td>790.000đ -&gt; 299.000đ</td>
+<td>396 học viên</td>
+<td>https://unica.vn/hoc-quay-dung-video-lam-kich-ban-tu-chatgpt-tren-dien-thoai</td>
+<td>A</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Quy trình tạo video bán bất động sản hàng loạt với AI</td>
+<td>1.7 giờ, 16 bài, online tự học</td>
+<td>1.999.000đ -&gt; 299.000đ</td>
+<td>331 học viên</td>
+<td>https://unica.vn/quy-trinh-tao-video-ban-bat-dong-san-hang-loat-voi-ai</td>
+<td>A</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Video AI Triệu View Chuyên Sâu</td>
+<td>2.3 giờ, 18 bài, online tự học</td>
+<td>990.000đ -&gt; 299.000đ</td>
+<td>288 học viên</td>
+<td>https://unica.vn/video-ai-trieu-view-chuyen-sau</td>
+<td>A</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Ứng Dụng AI Tạo Video Bán Bất Động Sản</td>
+<td>2.6 giờ, 17 bài, online tự học</td>
+<td>1.500.000đ -&gt; 599.000đ</td>
+<td>285 học viên</td>
+<td>https://unica.vn/ung-dung-ai-tao-video-ban-bat-dong-san</td>
+<td>A</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Tuyệt Đỉnh Thiết Kế Video Bằng AI</td>
+<td>19.6 giờ, 88 bài, online tự học</td>
+<td>1.899.000đ -&gt; 599.000đ</td>
+<td>172 học viên</td>
+<td>https://unica.vn/tuyet-dinh-san-xuat-video-ai</td>
+<td>A</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Thiết kế Nội thất với AI ChatGPT2025</td>
+<td>5.9 giờ, 25 bài, online tự học</td>
+<td>1.390.000đ -&gt; 599.000đ</td>
+<td>150 học viên</td>
+<td>https://unica.vn/thiet-ke-noi-that-voi-AI-chatgpt-2025</td>
+<td>A</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Làm MV Ca Nhạc Bằng VEO 3.1</td>
+<td>4.1 giờ, 11 bài, online tự học</td>
+<td>1.200.000đ -&gt; 499.000đ</td>
+<td>146 học viên</td>
+<td>https://unica.vn/lam-mv-ca-nhac-bang-veo-3-1</td>
+<td>A</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Làm Film Ngắn Bằng VEO 3.1 từ A - Z</td>
+<td>2.8 giờ, 7 bài, online tự học</td>
+<td>1.500.000đ -&gt; 599.000đ</td>
+<td>144 học viên</td>
+<td>https://unica.vn/lam-film-ngan-bang-veo-3-1-tu-a-z</td>
+<td>A</td>
+</tr>
+<tr>
+<td>15</td>
+<td>SEO TOP Google với công nghệ AI</td>
+<td>4.8 giờ, 21 bài, online tự học</td>
+<td>2.900.000đ -&gt; 979.000đ</td>
+<td>143 học viên</td>
+<td>https://unica.vn/seo-top-google-voi-cong-nghe-ai</td>
+<td>A</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Làm Video AI bán hàng TỰ ĐỘNG trên TikTok, Facebook, Youtube</td>
+<td>2 giờ, 18 bài, online tự học</td>
+<td>990.000đ -&gt; 499.000đ</td>
+<td>131 học viên</td>
+<td>https://unica.vn/ban-hang-thuc-chien-bang-video-viral-ra-don-ngay</td>
+<td>A</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Midjourney Mastery - Làm Chủ Siêu AI Vẽ Tranh</td>
+<td>3.3 giờ, 28 bài, online tự học</td>
+<td>1.990.000đ -&gt; 999.000đ</td>
+<td>127 học viên</td>
+<td>https://unica.vn/khoa-hoc-midjourney-mastery-full</td>
+<td>A</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Làm Affiliate Tiktok Bằng VEO 3.1 &amp; SORA 2</td>
+<td>4.1 giờ, 18 bài, online tự học</td>
+<td>1.800.000đ -&gt; 599.000đ</td>
+<td>127 học viên</td>
+<td>https://unica.vn/lam-affiliate-tiktok-bang-veo-3-1-sora-2</td>
+<td>A</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Kiếm tiền youtube bằng tạo bài hát với Suno AI</td>
+<td>2 giờ, 32 bài, online tự học</td>
+<td>99.000đ -&gt; 99.000đ</td>
+<td>123 học viên</td>
+<td>https://unica.vn/kiem-tien-youtube-bang-tao-bai-hat-voi-suno-ai</td>
+<td>A</td>
+</tr>
+<tr>
+<td>20</td>
+<td>ChatGPT Thực Chiến: Biến AI Thành Cỗ Máy In Tiền</td>
+<td>3.4 giờ, 30 bài, online tự học</td>
+<td>999.000đ -&gt; 499.000đ</td>
+<td>152 học viên</td>
+<td>https://unica.vn/chatgpt-thuc-chien-bien-ai-thanh-co-may-in-tien</td>
+<td>A</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Khóa học ChatGPT: 12 cách kiếm tiền và x10 năng suất công việc</td>
+<td>2.7 giờ, 42 bài, online tự học</td>
+<td>1.200.000đ -&gt; 699.000đ</td>
+<td>109 học viên</td>
+<td>https://unica.vn/khoa-hoc-chatgpt-12-cach-kiem-tien-va-x10-nang-suat-cong-viec</td>
+<td>A</td>
+</tr>
+<tr>
+<td>22</td>
+<td>SUNO AI - Biến Ý Tưởng Thành Âm Nhạc</td>
+<td>1.1 giờ, 18 bài, online tự học</td>
+<td>990.000đ -&gt; 299.000đ</td>
+<td>107 học viên</td>
+<td>https://unica.vn/suno-ai-bien-y-tuong-thanh-am-nhac</td>
+<td>A</td>
+</tr>
+<tr>
+<td>23</td>
+<td>ChatGPT Marketing Mastery: Tạo nội dung đa kênh chưa bao giờ dễ đến thế</td>
+<td>4.8 giờ, 23 bài, online tự học</td>
+<td>2.000.000đ -&gt; 1.199.000đ</td>
+<td>98 học viên</td>
+<td>https://unica.vn/chatgpt-marketing-mastery-tao-noi-dung-da-kenh-chua-bao-gio-de-den-the</td>
+<td>A</td>
+</tr>
+<tr>
+<td>24</td>
+<td>AI Shopee - Vận Hành Sàn 1 Người</td>
+<td>6.1 giờ, 50 bài, online tự học</td>
+<td>999.000đ -&gt; 699.000đ</td>
+<td>20 học viên</td>
+<td>https://unica.vn/ai-shopee-van-hanh-san-1-nguoi</td>
+<td>A</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đối tượng: trang khoá Unica không có mục đối tượng riêng; phần "Bạn sẽ học được gì" của từng khoá nằm trong mục chi tiết. Hình thức chung: video bài giảng online, truy cập trọn đời, chứng nhận hoàn thành, hoàn tiền trong 7 ngày (theo khối thông tin bên phải trang khoá, đọc từ trang 4251, 2026-12-03).</p>
+<h2>Chi tiết từng khoá</h2>
+<h3>1. Tạo Video Triệu View Với Capcut &amp; AI</h3>
+<ul>
+<li>Link: https://unica.vn/tao-video-trieu-view-voi-capcut-va-ai</li>
+<li>Giảng viên: Sam Nguyễn</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 868.000đ -&gt; 268.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 2228; đánh giá: 4.6 (434 lượt); đăng: 2026-03-10</li>
+<li>Thời lượng: 5.4 giờ; số bài (API): 117</li>
+<li>Mô tả (trang): Làm chủ công cụ Capcut giúp bạn đi nhanh hơn, xa hơn và hiệu quả hơn trong hành trình làm video thời đại AI</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Nắm vững tư duy làm video, quy trình dựng video chuyên nghiệp nhưng cực kỳ đơn giản | Thành thạo các tính năng AI mạnh mẽ trong CapCut để dựng video nhanh hơn nhiều lần so với cách thủ công | Làm chủ công cụ Capcut, từ những thao tác đơn giản đến phức tạp | Tự tin ứng dụng làm video vào nhiều mục tiêu: xây kênh, bán hàng, affiliate hoặc làm dịch vụ.</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Tư duy &amp; Nền tảng (5 bài): Bạn sẽ nhận được gì trong cuốn sách này; Hướng dẫn cài đặt capcut; Sự tinh tế của editor vùng an toàn; Bản đồ giao diện capcut; Khởi động dự án trên capcut</li>
+<li>Phần 2: Kỹ thuật cốt lõi (13 bài): Thao tác quan trọng khi dựng videos; Cắt ghép cơ bản trên capcut; Tip cắt nhanh và chính xác khi dựng video; Cách thay đổi vị trí các videos; Điều chỉnh tốc độ videos cách thông dụng; Điều chỉnh tốc độ của videos đồ thị đường cong; Ứng dụng AI để chỉnh tốc độ hiệu ứng phối tốc; Cách thêm và điều chỉnh âm thanh; Cách lấy nhạc từ tiktok; Cách lấy nhạc khi nền tảng không cho tải; Thêm phụ đề tự động cho videos; Chỉnh sửa chữ phụ đề bị lỗi font; Nghệ thuật nhấn chữ khi dựng videos</li>
+<li>Phần 3: Kỹ thuật nâng cao (11 bài): Sử dụng AI trong chỉnh màu; Cách chỉnh ánh sáng cơ bản dễ hiểu; Cách chỉnh màu trong HSL; Nâng cấp chất lượng videos bằng tính năng AI; Cầu nối của cảm xúc chuyển cảnh; Gia vị cho videos hiệu ứng videos; Gia vị cho videos hiệu ứng cơ thể; Cách sử dụng lớp phủ trong thực tế; Tách nền xoá phông xanh trong thực tế; Ứng dụng tính năng mặt nạ trong thực tế; Ứng dụng tính năng keyframe trong thực tế</li>
+<li>Phần 4: Sức mạnh AI (5 bài): Dựng nhanh với tính năng AI AUTO CUT; Cách tinh chỉnh sâu videos trong AUTO CUT; Cách xuất videos sắc nét không dính logo; Dựng nhanh tuỳ biến theo chủ đề template ( mẫu); Những trường hợp sử dụng mẫu và auto cut</li>
+<li>Phần 5: Quy trình dựng video (3 bài): Cách tạo voice AI từ văn bản; Cách thu âm trực tiếp trên capcut; Cách xử lý âm thanh khi bị nói vấp</li>
+<li>Phần 6: Tư Duy Dựng Video (20 bài): Lọc File; Âm nhạc trong video; Chỉnh sửa âm nhạc - Phần 1; Chỉnh sửa âm nhạc - Phần 2; Chỉnh sửa Video; Chỉnh tốc độ Video; Quy trình 4 bước dựng nâng cao; App làm đẹp thần thánh nâng cao; Sử dụng tốc độ đường cong tạo Video thu hút hơn; Tạo phụ đề tự động cho Video; Chèn Meme hài hước vào Video; Biểu cảm gương mặt; Hiệu ứng chuyển cảnh; Thu âm giọng nói vào Video; Hiệu ứng âm thanh; Nhạc nền cho video; Tạo góc máy chuyển động từ video tĩnh; Chỉnh sửa màu sắc và ánh sáng trong Video; Tạo giọng đọc bằng văn bản trên Capcut; Làm méo giọng bằng Capcut</li>
+<li>Phần 7: Dựng Và Quay Nâng Cao Thành Phẩm (12 bài): Hậu kỳ một Video du lịch; Chỉnh màu sắc Video sắc nét; Quay dựng Video biến hình; Lên kịch bản và quay một Video thời trang đường phố; Dựng video thời trang đường phố; Cách làm Video thời trang; Cách chọn nhạc và xử lý 1 Video du lịch; Tư duy về Nhịp và Tốc Độ cho Video; Cách làm kịch bản chi tiết khi quay videos - Phần 1; Cách làm kịch bản chi tiết khi quay videos - Phần 2; Làm video giới thiệu địa chỉ cửa hàng; Làm Video Đồ Ăn Nhảy Vào Nồi</li>
+<li>Phần 8: Quay Và Dựng Video Bất Động Sản (6 bài): Hướng Dẫn Quay 1 Shot Thành 1 Videos; Hướng Dẫn Di Chuyển; Hướng Dẫn Xoay; Hướng Dẫn Động Tác Kết Hợp; Hướng Dẫn Làm Videos Chia Sẻ; Hướng Dẫn Làm Videos Review Nhà</li>
+<li>Phần 9: Tư Duy Quay Video (12 bài): Tại sao cần phải làm video ngắn?; Kinh doanh nay đã khác!; Bạn có đang chống lại xu thế?; Tại sao chủ doanh nghiệp phải biết làm video ?; Góc quay toàn cảnh; Góc quay trung cảnh; Góc quay cận cảnh; Ánh sáng tác động đến cảm xúc; thế nào là hậu cảnh?; tiền cảnh là gì? Làm sao áp dụng hiệu quả; Phân biệt A-roll và B-roll. Cách sử dụng B-roll hiệu quả để tạo sự mượt mà cho video; Nghệ thuật kể chuyện bằng hình ảnh</li>
+<li>Phần 10: Hướng Dẫn Góc Quay Và Cách Di Chuyển (15 bài): Thiết lập thông số cho điện thoại; Góc máy khi quay; Cách cầm điện thoại đúng; Di chuyển tới lui; Di chuyển ngang; Di chuyển xung quanh; Di chuyển xung quanh kết hợp thay đổi khoảng cách; Quay xoá phông với chế độ điện ảnh; Sử dụng ống kính Tele để quay; Lia máy toàn cảnh; Tiền cảnh kết hợp chuyển nét; Sử dụng các góc quay chi tiết; Hiểu cách sử dụng tiêu cự; Nhiều góc quay kết hợp; Kết hợp nhiều kỹ thuật quay</li>
+<li>Phần 11: Hướng Dẫn Tự Quay Video (12 bài): Các lỗi thường gặp khi quay video; Hướng dẫn tự quay review sản phẩm dưỡng da; Hướng dẫn quay video dạng chia sẻ; Hướng dẫn tự quay video ngoài trời; Hướng dẫn tự quay video nấu ăn; Giới thiệu App Capcut; Bí kíp chỉnh âm thanh để nâng tầm video; Cách ghép video mượt mà thần tốc; Chỉnh da mặt căng mịn, dáng chuẩn xinh; Bí quyết dựng video thu âm trực tiếp nhanh và mượt; Dựng video thu âm; Dựng video nhạc không thoại</li>
+<li>Phần 12: Hướng Dẫn Quay Video Sản Phẩm (2 bài): Hướng dẫn quay video khô gà; Hướng dẫn quay video mỹ phẩm</li>
+<li>Phần 13: Faceless &amp; Chiến Lược (1 bài): Đúc kết về dựng videos của sam nguyễn</li>
+</ul>
+<p>Nguồn: https://unica.vn/tao-video-trieu-view-voi-capcut-va-ai, đọc 2026-12-03. Tin: A.</p>
+<h3>2. Khóa Học Youtube AI - Thu nhập 1000$ mỗi tháng</h3>
+<ul>
+<li>Link: https://unica.vn/youtube-ai</li>
+<li>Giảng viên: Đội ngũ Unica</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 268.000đ -&gt; 198.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 1615; đánh giá: 4.7 (134 lượt); đăng: 2025-12-15</li>
+<li>Thời lượng: 1.9 giờ; số bài (API): 13</li>
+<li>Mô tả (trang): Xây dựng hệ sinh thái YouTube AI bền vững.</li>
+</ul>
+<p>Nội dung khóa học: không đọc được (trang khoá trả lỗi UNEXPECTED_ERROR ở cả curl và scroll-read).</p>
+<p>Nguồn: https://unica.vn/youtube-ai, đọc 2026-12-03. Tin: A (API công khai của unica.vn; trang khoá lỗi).</p>
+<h3>3. Khóa Học Chuyên Sâu Canva AI</h3>
+<ul>
+<li>Link: https://unica.vn/khoa-hoc-chuyen-sau-canva-ai</li>
+<li>Giảng viên: Richdad Loc  (Đinh Văn Lộc)</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 9.800.000đ -&gt; 4.900.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 838; đánh giá: 4.6649 (185 lượt); đăng: 2025-02-13</li>
+<li>Thời lượng: 10.4 giờ; số bài (API): 55</li>
+<li>Mô tả (trang): Nắm vững công cụ Canva AI để thiết kế nhanh, đẹp, hiệu quả mà không cần kỹ năng phức tạp</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Nắm vững bố cục, màu sắc, tỷ lệ, sự cân bằng &amp; nhấn mạnh để tạo nên thiết kế đầy cảm xúc &amp; cuốn hút. | Ứng dụng ChatGPT, Canva AI để thiết kế nhanh, đẹp, hiệu quả mà không cần kỹ năng phức tạp | Tạo ra những sản phẩm đắt giá – từ logo, name card, brochure, flyer đến video quảng cáo, podcast, hình ảnh số. | Biến kỹ năng thành nguồn thu nhập tự động &amp; bền vững.</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Tổng quan (3 bài): Tổng quan về thiết kế canva; Hiểu về bố cục thiết kế chuyên nghiệp; Hiểu về bố cục nâng cao</li>
+<li>Phần 2: Nguyên tắc thiết kế (8 bài): Nguyên tắc thiết kế 60 - 30 -10; Nguyên tắc thiết kế ZIG ZAG; Nguyên tắc thiết kế chuyển động; Nguyên tắc thiết kế cân bằng; Nguyên tắc thiết kế tương phản; Nguyên tắc thiết kế lặp lại; Nguyên tắc thiết kế nhấn mạnh; Nguyên tắc thiết kế kết hợp</li>
+<li>Phần 3: Phong cách thiết kế (10 bài): Phong cách thiết kế tối giản; Phong cách thiết kế vintage; Phong cách thiết kế black and white; Phong cách thiết kế Neon; Phong cách thiết kế Typographic; Phong cách thiết kế trừu tượng; Phong cách thiết kế sang trọng; Phong cách thiết kế phẳng; Phong cách thiết kế 3D; Phong cách thiết kế tự nhiên</li>
+<li>Phần 4: Magic Studio và từ khóa (2 bài): Hướng dẫn sử dụng bộ magic studio; Cách tìm kiếm từ khóa trên canva</li>
+<li>Phần 5: Thiết kê Thương hiệu (3 bài): Cách thiết kế logo trên canva; Các định dạng logo chuyên nghiệp; Cách phối màu logo trên canva</li>
+<li>Phần 6: Hướng dẫn thực hành (29 bài): Hướng dẫn thực hành Mockup trên Canva; Hướng dẫn Thiết kế Name Card và Thẻ đeo; Hướng dẫn Thiết kế Certificate và Voucher; Hướng dẫn Thiết kế Brochure / Flyer / Poster; Hướng dẫn Thiết kế Portfolio chuyên nghiệp; Hướng dẫn Thiết kế Portfolio Biolink; Hướng dẫn Thiết kế Banner Shopee / Lazada; Hướng dẫn Đóng gói chiến dịch trên Canva + AI; Hướng dẫn Thiết kế Standee + Backdrop; Hướng dẫn Thiết kế Cover Facebook / Youtube; Hướng dẫn Thiết kế Bìa sách; Hướng dẫn Thiết kế Slide; Hướng dẫn làm video trên Canva; Hướng dẫn làm video Tiktok; Hướng dẫn Prompt ChatGPT (Phần 1); Hướng dẫn Prompt ChatGPT (Phần 2); Hướng dẫn Prompt ChatGPT (Phần 3); Thiết kế logo đẳng cấp bằng AI (ChatGPT + Ideogram); Tạo ảnh miễn phí với các công cụ AI siêu đỉnh mien phí; Tạo ảnh để xây kênh bang AI; Hướng dẫn tạo ảnh cá nhân hóa trên Shakker; 4 Công cụ tạo ảnh AI đỉnh cao; Tao video Song dong va Bien hinh; Tao anh Cute dang yeu Sieu hot (Phần 1); Tao anh Cute dang yeu Sieu hot (Phần 2); Tạo bài hát đỉnh cao bằng ChatGPT + Suno (Phần 1); Tạo bài hát đỉnh cao bằng ChatGPT + Suno (Phần 2); Canva Hack 1; Canva Hack 2</li>
+</ul>
+<p>Nguồn: https://unica.vn/khoa-hoc-chuyen-sau-canva-ai, đọc 2026-12-03. Tin: A.</p>
+<h3>4. Thiết kế và Sáng tạo hình ảnh bằng Canva và AI</h3>
+<ul>
+<li>Link: https://unica.vn/thiet-ke-va-sang-tao-hinh-anh-bang-ai</li>
+<li>Giảng viên: Richdad Loc  (Đinh Văn Lộc)</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 999.000đ -&gt; 599.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 775; đánh giá: 4.6 (105 lượt); đăng: 2024-09-06</li>
+<li>Thời lượng: 5.4 giờ; số bài (API): 26</li>
+<li>Mô tả (trang): Cánh cửa mở ra thế giới sáng tạo không giới hạn, nơi bạn sẽ khám phá sức mạnh vượt trội của trí tuệ nhân tạo</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Học cách sử dụng các công cụ thiết kế AI tiên tiến để sáng tạo hình ảnh độc đáo và chuyên nghiệp. | Tạo ra các thiết kế chất lượng cao trong thời gian ngắn, tăng hiệu quả công việc. | Giúp bạn bắt kịp những xu hướng thiết kế hiện đại nhất bằng công nghệ AI. | Sáng tạo những tác phẩm mang phong cách riêng, tạo dấu ấn trong công việc hoặc dự án cá nhân.</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Ý tưởng thiết kế bằng Canva (19 bài): Tìm kiếm ý tưởng để thiết kế; Các sử dụng câu lệnh Prompt để ra được ý tứ; Thiết kế banner Poster trên công cụ Canva; Thiết kế banner Poster trên công cụ Ideogram; Thiết kế logo bằng công cụ ChatGPT40; Thiết kế logo bằng công cụ LogoAi com Design; Thiết kế logo bằng công cụ namelix; Thiết kế concept sản phẩm bằng Ideogram; Thiết kế concept sản phẩm bằng Midjourney; Thiết kế nhà bằng MidJourney; Thiết kế nhà bằng Ideogram; Thiết kế nhà bằng KLing; Thiết kế nhà bằng interiorai; Thiết kế nội thất bằng Midjourney; Thiết kế nội thất bằng Ideogram; Thiết kế thời trang bằng Midjourney; Thiết kế thời trang bằng Ideogram; Thiết kế bìa sách, tạp chí bằng ChatGPT Canv; Thiết kế bìa sách, tạp chí bằng Ideogram</li>
+<li>Phần 2: Xây dựng nhân vật và vẽ tranh bằng canva (7 bài): Đúc nhân vật bằng Leonardo; Đúc nhân vật bằng Midjourney; Đúc nhân vật bằng Ideogram; Vẽ tranh bằng Canva; Vẽ tranh bằng Midjourney; Vẽ tranh bằng Ideogram; Vẽ tranh bằng Kling</li>
+</ul>
+<p>Nguồn: https://unica.vn/thiet-ke-va-sang-tao-hinh-anh-bang-ai, đọc 2026-12-03. Tin: A.</p>
+<h3>5. Kịch Bản Video AI - Biến ý tưởng thành video triệu views</h3>
+<ul>
+<li>Link: https://unica.vn/kich-ban-video-ai-bien-y-tuong-thanh-video-trieu-views</li>
+<li>Giảng viên: Sam Nguyễn</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 368.000đ -&gt; 268.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 531; đánh giá: 4.5 (64 lượt); đăng: 2026-03-24</li>
+<li>Thời lượng: 2.7 giờ; số bài (API): 53</li>
+<li>Mô tả (trang): Hướng dẫn thực hành ứng dụng AI sáng tạo video xây dựng thương hiệu cá nhân và phát triển kinh doanh.</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Nắm vững tư duy xây dựng video có chuyển đổi, giúp nâng cao thương thiệu, phát triển kinh doanh | Làm chủ công thức kịch bản chuẩn (Hook – Story – Offer – CTA) tạo video triệu view nhiều đơn | Tăng tốc sản xuất nội dung với AI (tiết kiệm 80–90% thời gian), thoát khỏi tình trạng bí ý tưởng content | Công thức giúp tự tin xuất hiện trước camera, sáng tạo hàng ngàn video chất lượng</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Tư Duy Video Ngắn (12 bài): Nhập môn làm videos; Đạt được những gì sau khoá học?; Hướng dẫn sử dụng; Tư duy video ngắn; Các tiêu chí để giữ chân người xem; Những sai lầm làm videos flop 1; Những sai lầm làm videos flop 2; Sai lầm dễ gặp khi làm videos; 10 chủ đề để làm video; 7 lỗi khiến bạn mất thu hút người xem; Các dấu hiệu bạn đang dính lỗi; Bài tập chương 1</li>
+<li>Phần 2: Thực Hành (9 bài): Công thức 4 nhịp; 3 kịch bản mẫu dán là quay; 12 mẫu hook chặn lướt; Công thức offer 10 giây; CTA mồi câu xịn kéo inbox; Cứu clip rớt view; Seri 7-14 ngày không bí - làm là chạy; Trợ lý AI toàn năng; Giải mã đối thủ</li>
+<li>Phần 4: Content (32 bài): Hệ thống hóa content; Sản xuất và hậu sản xuất; Tiền sản xuất; Xây dựng quy trình content - Phần 1; Xây dựng quy trình content - Phần 2; Làm sao để trở nên sáng tạo - Phần 1; Làm sao để trở nên sáng tạo - Phần 2; 16 concept vô hạn content - Phần 1; 16 concept vô hạn content - Phần 2; Đồng bộ tư duy; Zoom in content đi sâu vào lĩnh vực; Nội dung của bạn đang thu hút ai; Zoom out content nhảy ra khỏi cái hộp; Phương pháp làm videos trước trong sau - Phần 1; Phương pháp làm videos trước trong sau - Phần 2; Kết bài kêu gọi hành động - Phần 1; Kết bài kêu gọi hành động - Phần 2; Kết bài kêu gọi hành động - Phần 3; Vì sao bạn không sáng tạo; 33 Cách mở bài thu hút - Phần 1; 33 Cách mở bài thu hút - Phần 2; 33 Cách mở bài thu hút - Phần 3; 33 Cách mở bài thu hút - Phần 4; Phân tích các yếu tố tạo nên 1 videos cuốn hút - Phần 1; Phân tích các yếu tố tạo nên 1 videos cuốn hút - Phần 2; Phân tích các yếu tố tạo nên 1 videos cuốn hút - Phần 3; 14 Nguyên lý Viral - Phần 1; 14 Nguyên lý Viral - Phần 2; 14 Nguyên lý Viral - Phần 3; 14 Nguyên lý Viral - Phần 4; 14 Nguyên lý Viral - Phần 5; 14 Nguyên lý Viral - Phần 6</li>
+</ul>
+<p>Nguồn: https://unica.vn/kich-ban-video-ai-bien-y-tuong-thanh-video-trieu-views, đọc 2026-12-03. Tin: A.</p>
+<h3>6. Cầm tay chỉ việc làm Video AI</h3>
+<ul>
+<li>Link: https://unica.vn/cam-tay-chi-viec-lam-video-ai</li>
+<li>Giảng viên: Richdad Loc  (Đinh Văn Lộc)</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 999.000đ -&gt; 599.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 477; đánh giá: 4.2 (73 lượt); đăng: 2024-09-19</li>
+<li>Thời lượng: 1.9 giờ; số bài (API): 10</li>
+<li>Mô tả (trang): Bước vào thế giới của trí tuệ nhân tạo và biến những ý tưởng của bạn thành hiện thực qua từng video độc đáo.</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Tiếp cận công nghệ AI hiện đại: Ứng dụng AI để sáng tạo nhân vật, hình ảnh, và video một cách dễ dàng và nhanh chóng | Kỹ năng tạo video AI chuyên nghiệp: Làm chủ các công cụ để tạo ra những video ấn tượng và chất lượng cao. | Tăng khả năng sáng tạo: Thỏa sức sáng tạo podcast, quảng cáo đến video kiến trúc độc đáo | Hỗ trợ thực hành cầm tay chỉ việc: Mỗi bước đều có hướng dẫn chi tiết, giúp bạn thực hành ngay lập tức và nhanh chóng</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Thực hành lên khung nhân vật (2 bài): Hướng dẫn đúc nhân vật bằng AI; Hướng dẫn đúc chó mèo mặc thời tranh sành điệu</li>
+<li>Phần 2: Thực hành tạo video bằng hình ảnh (2 bài): Hướng dẫn biến hình ảnh thành video trên Capcut; Hướng dẫn biến hình ảnh thành video AI</li>
+<li>Phần 3: Thực hành làm video AI (6 bài): Hướng dẫn làm video dạng Podcast; Hướng dẫn làm video dạng Podcast nâng cao; Hướng dẫn sáng tác bài hát AI; Hướng dẫn tìm / tạo Background đẹp; Hướng dẫn tạo Video kiến trúc độc đáo; Hướng dẫn tạo Video quảng cáo hấp dẫn</li>
+</ul>
+<p>Nguồn: https://unica.vn/cam-tay-chi-viec-lam-video-ai, đọc 2026-12-03. Tin: A.</p>
+<h3>7. Làm chủ quay dựng Video điện thoại &amp; Viết kịch bản AI từ A-Z</h3>
+<ul>
+<li>Link: https://unica.vn/hoc-quay-dung-video-lam-kich-ban-tu-chatgpt-tren-dien-thoai</li>
+<li>Giảng viên: Đặng Ngọc Hiếu</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 790.000đ -&gt; 299.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 396; đánh giá: 4.9 (26 lượt); đăng: 2025-01-23</li>
+<li>Thời lượng: 1.9 giờ; số bài (API): 21</li>
+<li>Mô tả (trang): Chỉ cần chiếc điện thoại, người không chuyên vẫn kiếm tiền từ video marketing</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Hướng dẫn người mới cách quay video bằng điện thoại để tạo nội dung giá trị, chuyển đổi cao. | Kỹ thuật quay video với bố cục đơn giản nhưng cực kỳ hiệu quả. | Cách chỉnh sửa video trực tiếp trên điện thoại nhanh, gọn và đẹp. | Cách tạo kịch bản nội dung mỗi ngày mà không bị bí ý tưởng ứng dụng ChatGPT | Các công cụ hỗ trợ cho video marketing. | Cách kiếm tiền từ xây dựng kênh video marketing.</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Kỹ thuật quay dựng cơ bản bằng điện thoại (8 bài): Bí quyết làm video triệu view không cần thiết bị đắt tiền???; Tính linh hoạt trong video marketing!; Thiết bị cần thiết khi làm video bằng điện thoại; Cách thiết lập thông số cơ bản trên điện thoại.; Công thức kỹ thuật quay phim các góc máy.; DEMO Sắp Xếp Cảnh Quay Theo Công Thức; Chỉnh sửa video cơ bản bằng CapCut; Thiết Kế Ảnh Bìa Thu Hút 3s Đầu</li>
+<li>Phần 2: Chi tiết từng bước triển khai xây kênh video (8 bài): Xác định mục tiêu - Xây dựng kịch bản bằng chatGPT; Các xu hướng làm video hiệu quả hiện nay!; Cấu trúc 7 bước kể chuyện; 21 Kịch bản vòng lặp chuyển đổi mua hàng; Công thức chia sẻ nội dung giá trị thời lượng ngắn.; Thực hành viết kịch bản và sản xuất 100 video trong 5 phút cùng chatGPT; Thực hành quay dựng video quảng cáo bán hàng; Demo làm video chia sẻ mẹo hữu ích mỗi ngày</li>
+<li>Phần 3: Cách Kiếm Tiền Từ Video MKT (5 bài): Cách kiếm tiền từ video mkt phổ biến hiện nay; Video chuyển đổi dành cho nhà hàng, quán ăn, foodapp; Hành Trình Trải Nghiệm Khách Xem Video Sang Mua Hàng; Những Lưu Ý Khi Làm Video MKT; CÁCH SẢN XUẤT VIDEO AI KHÔNG CẦN KỊCH BẢN, KHÔNG CẦN LỘ MẶT</li>
+</ul>
+<p>Nguồn: https://unica.vn/hoc-quay-dung-video-lam-kich-ban-tu-chatgpt-tren-dien-thoai, đọc 2026-12-03. Tin: A.</p>
+<h3>8. Quy trình tạo video bán bất động sản hàng loạt với AI</h3>
+<ul>
+<li>Link: https://unica.vn/quy-trinh-tao-video-ban-bat-dong-san-hang-loat-voi-ai</li>
+<li>Giảng viên: Nguyễn Thanh Tùng</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 1.999.000đ -&gt; 299.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 331; đánh giá: 4 (61 lượt); đăng: 2025-12-05</li>
+<li>Thời lượng: 1.7 giờ; số bài (API): 16</li>
+<li>Mô tả (trang): Hướng dẫn chi tiết từng bước để các bạn có thể tự mình tạo ra những video viral.</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Quy trình tạo hàng loạt video AI bán bđs hiệu quả giúp bạn tiết kiệm thời gian và tối ưu hóa nội dung | Các nguồn ý tưởng xây kênh không giới hạn nội dung giúp bạn luôn có chủ đề mới mẻ và hấp dẫn | Hướng dẫn tạo hàng loạt video giấu mặt và video avatar của chính mình,video quảng cáo,tvc.. nhanh chóng ai cũng làm được | Tạo video vừa xây dựng thương hiệu cá nhân vừa bán bất động sản hiệu quả</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Quy trình sản xuất video (9 bài): Giới thiệu nội dung chính; Quy trình 7 bước sản xuất video hàng loạt với AI; Bước 1:Phân tích chân dung khách hàng mục tiêu; Bước 2:Xác định ý tưởng -nội dung Kênh; Bước 3: Hoàn thiện 30 ý tưởng kịch bản; Bước 4: Hoàn thiện 30 kịch bản chi tiết; Bước 5: Chuẩn bị nguyên liệu làm video; Bước 5.1 :Chuẩn bị nguyên liệu làm video; Bước 6 và 7 :Hậu kỳ và Đóng gói</li>
+<li>Phần 2: Xây dựng ý tưởng (4 bài): Ba nguồn ý tưởng chính tạo video vô hạn; Ý tưởng từ Sách ,Tài liệu; Ý tưởng từ Tiktok,Youtube,Facebook,Zalo; Ý tưởng từ : comment, inbox, hỏi đáp của khách hàng</li>
+<li>Phần 3: Thực hành tạo video (3 bài): Hướng dẫn tạo video giấu mặt /AVATA/QC/TVC; Tạo video tự động từ Pictory và Video Gen; Tạo video AVATA hàng loạt từ Heygen</li>
+</ul>
+<p>Nguồn: https://unica.vn/quy-trinh-tao-video-ban-bat-dong-san-hang-loat-voi-ai, đọc 2026-12-03. Tin: A.</p>
+<h3>9. Video AI Triệu View Chuyên Sâu</h3>
+<ul>
+<li>Link: https://unica.vn/video-ai-trieu-view-chuyen-sau</li>
+<li>Giảng viên: Nguyễn Phi Long</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 990.000đ -&gt; 299.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 288; đánh giá: 4.5 (60 lượt); đăng: 2024-12-25</li>
+<li>Thời lượng: 2.3 giờ; số bài (API): 18</li>
+<li>Mô tả (trang): Tự động hóa quá trình làm video từ ý tưởng đến sản phẩm hoàn thiện.</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Bạn sẽ biết cách tạo ra hàng ngàn kịch bản video triệu view bằng AI | Được học cách edit chỉnh sửa video AI bằng capcut | Các công cụ hỗ trợ làm video AI miễn phí đơn giản hiệu quả | Tự tin biến ý tưởng thành video chuyên nghiệp</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: CÔNG CỤ HỖ TRỢ XÂY KÊNH AI (7 bài): Giới Thiệu Về Khóa Học Làm Video Triệu View Bằng AI; 12 Công Cụ Hỗ Trợ Làm Video AI đỉnh cao; Bí Quyết Xây Kênh AI Hiệu Quả Nhanh Nhất; Bí Quyết Viết Kịch Bản Video AI Triệu View; Bí Quyết Viết Kịch Bản Video AI Triệu View p2; Hướng Dẫn Lấy Hình Nhân Vật AI; Hướng Dẫn Lấy Hình Nhân Vật AI Phần 2</li>
+<li>Phần 2: EDIT VIDEO AI CÁC THỂ LOẠI KÊNH AI (6 bài): Hướng Dẫn Lấy Giọng Đọc AI Miễn Phí; Cách Lấy Giọng Đọc AI Bằng Chat Gpt; Hướng Dẫn Tạo Video AI Bằng D-id; Hướng Dẫn Edit Tối Ưu Video AI bằng điện thoại; Các Thể Loại Kênh AI Ngàn Đơn; Bí Quyết Chọn Sản Phẩm Xây Kênh AI</li>
+<li>Phần 3: 1 SỐ PHẦN MỀM AI CẦN BIẾT (2 bài): 1 Số Tính Năng Trong Kling AI; Hướng Dẫn Sử Dụng Chat GPT</li>
+<li>Phần 4: TỐI ƯU VIDEO AI VÀ TỔNG KẾT KHÓA HỌC (3 bài): Cách Tạo Video AI Bằng Chat Gpt; Hướng Dẫn Edit Tối Ưu Video AI Bằng Capcut Pc; Tổng Kết Khóa Học Làm Video Triệu View Bằng AI</li>
+</ul>
+<p>Nguồn: https://unica.vn/video-ai-trieu-view-chuyen-sau, đọc 2026-12-03. Tin: A.</p>
+<h3>10. Ứng Dụng AI Tạo Video Bán Bất Động Sản</h3>
+<ul>
+<li>Link: https://unica.vn/ung-dung-ai-tao-video-ban-bat-dong-san</li>
+<li>Giảng viên: Trịnh Văn Tú</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 1.500.000đ -&gt; 599.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 285; đánh giá: 4.5 (75 lượt); đăng: 2026-04-07</li>
+<li>Thời lượng: 2.6 giờ; số bài (API): 17</li>
+<li>Mô tả (trang): Nắm vững cách ứng dụng AI để tạo video bất động sản chuyên nghiệp.</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Tự tạo video bất động sản bằng AI từ A–Z, ngay cả khi chưa từng biết quay hay dựng video trước đó. | Rút ngắn 70–90% thời gian làm video nhờ quy trình và công cụ AI, chỉ mất 20–30 phút để hoàn thành. | Làm được nhiều dạng video BĐS như review, timelapse triệu view và video zoom vị trí lô đất chuyên nghiệp. | Thành thạo hệ sinh thái công cụ AI như ChatGPT, Gemini, Flow, CapCut, Vbee để phục vụ marketing. | Ứng dụng video AI vào bán hàng thực tế, xây dựng hình ảnh chuyên nghiệp và tạo lợi thế cạnh tranh. | Tạo video thu hút khách hàng tiềm năng, tăng tỷ lệ inbox và hỗ trợ chốt sale hiệu quả hơn.</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Tư duy &amp; hệ sinh thái AI cho video bất động sản (2 bài): Vì sao môi giới phải biết AI?; Tổng quan hệ sinh thái công cụ AI sự dụng trong khóa học</li>
+<li>Phần 2: Thực hành tạo video review BĐS chuyển đổi cao (6 bài): Giới thiệu qua video Review bất động sản; Hướng dẫn đăng ký tài khoản Chat GPT, Flow AI, CapCut; Thực hành viết kịch bản bằng Chat GPT và tạo video bằng Flow AI( phần 1 ); Thực hành viết kịch bản bằng Chat GPT và tạo video bằng Flow AI( phần 2 ); Hoàn thiện video bằng công cụ CapCut ( phần 1); Hoàn thiện video bằng công cụ CapCut ( phần 2)</li>
+<li>Phần 3: Thực hành tạo video Timelapse triệu vỉews (3 bài): Dùng Gemini tạo hình ảnh Timelapse; Dùng Flow AI tạo video Timelapse; Hoàn thiện video Timelapse bằng công cụ CapCut</li>
+<li>Phần 4: Thực hành tạo video zoom lô đất (6 bài): Giới thiệu qua video zoom Trái Đất vào lô đất; Hướng dẫn đăng ký tài khoản Google Earth Studio; Tạo video zoom Trái Đất vào lô đất; Thực hành khoanh vùng lô đất; Vẽ các tuyến đường xung quanh trên bản đồ; Ứng dụng Vbee AI tạo giọng nói và lồng tiếng cho video</li>
+</ul>
+<p>Nguồn: https://unica.vn/ung-dung-ai-tao-video-ban-bat-dong-san, đọc 2026-12-03. Tin: A.</p>
+<h3>11. Tuyệt Đỉnh Thiết Kế Video Bằng AI</h3>
+<ul>
+<li>Link: https://unica.vn/tuyet-dinh-san-xuat-video-ai</li>
+<li>Giảng viên: Lương Minh Thanh</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 1.899.000đ -&gt; 599.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 172; đánh giá: 4.3 (42 lượt); đăng: 2024-06-18</li>
+<li>Thời lượng: 19.6 giờ; số bài (API): 88</li>
+<li>Mô tả (trang): Nâng cao kỹ năng thiết kế video thông qua công nghệ trí tuệ nhân tạo AI. </li>
+<li>Mục "Bạn sẽ học được gì" (trang): Sử dụng các công cụ AI tiên tiến để tạo ra video chất lượng cao. | Giảm bớt công đoạn thủ công, tăng năng suất và hiệu quả công việc. | Khai thác tối đa khả năng sáng tạo từ ý tưởng đến thực hiện hiệu ứng phức tạp. | Cập nhật xu hướng và công nghệ mới trong lĩnh vực thiết kế video. | Tăng cơ hội trong các lĩnh vực truyền thông, marketing, và giải trí. | Tối ưu hóa video về mặt hình ảnh, âm thanh, và hiệu ứng đặc biệt, giúp sản phẩm của bạn trở nên chuyên nghiệp hơn.</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Nghệ thuật kể chuyện bằng Video AI (5 bài): Chào mừng bạn đến với khoá học này; Các dạng video AI mà bạn sẽ thực hiện trong khóa học; 05 ứng dụng thực tế của Video AI trong khoá học; Khám phá video từ kênh Youtube, TIKTOK thành công; Quy trình 06 bước độc quyền giúp bạn thiết kế video AI chuyên nghiệp</li>
+<li>Phần 2: Tuyệt đỉnh huấn luyện AI để sản xuất Video (10 bài): Công cụ huấn luyện AI để sản xuất Video; Hiểu về ChatGPT và AI tạo sinh; Hướng dẫn sử dụng Bing Chat/Bard chuyên nghiệp; Cá nhân hoá ChatGPT trở thành trợ lý ảo; Thiết lập Custom Instructions để cá nhân hóa ChatGPT; Hoàn thiện Custom Instructions để cá nhân hoá ChatGPT; 05 bước huấn luyện ChatGPT để lên kịch bản Video AI; Áp dụng kỹ thuật tác vụ huấn luyện ChatGPT; Áp dụng Kỹ thuật Khai triển Hội thoại làm Kịch bản Video; Áp dụng Kỹ thuật Tinh gọn  Video AI</li>
+<li>Phần 3: Tuyệt đỉnh sản xuất giọng đọc bằng AI (7 bài): 02 phương pháp thực hiện giọng đọc AI; Hoàn thiện toàn bộ Script trước khi chuyển sang giọng đọc AI; Bí quyết tạo giọng đọc mẫu có sẵn bằng AI Tool; Phương pháp tạo giọng đọc mẫu khác bằng AI Tool; Bí quyết huấn luyện giọng đọc AI của chính mình.; Bí quyết khử ồn cho giọng thu âm của chính mình bằng AI; Huấn luyện hoàn chỉnh giọng đọc AI</li>
+<li>Phần 4: Phương pháp chuẩn bị tài nguyên hình ảnh, video cho Video AI (6 bài): 03 tiêu chí chuẩn bị tài nguyên hình ảnh cho Video AI miễn phí; Bí quyết chuẩn bị tài nguyên hình ảnh chất lượng; Update bí quyết huấn luyện để tạo hình ảnh từ AI; Phương pháp chuẩn bị tài nguyên Video chất lượng cao miễn phí; Update bí quyết sáng tạo Video AI; Khi nào chúng ta sử dụng hình ảnh? Khi nào sử dụng Video?</li>
+<li>Phần 5: Phương pháp chuẩn bị tài nguyên âm thanh cho Video AI (5 bài): Tài nguyên âm thanh gồm những gì?; Chuẩn bị tài nguyên âm thanh chuyên nghiệp từ nguồn miễn phí; Bí quyết tìm kiếm âm nhạc có thể thương mại hoá; Bí quyết tìm kiếm Sound Effect cho Video AI; [Quà tặng] Tài nguyên âm thanh độc đáo từ Jovis Academy</li>
+<li>Phần 6: Tuyệt đỉnh sản xuất Video mở đầuBài giảng chuyên nghiệp (15 bài): 15 phút tự tin nắm vững phần mềm biên tập Video AI; Chuẩn bị toàn bộ tài nguyên cho Video AI; Update: Xử lý Video AI chuyên sâu; Bí quyết để bắt đầu biên tập Video AI; Sắp xếp và chỉnh sửa dòng thời gian chuyên nghiệp; Hoàn thành sắp xếp dòng thời gian cho Video AI; Tư duy xử lý âm thanh nhạc nền chuyên nghiệp; Bí mật về hiệu ứng trên Video AI; Bí quyết tạo chuyển cảnh chuyên nghiệp; Xử lý video AI bằng kỹ thuật lớp phủ làm mờ; [Kèm quà tặng] Tư duy thẩm mỹ và xử lý chữ cho Video AI; Sửa lỗi phát âm Tiếng Anh của giọng đọc AI; Tạo và chỉnh sửa phụ đề keyframe cho Video AI; Bổ sung Sound Effect để có một Video AI hoàn hảo; Thành quả Video AI chuyên nghiệp</li>
+<li>Phần 7: Tuyệt đỉnh thiết kế Video truyền thông điệp triệu View trong 30 phút (7 bài): Phát triển ý tưởng video ngắn triệu view; Huấn luyện AI chuyên sâu (phần 1); Huấn luyện AI chuyên sâu (phần 2); Chuẩn bị tài nguyên Video chuyên nghiệp; Biên tập Video và chỉnh sửa chữ cho Video; Hoàn thiện Video AI ngắn chuyên nghiệp; Bí quyết tạo ra nhiều video AI ngắn nhanh và chuyên nghiệp</li>
+<li>Phần 8: Tuyệt đỉnh thiết kế Video truyền thông quảng cáo bằng AI (6 bài): Tuyệt đỉnh thiết kế Video truyền thông quảng cáo; Bắt đầu mô tả Prompt tạo ảnh AI; 6 yếu tố chuyên sâu về tạo ảnh AI; Chuyển thể ảnh AI thành Video AI; Bí quyết biến hình các chi tiết trong Video AI; Hoàn thiện Video AI truyền thông</li>
+<li>Phần 9: Tuyệt đỉnh sản xuất Video trợ lý ảo 100% bằng AI (5 bài): Tuyệt đỉnh Video trợ lý ảo chuyên nghiệp; Cùng khám phá siêu AI tạo Avatar; Huấn luyện nhanh AI để tạo Script cho Video; Tạo nhanh Voice AI cho nhân vật trợ lý ảo AI; Hoàn thiện Video trợ lý ảo AI giới thiệu kênh Youtube</li>
+<li>Phần 10: Tuyệt đỉnh sản xuất Video tua nhanh từ 1 - 100 tuổi (5 bài): Tuyệt đỉnh sản xuất Video tua nhanh từ 1 - 100 tuổi; Cách 1 để tạo ra Video Time Lapse AI Age; Tư duy huấn luyện AI tạo nhân vật nhất quán; Hoàn thành Video AI Time Lapse AI Age chuyên nghiệp; Cách dừng gia hạn thuê bao của ứng dụng</li>
+<li>Phần 11: Tuyệt đỉnh sản xuất phim hoạt hình 100% bằng AI (17 bài): Tuyệt đỉnh sản xuất phim hoạt bằng công nghệ AI; Gợi ý huấn luyện tạo kịch bản cho phim hoạt hình cùng ChatGPT; Lựa chọn phong cách hoạt hình dành cho bạn; Bí quyết chuyển văn bản sang bộ câu lệnh gợi ý (prompt) tạo ảnh AIHướng dẫn chi tiết bí quyết tạo ảnh hoạt hình AI nhất quán; Hoàn thiện các cảnh hoạt hình AI nhất quán; Bắt đầu làm việc với nền tảng AI tạo hoạt cảnh chuyển động; [HOT] Bí quyết làm việc hiệu quả với Pika AI; Cùng tạo hoạt cảnh hoạt hình AI; Hoàn thành các hoạt cảnh hoạt hình AI; [Độc quyền] Bí quyết giúp tăng thời gian cho hoạt cảnh video; Tạo giọng đọc AI cho phim hoạt hình; Tạo giọng nói khớp với hình nhân vật (Lip sync); Nâng cao độ phân giải cho Video hoạt hình AI; Sáng tạc nhạc phim hoạt hình cùng AI; Biên tập hoàn thiện Video hoạt hình AI; Hoàn thiện Video hoạt hình AI (xóa watermark, logo); Lời cảm ơn đến học viên</li>
+</ul>
+<p>Nguồn: https://unica.vn/tuyet-dinh-san-xuat-video-ai, đọc 2026-12-03. Tin: A.</p>
+<h3>12. Thiết kế Nội thất với AI ChatGPT2025</h3>
+<ul>
+<li>Link: https://unica.vn/thiet-ke-noi-that-voi-AI-chatgpt-2025</li>
+<li>Giảng viên: Trịnh Duy Đông</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 1.390.000đ -&gt; 599.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 150; đánh giá: 4.6 (17 lượt); đăng: 2025-09-16</li>
+<li>Thời lượng: 5.9 giờ; số bài (API): 25</li>
+<li>Mô tả (trang): Làm chủ công cụ AI trong thiết kế nội thất.</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Ứng dụng ChatGPT sáng tạo ý tưởng độc đáo, chuyên nghiệp. | Tùy chỉnh không gian sống, làm việc theo gu thẩm mỹ và nhu cầu riêng. | Rút ngắn quy trình từ ý tưởng đến bản vẽ hoàn chỉnh. | Nắm bắt công nghệ mới nhất, trở thành người tiên phong trong lĩnh vực thiết kế nội thất bằng AI.</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Thiết kế nội thất với AI (25 bài): Tổng quan khóa học; Làm quen với Chat gpt và vẽ các decor đơn đơn giản; Render không gian nội thất bằng trí tưởng tượng; Render ảnh vẽ tay decor thành nhiều góc decor; Tạo chất liệu cho các decor 1; Tạo chất liệu cho các decor 2; tạo chất liệu cho đối tượng và phối cảnh; Render decor 3d từ ảnh vẽ tay; Render phối cảnh 3d nội thất từ ảnh vẽ tay; Sắp đặt và thêm vật dụng vào không gian trống; Sắp đặt và thêm vật dụng vào không gian trống; Sao chép vật dụng nội thất từ không gian hoàn chỉnh sang; Sao chép vật dụng nội thất từ không gian hoàn chỉnh sang không gian thô; Tạo chất liệu ánh sáng, vật liệu tone màu cho không gian đã hoàn thiện; Tạo ảnh moodboard từ phối cảnh hoàn thiện; Tạo chất liệu cho mặt bằng; Cải tạo không gian nội thất; Tạo ánh sáng - vật liệu cho phối cảnh 3ds Max 1; Tạo ánh sáng vật liệu cho phối cảnh 3ds max 2; Sao chép vật dụng, vật liệu cho không gian trống; Từ mặt bằng đến hoàn thiện không gian 3d nội thất 1; Từ mặt bằng đến hoàn thiện không gian 3d nội thất 2; Từ mặt bằng đến hoàn thiện không gian 3d nội thất 3; Render phối cảnh ngoại thất từ ảnh vẽ tay; Giới thiệu WEB APP RENDER NỘI THẤT AI</li>
+</ul>
+<p>Nguồn: https://unica.vn/thiet-ke-noi-that-voi-AI-chatgpt-2025, đọc 2026-12-03. Tin: A.</p>
+<h3>13. Làm MV Ca Nhạc Bằng VEO 3.1</h3>
+<ul>
+<li>Link: https://unica.vn/lam-mv-ca-nhac-bang-veo-3-1</li>
+<li>Giảng viên: Richdad Loc  (Đinh Văn Lộc)</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 1.200.000đ -&gt; 499.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 146; đánh giá: 4.8 (22 lượt); đăng: 2025-11-12</li>
+<li>Thời lượng: 4.1 giờ; số bài (API): 11</li>
+<li>Mô tả (trang): Chìa khóa mở ra thế giới sáng tạo không giới hạn.</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Tạo MV ấn tượng bằng AI chỉ sau vài cú click | Biết cách tạo bài hát bằng Suno AI (nhạc – lời – phối beat) | Học 5 thể loại MV hot nhất 2025: Rap, K-pop, Cách mạng, Tình yêu, Nghệ thuật, Cover, Cổ trang Trung Hoa… | Nắm trọn quy trình dựng MV chuyên nghiệp với góc quay, nhịp cắt, ánh sáng, màu phim điện ảnh</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Tổng quan (5 bài): Quy trình làm MV Ca nhạc; Tạo bài hát trên Suno - Ca khúc cách mạng; Tạo bài hát trên Suno - Nhạc film trung hoa; Tạo bài hát trên Suno - Nhạc Kpop; Tạo bài hát trên Suno - Ca khúc về bão lũ</li>
+<li>Phần 2: Tạo MV theo chủ đề (6 bài): Làm video MV Ca nhạc Chủ đề Cô gái Trung Hoa; Làm video MV Ca nhạc Chủ đề Cách mạng; Làm video MV Ca nhạc Chủ đề RAP; Làm video MV Ca nhạc chủ đề K-POP Hàn Quốc; Làm video Ca nhạc chủ đề Bão lũ; Làm video Ca nhạc Cover bài hát Hit</li>
+</ul>
+<p>Nguồn: https://unica.vn/lam-mv-ca-nhac-bang-veo-3-1, đọc 2026-12-03. Tin: A.</p>
+<h3>14. Làm Film Ngắn Bằng VEO 3.1 từ A - Z</h3>
+<ul>
+<li>Link: https://unica.vn/lam-film-ngan-bang-veo-3-1-tu-a-z</li>
+<li>Giảng viên: Richdad Loc  (Đinh Văn Lộc)</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 1.500.000đ -&gt; 599.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 144; đánh giá: 4.6 (26 lượt); đăng: 2025-11-12</li>
+<li>Thời lượng: 2.8 giờ; số bài (API): 7</li>
+<li>Mô tả (trang): Biến việc tạo phim bằng AI trở thành một kỹ năng thực chiến mang lại hiệu quả cao.</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Làm được 3 phiên bản film (2–3–5 phút) cho các thể loại: hoạt hình, lịch sử, hành động, tình cảm. | Biết viết kịch bản – storyboard – prompt VEO 3.1 theo khuôn chuẩn để ra cảnh quay đẹp, mượt, ổn định. | Thiết lập pipeline sản xuất: âm thanh, nhạc, thoại, cắt cảnh, xuất bản, tối ưu thumbnail &amp; tiêu đề. | Tư duy đạo diễn AI: chọn góc máy, nhịp dựng, cảm xúc, tiết tấu – làm ra video “có hồn”, không chỉ là kỹ thuật.</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Tổng quan (1 bài): Quy trình làm film ngắn chuyên nghiệp</li>
+<li>Phần 2: Các dạng film (6 bài): Film ngắn Lịch sử; Film ngắn Hành động; Film ngắn Tình cảm – Giải trí; Film ngắn mở rộng; Hoạt hình vui nhộn; Hoạt hình không nhân vật</li>
+</ul>
+<p>Nguồn: https://unica.vn/lam-film-ngan-bang-veo-3-1-tu-a-z, đọc 2026-12-03. Tin: A.</p>
+<h3>15. SEO TOP Google với công nghệ AI</h3>
+<ul>
+<li>Link: https://unica.vn/seo-top-google-voi-cong-nghe-ai</li>
+<li>Giảng viên: Hồ Đức Dũng</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 2.900.000đ -&gt; 979.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 143; đánh giá: 5 (3 lượt); đăng: 2023-11-10</li>
+<li>Thời lượng: 4.8 giờ; số bài (API): 21</li>
+<li>Mô tả (trang): Khóa học sẽ giúp bạn hiểu được thuật toán của Google, cách để đưa hàng ngàn từ khóa lên Top Google bền vững</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Bạn sẽ hiểu rõ về thuật toán Google | Nắm vững chiến lược SEO tổng thể | Biết cách đưa hàng ngàn từ khóa lên TOP Google bên vững | Hiểu về bộ trợ lý AIVA Creator và cách sử dụng | Cách ứng dụng công nghệ AI để tiết kiệm chi phí và nâng cao hiệu suất</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: SEO TOP Google với công nghệ AI (21 bài): Giới thiệu về khóa học SEO TOP Google với công nghệ AI; Thuật toán và chiến lược SEO TOP Google; Các yếu tố SEO tổng thể; SEO Onpage và thế nào là một bài viết chuẩn SEO; Demo cách lên Outline cho một bài viết chuẩn SEO; Cách AIVA Creator tiết kiệm hàng trăm triệu đồng cho SEO tổng thể; Giới thiệu về bộ trợ lý Aiva Creator; Luồng sử dụng trợ lý viết bài SEO chi tiết; Luồng sử dụng trợ lý viết bài SEO đơn giản; Các bộ trợ lý viết bài khác cần biết; Tạo hình ảnh AI minh họa Dall-e 3 và ChatGPT 4; Tổng kết quy trình viết bài chuẩn SEO; Social Entity là gì? Quy trình triển khai Social Entity.; Bộ trợ lý đăng bài mạng xã hội; Luồng sử dụng bộ trợ lý Social Media; Thiết kế hình ảnh sản phẩm với AI; Các trợ lý Social Media khác; Cài đặt Plugin Video Chat GPT 4.0; Bộ trợ lý viết kịch bản video - Vido; Tạo video tự động với AI; Tổng kết khóa học</li>
+</ul>
+<p>Nguồn: https://unica.vn/seo-top-google-voi-cong-nghe-ai, đọc 2026-12-03. Tin: A.</p>
+<h3>16. Làm Video AI bán hàng TỰ ĐỘNG trên TikTok, Facebook, Youtube</h3>
+<ul>
+<li>Link: https://unica.vn/ban-hang-thuc-chien-bang-video-viral-ra-don-ngay</li>
+<li>Giảng viên: Đặng Ngọc Hiếu</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 990.000đ -&gt; 499.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 131; đánh giá: 4.8 (18 lượt); đăng: 2025-07-28</li>
+<li>Thời lượng: 2 giờ; số bài (API): 18</li>
+<li>Mô tả (trang): Làm chủ chiến lược video bán hàng bằng AI</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Làm chủ nghệ thuật bán hàng bằng cảm xúc, không cần giỏi công nghệ | Biết cách lên kịch bản video bán hàng, dễ quay, dễ dựng, dễ ra đơn. | Tự tin sử dụng các công cụ đơn giản như CapCut, ChatGPT, Canva để tạo video bán hàng | Xây được hệ thống kênh video bán hàng bền vững, tự động</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Nền tảng gốc rễ video viral qua tâm lý học (5 bài): 5 đòn tâm lý thao túng khách hàng nhất định phải biết; Gốc rễ của những tâm lý trong bán hàng hình thành từ đâu???; Công thức xây dựng kịch bản video bán hàng cảm xúc; Thực hành viết kịch bản nhận diện tâm lý khách hàng; Sức mạnh của video trong hành vi mua hàng hiện đại</li>
+<li>Phần 2: Thực chiến lên kịch bản - triển khai video thao túng cảm xúc (8 bài): ChatGPT + Công Nghệ AI là gì?; Công thức “xương sống” cho mọi video bán hàng ngắn, dễ bắt tay vào quay ngay; Các Góc Quay Cơ Bản Để Dựng Video Trên Điện Thoại; DEMO video sắp xếp hoàn chỉnh theo bố cục; Quy trình edit video đơn giản bằng điện thoại; Thiết kế thumnail đơn giản với Canva trên điện thoại; Quy trình quay dựng video quảng cáo sản phẩm chân thực bằng điện thoại.; Cách làm video AI bán hàng không CẦN LỘ MẶT</li>
+<li>Phần 3: Hệ thống video bán hàng tự động - phát triển bền vững (5 bài): Khóa nội dung theo nhóm khách hàng mục tiêu khi sản xuất video hàng loạt; Tối ưu video kênh bán hàng - kỹ thuật liên kết đa nền tảng, tuân thủ chính sách!; Cách dùng ChatGPT làm nhanh 1000 video theo kịch bản có sẵn; Quy trình xây kênh trao giá trị biến người xem thành khách mua hàng; Cách dân MMO xây nội dung youtube view ngoại KHÔNG LỘ MẶT kiếm Triệu Đô</li>
+</ul>
+<p>Nguồn: https://unica.vn/ban-hang-thuc-chien-bang-video-viral-ra-don-ngay, đọc 2026-12-03. Tin: A.</p>
+<h3>17. Midjourney Mastery - Làm Chủ Siêu AI Vẽ Tranh</h3>
+<ul>
+<li>Link: https://unica.vn/khoa-hoc-midjourney-mastery-full</li>
+<li>Giảng viên: Hồ Đức Dũng</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 1.990.000đ -&gt; 999.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 127; đánh giá: 5 (3 lượt); đăng: 2023-10-23</li>
+<li>Thời lượng: 3.3 giờ; số bài (API): 28</li>
+<li>Mô tả (trang): Bạn hoàn toàn tự tin làm chủ tất cả kiến thức tinh túy và đầy đủ nhất về siêu AI vẽ tranh, thiết kế hình ảnh số 1 hiện nay Midjourney một cách bài bản nhất.</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Hiểu thành thạo và làm chủ siêu AI vẽ tranh Midjourney | Hiểu sâu sắc về Prompt trong Midjourney | Có thể vẽ được những tác phẩm như ý mà người dùng Midjourney không làm được. | Tăng hiệu suất công việc dành cho dân thiết kế và đồ họa</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Giới thiệu khóa học (1 bài): Giới thiệu về Midjourney</li>
+<li>Phần 2: Midjourney Mastery Full (27 bài): Phân biệt các gói trả phí; Tạo phòng tranh riêng; Bắt đầu công việc vẽ tranh; Chức năng V-Viriation và Remixmood, High-low mode; Chức năng U-Upscale, Vary Strong, Vary subtle và Very Region, Zoom out; Tham số Aspect; Tham số Quanlity; Tham số Version; Tham số Chao; Tham số Stylize; Tham số Style - raw; Tham số Stop; Tham số Fast, Relax, Turbo; Tham số Tile, No; Tham số Weird; Tham số Seed; Trọng lượng Prompt; Tham số video; Lệnh info và help; Lệnh setting; Lệnh Describe; Lệnh Show; Lệnh Blend; Hiểu về cấu trúc, đặc tính prompt; Prompt về miêu tả; Prompt về phương tiện nghệ thuật; Prompt về trường phái nghệ thuật</li>
+</ul>
+<p>Nguồn: https://unica.vn/khoa-hoc-midjourney-mastery-full, đọc 2026-12-03. Tin: A.</p>
+<h3>18. Làm Affiliate Tiktok Bằng VEO 3.1 &amp; SORA 2</h3>
+<ul>
+<li>Link: https://unica.vn/lam-affiliate-tiktok-bang-veo-3-1-sora-2</li>
+<li>Giảng viên: Richdad Loc  (Đinh Văn Lộc)</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 1.800.000đ -&gt; 599.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 127; đánh giá: 4.8 (8 lượt); đăng: 2025-11-24</li>
+<li>Thời lượng: 4.1 giờ; số bài (API): 18</li>
+<li>Mô tả (trang): Kiếm 10–30 triệu/tháng với Affiliate TikTok nhưng không biết quay video, không có sản phẩm, không biết nói trước camera.</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Tạo video AI bán hàng chỉ sau vài cú click | Sử dụng thần tốc VEO 3.1 và SORA 2 | Làm video bán hàng ở mọi ngách đang bùng nổ | Biết cách gắn giỏ hàng – chọn sản phẩm WIN</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: NGÁCH TIỆN ÍCH – GIA DỤNG (4 bài): Làm video tiện ích bằng VEO 3.1; Làm video tiện ích bằng VEO 3.1 sáng tạo; Làm video tiện ích bằng SORA 2; Review sản phẩm gia dụng</li>
+<li>Phần 2: NGÁCH THỜI TRANG – PHỤ KIỆN (7 bài): Video thời trang nữ với VEO 3.1; Video bán thời trang nữ bằng Veo 3.1; Nhân bản sự sáng tạo ngách thời trang; Hướng dẫn thay trang phục trên Capcut AI; Hướng dẫn video bán thời trang nam trên SORA 2 - P1; Hướng dẫn video bán thời trang nam trên SORA 2 - P2; Hướng dẫn video biến hình trên SORA 2</li>
+<li>Phần 3: NGÁCH THỂ THAO – TRANG SỨC – ẨM THỰC (7 bài): Video bán đồ thể thao; Video bán đồ thể thao p2; Video bán trang sức nền trắng; Làm video bán trang sức nền nhất quán trên Sora 2; Làm video ngách ẩm thực trên Sora 2 - P1; Làm video ngách ẩm thực trên Sora 2 - P2; Làm video review Bánh mì trên Sora 2</li>
+</ul>
+<p>Nguồn: https://unica.vn/lam-affiliate-tiktok-bang-veo-3-1-sora-2, đọc 2026-12-03. Tin: A.</p>
+<h3>19. Kiếm tiền youtube bằng tạo bài hát với Suno AI</h3>
+<ul>
+<li>Link: https://unica.vn/kiem-tien-youtube-bang-tao-bai-hat-voi-suno-ai</li>
+<li>Giảng viên: Nguyễn Quốc Đạt (Đạt Youtube)</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 99.000đ -&gt; 99.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 123; đánh giá: 4.1 (14 lượt); đăng: 2025-01-13</li>
+<li>Thời lượng: 2 giờ; số bài (API): 32</li>
+<li>Mô tả (trang): Tạo video sóng nhạc với Suno Ai để kiếm tiền trên Youtube.</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Tạo được kênh Youtube chuẩn SEO và bước đầu đăng ký bật kiếm tiền | Nghiên cứu và biết được gu âm nhạc của khán giả đồng thời dự đoán trends âm nhạc sắp tới | Sử dụng Suno AI để tạo audio âm nhạc theo chất riêng | Tạo video sóng nhạc hoàn chỉnh để kiếm tiền trên Youtube</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Làm thế nào để kiếm ra tiền và không kiếm ra tiền từ Youtube (5 bài): Làm thế nào để kiếm ra tiền; Làm thế nào để không kiếm ra tiền; Cần chuẩn bị những gì; Những thử thách cực khó cần vượt qua; Chỉ 4 % những người mua khóa học này sẽ kiếm được tiền</li>
+<li>Phần 2: Tất cả căn bản ( làm xong tăng tỷ lệ kiếm được tiền lên 2%) (11 bài): Tạo kênh Youtube, đặt tên kênh; Xác thực 3 dòng xanh; Cài đặt chế độ mặc định tải lên; Tạo ảnh đại diện cho kênh Youtube; Tạo ảnh bìa cho kênh Youtube; Thêm phần giới thiệu cho kênh Youtube; Thêm các mạng xã hội khác cho kênh Youtube; Thiết kế bố cục cho các video trong kênh Youtube; Thêm ảnh mờ cho video; Hướng dẫn tải video lên Youtube; Cách bật kiếm tiền trên Youtube và cách nhận tiền</li>
+<li>Phần 3: Đăng ký và sử dụng hiệu quả Suno AI, tạo sóng nhạc miễn phí (7 bài): Vì sao lại chọn Suno chứ không phải công cụ khác?; Cách đăng ký tài khoản Suno AI và trả tiền cho nó; Khám phá trang chủ của Suno AI; Cách viết lời và promt cho bài hát bằng Suno AI; Cách viết promt cho bài hát; Cách tạo bản nhạc cover; Cách tạo sóng nhạc miễn phí mà không cần cài phần mềm</li>
+<li>Phần 4: Cách kiếm thật nhiều tiền trên Youtube ( trọng số thành công chiếm 94%) (5 bài): Làm thứ mình thích và là thứ người khác cần; Tìm hiểu về các dòng nhạc trên thế giới; Các phát triền content; Cách nghiên cứu trends bằng VIDIQ, google trends, khối lượng tìm kiếm Youtube; Cách nghiên cứu bằng Youtube suggest search</li>
+<li>Phần 5: SEO và tối ưu hóa để có nhiều lượt xem (2 bài): Hướng dẫn SEO tiêu đề mô tả video; Hướng dẫn thiết kế thumbnail video đẹp</li>
+<li>Phần 6: Quà tặng và bản cập nhật mới (2 bài): Quà tặng 3 chủ đề nhạc youtube view ngoại dùng nhạc suno ai; Phần mềm tải nhạc suno ai về máy tính</li>
+</ul>
+<p>Nguồn: https://unica.vn/kiem-tien-youtube-bang-tao-bai-hat-voi-suno-ai, đọc 2026-12-03. Tin: A.</p>
+<h3>20. ChatGPT Thực Chiến: Biến AI Thành Cỗ Máy In Tiền</h3>
+<ul>
+<li>Link: https://unica.vn/chatgpt-thuc-chien-bien-ai-thanh-co-may-in-tien</li>
+<li>Giảng viên: Nguyễn Văn Sơn</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 999.000đ -&gt; 499.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 152; đánh giá: 4.9 (22 lượt); đăng: 2026-06-29</li>
+<li>Thời lượng: 3.4 giờ; số bài (API): 30</li>
+<li>Mô tả (trang): Biến ChatGPT thành trợ lý 24/7 giúp tạo nội dung, xây kênh, bán hàng và tạo thêm nguồn thu nhập.</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Biết cách sử dụng ChatGPT để tăng năng suất làm việc và tiết kiệm hàng giờ lao động mỗi ngày. | Thành thạo kỹ năng viết Prompt thực chiến để tạo nội dung, marketing, bán hàng và chăm sóc khách hàng. | Xây dựng hệ thống kiếm tiền với AI thông qua Affiliate Marketing, sáng tạo nội dung và kinh doanh online. | Biết cách ứng dụng ChatGPT kết hợp các công cụ AI khác để tự động hóa công việc và tạo nguồn thu nhập mới. | Tạo được nội dung Facebook, TikTok, YouTube và Zalo nhanh hơn gấp nhiều lần so với cách làm truyền thống. | Xây dựng quy trình biến ý tưởng thành sản phẩm số, khóa học hoặc dịch vụ có thể bán được trên thị trường.</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Giải phẫu giao diện &amp; cài đặt (4 bài): Bức tranh toàn cảnh &amp; Chọn "Vũ khí"; Giải phẫu giao diện chính; Cài đặt "Cá nhân hóa" (Custom Instructions); Kích hoạt "Bộ nhớ" (Memory)</li>
+<li>Phần 2: Khám phá tính năng chuyên sâu (6 bài): Tính năng Web Browsing (Tìm kiếm mạng); Tính năng Canvas (Phòng phẫu thuật nội dung); Tính năng Voice (Giọng nói); Tính năng Vision (Thị giác); Tính năng Image 2.0 (Vẽ ảnh &amp; Viết tiếng Việt); Tính năng Data Analysis (Phân tích dữ liệu)</li>
+<li>Phần 3: Tư duy giao việc cho máy móc (4 bài): 3 Nguyên tắc vàng khi dùng AI; Công thức 4C thần thánh; Kỹ thuật Đưa bài mẫu (Few-Shot); Kỹ thuật Chuỗi tư duy (Chain of Thought)</li>
+<li>Phần 4: Ứng dụng thực chiến - marketing &amp; bán hàng (7 bài): Vẽ chân dung khách hàng; Lên kế hoạch Content 30 ngày; Viết bài Facebook Viral &amp; Quảng cáo; Viết bài Blog chuẩn SEO; Viết kịch bản Video Ngắn (TikTok/Reels); Viết kịch bản Livestream bán hàng.; Xử lý từ chối &amp; Telesale</li>
+<li>Phần 5: Ứng dụng thực chiến - quản trị &amp; văn phòng (4 bài): Tóm tắt tài liệu &amp; Sơ đồ tư duy; Tự động hóa Slide thuyết trình; Viết JD Tuyển dụng &amp; Câu hỏi phỏng vấn; Viết Quy trình vận hành (SOP)</li>
+<li>Phần 6: Đỉnh cao nhân bản - Tạo trợ lý ảo (CUSTOM GPTS) (5 bài): Custom GPTs là gì?; Lắp ráp Trợ lý ảo (Cấu hình cơ bản); Bơm "Kiến thức" cho Bot; Thực hành 1: Tạo Trợ lý Copywriter.; Thực hành 2: Tạo "Mồi câu" tìm khách hàng.</li>
+</ul>
+<p>Nguồn: https://unica.vn/chatgpt-thuc-chien-bien-ai-thanh-co-may-in-tien, đọc 2026-12-03. Tin: A.</p>
+<h3>21. Khóa học ChatGPT: 12 cách kiếm tiền và x10 năng suất công việc</h3>
+<ul>
+<li>Link: https://unica.vn/khoa-hoc-chatgpt-12-cach-kiem-tien-va-x10-nang-suat-cong-viec</li>
+<li>Giảng viên: Nguyễn Văn Lâm</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 1.200.000đ -&gt; 699.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 109; đánh giá: 4.8 (28 lượt); đăng: 2024-04-25</li>
+<li>Thời lượng: 2.7 giờ; số bài (API): 42</li>
+<li>Mô tả (trang): Khoá học cung cấp cho bạn 99 kỹ thuật để làm chủ ChatGPT và áp dụng nó vào công việc của mình. Ngoài ra, bạn còn được chia sẻ 12 cách để kiếm tiền với ChatGPT. Hãy đăng ký ngay hôm nay để trở thành một trong những người đầu tiên học khóa học này và tham gia cộng đồng hỗ trợ về ChatGPT và AI.</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Bạn sẽ có một tài khoản ChatGPT để có thể thử nghiệm. | Biết sử dụng ChatGPT đúng cách, tiết kiệm ít nhất 50% thời gian, x10 năng suất. | Nắm được 99 kỹ thuật “ra lệnh” để dùng chatGPT cho công việc và đời sống. | Dùng ChatGPT để tìm ra business model, branding, plan marketing, plan content đa kênh | Sử dụng ChatGPT để sáng tạo nội dung quảng cáo, kịch bản, website, youtube, tiktok, email,… Chuẩn Marketing. | Biết kết hợp ChatGPT với các AI khác để kiếm tiền. | Sở hữu 12 ý tưởng ứng dụng ChatGPT để kiếm tiền bền vững.</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Giới thiệu chung về khóa học và Tư duy để sử dụng ChatGPT hiệu quả (2 bài): Giới thiệu mục lục khóa học; ChatGPT là gì? Tư duy để sử dụng ChatGPT hiệu quả</li>
+<li>Phần 2: Ứng dụng ChatGPT trong công việc hàng ngày (11 bài): Sử dụng ChatGPT như một người trợ lý; Tìm kiếm mọi kiến thức với ChatGPT; Xử lý thông tin như một chuyên gia; Làm CV, chuẩn bị phỏng vấn, tuyển dụng; Tự tạo to do list, quản lý thời gian hiệu quả; Tăng x3 hiệu quả Word, Excel, Powerpoint; Đưa ra ý tưởng về mọi thứ trên đời; Đưa ra đánh giá, lời khuyên chuyên gia; ChatGPT hỗ trợ thiết kế hình ảnh; Để ChatGPT viết báo cáo chuyên nghiệp; Khắc phục một số lỗi thường gặp khi dùng ChatGPT</li>
+<li>Phần 3: Ứng dụng ChatGPT trong marketing, kinh doanh, Plan Content (4 bài): Xây dựng kế hoạch kinh doanh với ChatGPT; Xây dựng Branding với ChatGPT; Xây dựng kế hoạch Marketing với ChatGPT; Xây dựng kế hoạch nội dung 365 ngày</li>
+<li>Phần 4: Ứng dụng ChatGPT để sáng tạo nội dung chuyên sâu (6 bài): Viết bài chuẩn SEO chuyên sâu trên 3000 từ; Tích hợp ChatGPT tự động viết bài trên website; Viết kịch bản, quảng cáo chuẩn Marketing; Tư duy lựa chọn thông điệp quảng cáo; Xây dựng nội dung cho kênh Youtube, TikTok dễ dàng; Kết hợp với Content dựng sẵn + ChatGPT xây dựng nội dung MXH trong 5s</li>
+<li>Phần 5: Kết hợp ChatGPT với những AI và các công cụ mạnh mẽ khác (5 bài): Cách dùng AI tạo slide tiết kiệm 90% thời gian (1 nút nhấn); Kết hợp ChatGPT &amp; Midjourney để viết truyện; Sử dụng Midjourney để sáng tạo ảnh cho truyện p2; Giải pháp AI tạo âm thanh hay hơn người; Chia sẻ những công cụ hữu ích Kind Content thường dùng</li>
+<li>Phần 6: 99 mẹo/ câu Prompt để sử dụng ChatGPT hiệu quả hơn x10 lần (1 bài): 99 mẹo/ câu Prompt để sử dụng ChatGPT hiệu quả hơn x10 lần</li>
+<li>Phần 7: Ứng dụng ChatGPT để kiếm tiền (12 bài): Nhận viết content cho khách hàng; Tạo hình ảnh và bán trên etsy, amazon; Xây dựng blog/ website chuyên nghiệp; Xây dựng Website và bán trên Flippa; Xây dựng Fanpage, Instagram; Xây dựng kênh Youtube TikTok Reel; Xây dựng thương hiệu cá nhân; Viết eBook, Template Content; Xây dựng khóa học; Affiliate Marketing; Xây dựng cộng đồng trên Facebook; Xây dựng công ty dễ dàng hơn</li>
+<li>Phần 8: Tổng kết khóa học (1 bài): Tổng kết khóa học: Nhắc nhở và thông báo tài liệu liên quan</li>
+</ul>
+<p>Nguồn: https://unica.vn/khoa-hoc-chatgpt-12-cach-kiem-tien-va-x10-nang-suat-cong-viec, đọc 2026-12-03. Tin: A.</p>
+<h3>22. SUNO AI - Biến Ý Tưởng Thành Âm Nhạc</h3>
+<ul>
+<li>Link: https://unica.vn/suno-ai-bien-y-tuong-thanh-am-nhac</li>
+<li>Giảng viên: Đỗ Mạnh Dũng</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 990.000đ -&gt; 299.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 107; đánh giá: 4.8 (4 lượt); đăng: 2025-06-13</li>
+<li>Thời lượng: 1.1 giờ; số bài (API): 18</li>
+<li>Mô tả (trang): Một Cú Click – Một Bản Nhạc – Một Dấu Ấn!</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Tạo nhạc dễ dàng, không cần kiến thức chuyên môn – Biến ý tưởng thành âm thanh chỉ với vài thao tác. | Ứng dụng ngay vào thực tế – Làm nhạc cho thương hiệu, sản phẩm, spa, phun xăm, giáo dục mầm non... | Thành thạo SUNO AI – Hiểu rõ tính năng, mẹo dùng hiệu quả và tiết kiệm chi phí. | Kết hợp ChatGPT để viết lời nhạc ấn tượng – Nâng tầm sáng tạo với trợ lý AI. | Tự tin chia sẻ &amp; xuất bản âm nhạc – Dễ dàng tải về, chia sẻ lên mạng xã hội và dùng cho các chiến dịch truyền thông.</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Khám Phá Suno AI (4 bài): Giới thiệu khóa học: Biến ý tưởng thành âm nhạc; SUNO AI – Vũ khí xây dựng thương hiệu; Tạo tài khoản SUNO AI chỉ trong 2 phút; Khám phá giao diện và tính năng chính</li>
+<li>Phần 2: Tối Ưu &amp; Nâng Cấp Trải Nghiệm (3 bài): Gói Premium – Có nên dùng?; Cách nâng cấp tài khoản nhanh chóng; Mẹo dùng SUNO tiết kiệm chi phí</li>
+<li>Phần 3: Làm Chủ Nguyên Liệu Âm Nhạc (4 bài): Nguyên liệu để tạo nhạc với SUNO AI; Dùng ChatGPT để viết lời nhạc cực chất; Chọn thể loại &amp; phong cách âm nhạc phù hợp; Khám phá ý tưởng từ cộng đồng SUNO</li>
+<li>Phần 4: Thực Hành Tạo Nhạc AI (7 bài): Tạo nhạc thương hiệu cá nhân với chế độ Simple; Tạo nhạc thương hiệu cho doanh nghiệp, spa, phun xăm; Tạo nhạc cho sản phẩm/dịch vụ/giải pháp; Chuyển bài thơ thành bài nhạc dành cho giáo viên mầm non; Tạo nhạc có lời &amp; không lời; Xuất bản tác phẩm - Tải nhạc &amp; chia sẻ; Tổng kết khóa học</li>
+</ul>
+<p>Nguồn: https://unica.vn/suno-ai-bien-y-tuong-thanh-am-nhac, đọc 2026-12-03. Tin: A.</p>
+<h3>23. ChatGPT Marketing Mastery: Tạo nội dung đa kênh chưa bao giờ dễ đến thế</h3>
+<ul>
+<li>Link: https://unica.vn/chatgpt-marketing-mastery-tao-noi-dung-da-kenh-chua-bao-gio-de-den-the</li>
+<li>Giảng viên: Vương Duy Định</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 2.000.000đ -&gt; 1.199.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 98; đánh giá: 5 (1 lượt); đăng: 2023-05-31</li>
+<li>Thời lượng: 4.8 giờ; số bài (API): 23</li>
+<li>Mô tả (trang): Khóa học sẽ giúp bạn tận dụng sức mạnh của ChatGPT để xây dựng chiến lược, plan content marketing đa kênh, thoát khỏi nỗi sợ bí ý tưởng và chưa biết sáng tạo nội dung sao cho hiệu quả.</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Bạn sẽ biết cách tận dụng sức mạnh của ChatGPT để phát triển các chiến lược tiếp thị và xây dựng thương hiệu của mình | Bạn sẽ tự tin xây dựng plan, ý tưởng và tạo nội dung thu hút trên các mạng xã hội | Hiểu biết sâu sắc hơn về xử lý ngôn ngữ tự nhiên và các ứng dụng của nó trong tiếp thị | Luôn cập nhật những phát triển mới nhất trong ChatGPT và các ứng dụng của ChatGPT trong tiếp thị</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Khám phá mỏ vàng ChatGPT (7 bài): Xây dựng hệ sinh thái marketing cho doanh nghiệp; Cách tăng năng suất nhân sự hàng chục lần với ChatGPT; Cách thu hút hàng ngàn khách hàng nhanh chóng với từ khóa &#34;Trend&#34;; Cách làm video marketing với ChatGPT chưa ai ngoài kia nói với bạn; Xây dựng dòng người sẵn sàng mua hàng của bạn với email marketing; Xây dựng thương hiệu cá nhân chưa bao giờ dễ đến thế!; Các cách xây dựng thu nhập thụ động với ChatGPT</li>
+<li>Phần 2: Cách khai phá các tính năng siêu đỉnh trên ChatGPT mà 80% người ngoài kia chưa biết! (3 bài): Cách viết hàng loạt hàng chục bài viết với ChatGPT; Tăng tốc sử dụng ChatGPT với tính năng copy, export...; Cách cập nhật dữ liệu 2023 cho ChatGPT</li>
+<li>Phần 3: Thực chiến từ tư duy đến công cụ với ChatGPT (5 bài): Cách dùng ChatGPT viết hàng chục, hàng trăm bài viết tự động và copy về nhanh chóng; Cách tạo hình ảnh hàng loạt và đặt lịch đăng tự động cho các kênh social media; Khám phá sức mạnh của ChatGPT ứng dụng vào SEO Google; Cách dùng Bing AI; Ứng dụng ChatGPT để xây dựng phễu bán hàng</li>
+<li>Phần 4: Thực hành: Quy trình tạo nội dung đa kênh với ChatGPT (8 bài): Giới thiệu chương; Khách hàng của bạn thực sự là ai?; Phương pháp thấu hiểu khách hàng với ChatGPT; Lưu ý khi sử dụng Phương pháp thấu hiểu khách hàng với ChatGPT; Cách chọn chủ đề/ danh mục content đúng nhu cầu khách hàng; Ma trận content: Vũ khí bí mật giúp bạn thu hút - giáo dục - chuyển đổi khách hàng; Xây dựng danh sách ý tưởng nội dung (bài viết/ video,...); Biến ý tưởng trở thành bài viết, video chất lượng</li>
+</ul>
+<p>Nguồn: https://unica.vn/chatgpt-marketing-mastery-tao-noi-dung-da-kenh-chua-bao-gio-de-den-the, đọc 2026-12-03. Tin: A.</p>
+<h3>24. AI Shopee - Vận Hành Sàn 1 Người</h3>
+<ul>
+<li>Link: https://unica.vn/ai-shopee-van-hanh-san-1-nguoi</li>
+<li>Giảng viên: CHU MẠNH TÙNG</li>
+<li>Giá niêm yết -&gt; giá bán (API, 2026-12-03): 999.000đ -&gt; 699.000đ</li>
+<li>Số học viên (trang/API, tự công bố): 20; đánh giá: 5 (3 lượt); đăng: 2025-06-18</li>
+<li>Thời lượng: 6.1 giờ; số bài (API): 50</li>
+<li>Mô tả (trang): Vận hành Shopee thông minh – với sức mạnh từ AI!</li>
+<li>Mục "Bạn sẽ học được gì" (trang): Cách làm đẹp ảnh sản phẩm ngay cả khi không biết chụp ảnh – không có studio | Ghép ảnh, tạo video giới thiệu sản phẩm tự động bằng AI | Viết mô tả sản phẩm, đặt tiêu đề thu hút tối đa traffic cho sản phẩm | Phân tích từ khoá, gợi ý giá bán, lọc sản phẩm tiềm năng | Tự động hóa quy trình bán – tối ưu thời gian – giảm lệ thuộc vào nhân sự | Bùng nổ doanh số, bán hàng trên Shopee: tối ưu chi phí và hiệu quả</li>
+</ul>
+<p><strong>Nội dung khóa học (theo trang)</strong></p>
+<ul>
+<li>Phần 1: Lộ trình 10 bước dùng AI đưa sản phẩm lên sàn shopee/tiktokshop (5 bài): Xu hướng dùng AI vào bán hàng; 10 bước dùng AI đưa sản phẩm lên sàn; Các công cụ AI người bán sàn TMĐT cần biết; Sử dụng AI giúp bạn tiết kiệm được bao nhiêu tiền; Các công cụ cần cài trên máy tính khi bán shopee</li>
+<li>Phần 2: Ứng dụng AI vào nghiên cứu thị trường (4 bài): Công cụ phân tích ngành hàng bán chạy trên sàn; Công cụ AI phân tích điểm mạnh yếu sản phẩm &amp; tìm nhóm khách hàng phù hợp; Công cụ AI phân tích tâm lý khách hàng; Bảng tính giá bán trên sàn tự động, chỉ cần nhập giá vốn</li>
+<li>Phần 3: Ứng dụng AI trong đăng tải sản phẩm (5 bài): Công cụ AI đặt tên và thiết kế logo cho shop; Tư duy thiết kế ảnh bìa; Công cụ AI thiết kế ảnh bìa sản phẩm không cần biết Photoshop; Công cụ AI xóa chữ trong hình; Công cụ AI đặt tên và mô tả nội dung sản phẩm chuẩn quy định sàn</li>
+<li>Phần 4: Ứng dụng AI vào maketing sản phẩm (10 bài): Công cụ AI tạo nội dung đánh giá sản phẩm; Cách chạy quảng cáo trên shopee; Cách đọc báo cáo quảng cáo thủ công; Công cụ AI phân tích tìm từ khóa quảng cáo có doanh số cao; Tạo video quảng cáo sản phẩm chỉ với 1 link shopee; Tạo giọng nói của chính bạn; Tạo video người nhép miệng – nói nhiều thứ tiếng; Tạo video nhép miệng (P2); Công cụ AI viết kịch bản video bán hàng; Sao chép kịch bản bán hàng triệu view</li>
+<li>Phần 5: Công cụ chuyên nghiệp giúp tạo ảnh bán hàng online (1 bài): Cài đặt Nordy và kiếm 12000 credit</li>
+<li>Phần 6: Ứng dụng AI tạo ảnh sản phẩm cho thời trang (9 bài): Khuyết điểm của các công cụ thay đồ ảo và khắc phục; Tạo người mẫu AI riêng cho shop bạn; Tạo concept ảnh riêng cho shop dựa trên người mẫu AI; Hoán đổi mặt người mẫu của bạn vào 1 ảnh khác; Hoán đổi mặt người mẫu bất kỳ; Thay đổi trang phục từ ảnh treo hoặc ảnh trải sàn; Tạo ảnh thời trang cho các trang phục phức tạp; Các tính năng Canva cần biết để kết hợp tạo ảnh; Các lỗi sai khiến bạn tạo ra ảnh không giống thật</li>
+<li>Phần 7: Ưng dụng AI ảnh sản phẩm bất kỳ (5 bài): Tạo ảnh cho ngành nữ trang; Tạo ảnh cho ngành mắt kính - đồng hồ; Tạo ảnh cho ngành GIÀY DÉP; Hướng dẫn tạo sản phẩm nước hoa - bình nước; Cách tạo hình ảnh sản phẩm AI cho tất cả ngành nghề</li>
+<li>Phần 8: Tạo video từ hình ảnh (5 bài): Công cụ AI viết kịch bản video bán hàng; Cách làm kịch bản video review sản phẩm như TVC; Biến hình ảnh sản phẩm thành 1 shot quay quảng cáo; Tạo giọng nói ảo - giọng nói của chính bạn; Cách tạo video quảng cáo hoàn chỉnh</li>
+<li>Phần 9: Tạo video AI với VEO 3 giới thiệu dịch vụ (6 bài): Giới thiệu quy trình tạo video AI với VEO 3; Ứng dụng video AI VEO 3 vào quảng cáo dịch vụ; Cách đăng ký và sử dụng VEO 3; Tạo kịch bản và prompt chuẩn trước khi tạo video Veo 3; Tạo video trong VEO 3 và các lưu ý quan trọng; Hoàn thiện 1 video giới thiệu dịch vụ hoàn chỉnh</li>
+</ul>
+<p>Nguồn: https://unica.vn/ai-shopee-van-hanh-san-1-nguoi, đọc 2026-12-03. Tin: A.</p>
+<h3>25. AI Business: Ứng dụng AI - tăng trưởng khách hàng và doanh số</h3>
+<ul>
+<li>Link: https://aibusiness.unica.vn/ (landing trên nền salekit.page, tổ chức bởi Unica, website sukien.net ở chân trang)</li>
+<li>Hình thức: học qua Zoom, 2 ngày thực chiến, 19h15-22h00, ngày 10-11/07/2025 (theo trang; sự kiện đã qua ngày đọc). Cài Zoom là bắt buộc; link Zoom gửi trong nhóm Zalo lớp.</li>
+<li>Giá: học phí gốc 6.000.000đ; trang ghi 99 suất miễn phí cho người đăng ký sớm nhất và "02 ngày khóa học hoàn toàn miễn phí".</li>
+<li>Giảng viên: Mr. Đức Tuệ Nam (trang giới thiệu: giảng viên đào tạo AI tại Unica, Unica Club; hơn 5 năm marketing online; sáng lập "Tiếng Nhật ăn liền" cộng đồng hơn 80.000 thành viên; đào tạo mô hình kinh doanh đào tạo ngoại ngữ online cho hơn 3.000 giáo viên; tự công bố).</li>
+<li>Đối tượng (theo các nỗi đau trang liệt kê): doanh nghiệp, chủ shop khó tìm khách, bí ý tưởng nội dung, chưa biết làm video bán hàng, chi phí marketing cao, ít nhân sự.</li>
+<li>Nội dung:<ul>
+<li>Buổi 1: công thức giao tiếp với AI; dùng AI lên kế hoạch marketing cả năm; AI sáng tạo nội dung xây kênh; tạo ảnh AI; viết kịch bản video; công cụ AI làm website, slide, bài thuyết trình.</li>
+<li>Buổi 2: công thức tạo nội dung chuyển đổi cao cho các nền tảng mạng xã hội; tạo video chuyên nghiệp không lộ mặt, không cần nhớ kịch bản; AI thu hút khách hàng tiềm năng; AI tạo bài và video bán hàng; AI tự động hoá hoạt động kinh doanh cho người ít nhân sự.</li>
+</ul>
+</li>
+<li>Kết quả học viên (video trên trang): bài hát tạo bằng AI; slide và trang bán hàng bằng AI; video AI.</li>
+<li>Công cụ cụ thể: trang không nêu tên công cụ (chỉ nhắc Zoom, ChatGPT ở phần FAQ).</li>
+<li>Nguồn: https://aibusiness.unica.vn/, đọc 2026-12-03 (curl). Tin: A.</li>
+</ul>
+<h2>Giới hạn</h2>
+<ul>
+<li>https://unica.vn/course/ai (danh mục): không tải được danh sách, số khoá lấy từ API tìm kiếm.</li>
+<li>Mục 2 (Youtube AI, https://unica.vn/youtube-ai): trang trả lỗi UNEXPECTED_ERROR (curl và scroll-read), thiếu syllabus; chỉ có dữ liệu API.</li>
+<li>Mục 1: trang ghi 130 bài trong tiêu đề giáo trình nhưng khối thông tin ghi 117 bài; giữ nguyên số của trang.</li>
+<li>Không xem video giới thiệu/bài học thử.</li>
+<li>Danh sách 86 khoá AI có thể thiếu khoá không chứa từ khoá đã tìm.</li>
+<li>Giá lấy ngày 2026-12-03; Unica đổi giá giảm theo đợt, giá niêm yết là trường Price của API.</li>
+</ul>
+<h2>Site mới thấy</h2>
+<div class="tw"><table style="table-layout:fixed;min-width:562px"><colgroup><col style="width:173px"><col style="width:191px"><col style="width:198px"></colgroup>
+<thead>
+<tr>
+<th>URL</th>
+<th>Là gì</th>
+<th>Vì sao đáng chú ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>https://api.unica.vn/v1/courses/search?key=AI&amp;page=1&amp;limit=50</td>
+<td>API tìm kiếm công khai của unica.vn</td>
+<td>Trả giá, học viên, đánh giá, số bài theo từ khoá</td>
+</tr>
+<tr>
+<td>https://aibusiness.unica.vn/</td>
+<td>Landing workshop AI Business 2 ngày (salekit.page)</td>
+<td>Workshop miễn phí kéo vào khoá bán; giảng viên Đức Tuệ Nam</td>
+</tr>
+<tr>
+<td>https://sukien.net</td>
+<td>Website sự kiện ghi ở chân landing AI Business</td>
+<td>Đơn vị tổ chức sự kiện đi kèm Unica</td>
+</tr>
+</tbody>
+</table></div><div class="src">Nguồn: <code>research/vn-ai-course-unica-2of3-2026-12-03.md</code> (bản .md cho agent đọc)</div></main></body></html>
