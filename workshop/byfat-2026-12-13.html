@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dựng đội AI làm việc thay bạn trong 3 tiếng</title>
+<style>
+:root{--bg:#F4F5F8;--card:#FFFFFF;--ink:#0B1020;--mute:#3A4157;--line:#C4C8D6;--acc:#0F766E;--acc-soft:#E6F3F1;--warn:#92400E;--warn-soft:#FEF3C7;--stage:#0B1020}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B1020;--card:#161C33;--ink:#F4F5F8;--mute:#C4C8D6;--line:#3A4157;--acc:#3DD6C3;--acc-soft:#10312F;--warn:#FBBF24;--warn-soft:#3A2A06;--stage:#000000}}
+:root[data-theme="dark"]{--bg:#0B1020;--card:#161C33;--ink:#F4F5F8;--mute:#C4C8D6;--line:#3A4157;--acc:#3DD6C3;--acc-soft:#10312F;--warn:#FBBF24;--warn-soft:#3A2A06;--stage:#000000}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--stage);color:var(--ink);font-family:"Segoe UI","Helvetica Neue",Arial,"Noto Sans",system-ui,sans-serif}
+#deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+.slide{display:none;position:absolute;inset:0;background:var(--bg);flex-direction:column;padding:52px 72px 78px;overflow:hidden}
+.slide.on{display:flex;justify-content:center}
+.tag{font-size:20px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+h1{font-size:60px;line-height:1.12;font-weight:800;letter-spacing:-.01em;margin-bottom:18px}
+.lead{font-size:34px;line-height:1.3;max-width:1060px}
+.sm{font-size:24px;line-height:1.4;color:var(--mute)}
+.src{position:absolute;left:72px;right:72px;bottom:54px;font-size:16px;line-height:1.35;color:var(--mute);max-width:1100px}
+.big{font-size:150px;line-height:1;font-weight:800;color:var(--acc);letter-spacing:-.02em;margin:4px 0 8px}
+.acc{color:var(--acc)}
+.ft{position:absolute;left:72px;right:72px;bottom:24px;display:flex;justify-content:space-between;font-size:16px;color:var(--mute)}
+.sec{justify-content:center}
+.sec h1{font-size:84px}
+.sec .num{font-size:24px;color:var(--mute)}
+.row{display:flex;align-items:center;gap:16px}
+.row.top{align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:12px}
+.grow{flex:1}
+.gap{margin-top:28px}
+.node{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:18px 20px;text-align:center;font-size:24px;font-weight:700;line-height:1.3;flex:1}
+.node b{display:block;font-size:34px;font-weight:800;margin-bottom:4px}
+.node small{display:block;font-size:24px;font-weight:400;color:var(--mute)}
+.node.a{border-color:var(--acc);background:var(--acc-soft)}
+.node.l{text-align:left}
+.ico{width:72px;height:72px;color:var(--acc);flex:none}
+.ico.xl{width:110px;height:110px}
+.arr{width:56px;height:28px;color:var(--acc);flex:none}
+.arr.v{transform:rotate(90deg)}
+.bar{height:30px;border-radius:15px;background:var(--line);overflow:hidden;max-width:1000px;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--acc)}
+.ph{border:3px dashed var(--warn);background:var(--warn-soft);color:var(--warn);border-radius:20px;padding:22px 26px;font-size:30px;font-weight:700;line-height:1.3;text-align:center}
+.ph small{display:block;font-size:24px;font-weight:400;margin-top:6px}
+.chip{display:inline-block;border:2px dashed var(--warn);background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:4px 12px;font-size:20px;font-weight:700}
+.badge{display:inline-block;background:var(--warn);color:var(--bg);border-radius:10px;padding:4px 14px;font-size:20px;font-weight:800;letter-spacing:.06em}
+.code{background:var(--card);border:3px solid var(--line);border-left:10px solid var(--acc);border-radius:16px;padding:22px 28px;font-size:30px;line-height:1.4;font-family:ui-monospace,Consolas,"DejaVu Sans Mono",monospace}
+.cols{display:flex;gap:24px;align-items:stretch}
+.cols>*{flex:1}
+.chart{display:flex;align-items:flex-end;gap:48px;height:330px;margin:8px 0 6px;border-bottom:3px solid var(--line);padding:0 24px}
+.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.chart .v{font-size:34px;font-weight:800;margin-bottom:6px}
+.chart .b{width:100%;background:var(--line);border-radius:10px 10px 0 0}
+.chart .b.hi{background:var(--acc)}
+.labels{display:flex;gap:48px;padding:0 24px}
+.labels div{flex:1;text-align:center;font-size:24px;color:var(--mute)}
+.btn{font:inherit;font-size:24px;font-weight:700;background:var(--acc);color:var(--bg);border:0;border-radius:12px;padding:10px 26px;cursor:pointer}
+.timer{font-size:180px;font-weight:800;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.tl{display:flex;gap:8px;margin:18px 0 10px}
+.tl div{border-radius:14px;padding:14px 12px;text-align:center;font-size:24px;font-weight:700;background:var(--acc-soft);border:3px solid var(--acc);line-height:1.25}
+.tl div small{display:block;font-weight:400;color:var(--mute);font-size:24px}
+.tl .qa{background:var(--card);border-color:var(--line)}
+.tl .br{background:var(--card);border-color:var(--line);font-size:20px;padding:14px 4px}
+.notes{display:none}
+#hud{position:fixed;right:10px;top:8px;display:flex;gap:8px;align-items:center;font-size:14px;color:#aab;opacity:.55;z-index:5}
+#hud:hover{opacity:1}
+#hud button{font:inherit;background:#222a44;color:#e8ebf5;border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
+#notes{display:none;position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:#0B1020;color:#F4F5F8;border-top:3px solid #3DD6C3;padding:14px 28px 20px;font-size:20px;line-height:1.5;z-index:9}
+body.notes-on #notes{display:block}
+#notes b{color:#3DD6C3}
+@media print{
+ :root,:root[data-theme="dark"],:root[data-theme="light"]{--bg:#F4F5F8;--card:#FFFFFF;--ink:#0B1020;--mute:#3A4157;--line:#C4C8D6;--acc:#0F766E;--acc-soft:#E6F3F1;--warn:#92400E;--warn-soft:#FEF3C7;--stage:#fff}
+ @page{size:1280px 720px;margin:0}
+ html,body{height:auto;overflow:visible;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #deck{position:static;transform:none!important;width:1280px;height:auto}
+ .slide,.slide.on{display:flex;justify-content:center;position:relative;width:1280px;height:720px;break-after:page;page-break-after:always}
+ #hud,#notes,.btn{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="person" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="20" r="10"/><path d="M12 57c0-13 9-21 20-21s20 8 20 21"/></symbol>
+<symbol id="arrow" viewBox="0 0 56 28" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14H50M38 4L50 14L38 24"/></symbol>
+<symbol id="search" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="27" cy="27" r="16"/><path d="M39 39L56 56"/></symbol>
+<symbol id="pen" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 50L11 58L20 55L52 23L46 17Z"/><path d="M41 22L47 28"/></symbol>
+<symbol id="check" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="24"/><path d="M20 33L29 42L45 24"/></symbol>
+<symbol id="image" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="48" height="40" rx="5"/><circle cx="22" cy="26" r="5"/><path d="M8 48L24 34L36 44L46 36L56 46"/></symbol>
+<symbol id="doc" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="8" width="36" height="48" rx="5"/><path d="M22 22H42M22 31H42M22 40H34"/></symbol>
+<symbol id="docx" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"><rect x="14" y="8" width="36" height="48" rx="5"/><path d="M22 22H42M22 31H42M22 40H34"/></symbol>
+<symbol id="voice" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12H54V42H30L18 54V42H10Z"/></symbol>
+<symbol id="redo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M52 32A20 20 0 1 1 44 16"/><path d="M52 8V20H40"/></symbol>
+<symbol id="crown" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 48L14 20L26 32L32 14L38 32L50 20L54 48Z"/></symbol>
+<symbol id="gear" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="9"/><path d="M32 8V16M32 48V56M8 32H16M48 32H56M15 15L21 21M43 43L49 49M49 15L43 21M21 43L15 49"/></symbol>
+</defs>
+</svg>
+
+<div id="deck">
+
+<!-- ================= PHẦN 0: MỞ ĐẦU ================= -->
+
+<section class="slide" id="s-title">
+  <div class="tag">Workshop miễn phí · 13/12</div>
+  <h1 style="font-size:72px;max-width:1000px">Dựng đội AI làm việc thay bạn trong 3 tiếng</h1>
+  <div class="row" style="margin:26px 0 22px"><svg class="ico xl"><use href="#person"/></svg><svg class="arr"><use href="#arrow"/></svg><svg class="ico xl"><use href="#person"/></svg><svg class="arr"><use href="#arrow"/></svg><svg class="ico xl"><use href="#person"/></svg></div>
+  <p class="lead">Người hướng dẫn: <b>0xdchu</b></p>
+  <aside class="notes">Chào mừng. Tên buổi là tên làm việc, chưa chốt. Chưa nhắc tên công cụ nào. Nói một câu: hôm nay bạn rời đi với một đội 3 vai chạy được cho việc của chính bạn.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Lịch buổi học</div>
+  <h1>3 tiếng thực hành, 1 giờ hỏi đáp</h1>
+  <div class="tl">
+    <div style="flex:30">Quen thuộc<small>30'</small></div>
+    <div style="flex:80">Đội 3 vai<small>80'</small></div>
+    <div class="br" style="flex:10">Nghỉ<br>10'</div>
+    <div style="flex:60">Đội của bạn<small>60'</small></div>
+    <div style="flex:40">Công ty AI<small>theo phòng</small></div>
+    <div class="qa" style="flex:60">Hỏi đáp<small>60'</small></div>
+  </div>
+  <p class="sm">Thời lượng là bản nháp.</p>
+  <aside class="notes">Chạy theo lịch: 30 + 80 + 10 + 60 = 180 phút nội dung, rồi 60 phút hỏi đáp riêng. Phần "Công ty AI" (xây công ty agentic-native, từ plan đến thực thi) chèn giữa "Đội của bạn" và hỏi đáp; không có thời lượng cố định, độ dài theo phòng (độ rộng khối trên hình chỉ là ước chừng). Thời lượng phần mở đầu chưa được chốt trong brief: tính vào 30 phút đầu hoặc thêm; cần quyết định. Chưa chốt có cần nghỉ dài hơn hoặc chia 2 phiên.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">A · Thị trường đang đổi</div>
+  <div class="big">~60%</div>
+  <p class="lead">vốn đầu tư mạo hiểm toàn cầu năm 2025 đổ vào AI (ước tính).</p>
+  <div class="bar"><i style="width:60%"></i></div>
+  <p class="sm">Các thống kê khác cho tỷ lệ khác vì định nghĩa khác.</p>
+  <p class="src">Tra cứu: OECD, venture capital AI 2025</p>
+  <aside class="notes">Một con số: khoảng 60% vốn mạo hiểm toàn cầu năm 2025 đổ vào AI. Nhấn mạnh: các nguồn khác cho tỷ lệ khác nhau vì định nghĩa khác nhau. Số liệu là ước tính làm tròn từ nguồn thứ cấp; người nghe nên tự tra cứu.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">A · Thị trường đang đổi</div>
+  <div class="big">~80%</div>
+  <p class="lead">tổng vốn đầu tư quý 1/2026 là cho AI (ước tính).</p>
+  <div class="bar"><i style="width:80%"></i></div>
+  <p class="src">Tra cứu: Crunchbase, AI funding Q1 2026</p>
+  <aside class="notes">Quý 1/2026: AI khoảng 80% vốn đầu tư. Số liệu là ước tính làm tròn từ nguồn thứ cấp; người nghe nên tự tra cứu.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">A · Thị trường đang đổi</div>
+  <div class="big">−20%</div>
+  <p class="lead">Việc làm của lập trình viên 22–25 tuổi giảm gần 20% (ước tính) so với đỉnh cuối 2022.</p>
+  <p class="sm gap">Tác động hiện ở việc tuyển người mới, chưa phải sa thải hàng loạt. Bằng chứng còn tranh cãi.</p>
+  <p class="src">Tra cứu: Stanford, việc làm lập trình viên trẻ</p>
+  <aside class="notes">Nói rõ đây là ngành lập trình, nhóm tuổi 22–25, và tranh cãi còn mở. Hiệu ứng chủ yếu là tuyển ít người mới, không phải sa thải hàng loạt. Số liệu là ước tính làm tròn từ nguồn thứ cấp; người nghe nên tự tra cứu.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">A · Thị trường đang đổi</div>
+  <div class="big">~4.000</div>
+  <p class="lead">vị trí chăm sóc khách hàng bị Salesforce cắt (ước tính), sau khi agent xử lý khoảng một nửa số tương tác.</p>
+  <p class="src">Tra cứu: Salesforce, chăm sóc khách hàng, AI agent</p>
+  <aside class="notes">Một ví dụ cụ thể về một công ty: khoảng 4.000 vị trí, khoảng một nửa số tương tác do agent xử lý. Số liệu là ước tính làm tròn từ nguồn thứ cấp; người nghe nên tự tra cứu.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">A · Thị trường đang đổi</div>
+  <h1>Dự báo, không phải số đo</h1>
+  <div class="row gap">
+    <div class="node a" style="flex:none;min-width:620px"><span class="badge">DỰ BÁO</span><b style="margin-top:12px">Tới khoảng 15%</b><small>việc làm ở Mỹ trong 5 năm (BCG)</small></div>
+  </div>
+  <p class="sm gap">Đây là dự báo, chưa ai đo được.</p>
+  <p class="src">Tra cứu: BCG, AI và việc làm Mỹ</p>
+  <aside class="notes">Nhấn mạnh hai lần: đây là dự báo. Chưa ai đo được. Số liệu là ước tính làm tròn từ nguồn thứ cấp; người nghe nên tự tra cứu. Kết khối A: thị trường đang đổi, nhưng chưa ai biết chắc đổi tới đâu.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">B · Làm việc với agent là xu thế</div>
+  <h1>Một công ty: làm nhiều hơn, ít người hơn</h1>
+  <div class="row" style="gap:40px;margin-top:10px">
+    <div class="node a"><b class="acc" style="font-size:72px">+29%</b><small>khối lượng hàng vận chuyển</small></div>
+    <div class="node"><b style="font-size:72px">−30%</b><small>nhân viên</small></div>
+  </div>
+  <p class="sm gap">C.H. Robinson, so với đầu 2019.</p>
+  <p class="src">Tra cứu: C.H. Robinson, AI, năng suất</p>
+  <aside class="notes">C.H. Robinson: khoảng 29% nhiều khối lượng hàng hơn với khoảng 30% ít nhân viên hơn so với đầu 2019. Đây là một công ty vận tải; không nói toàn bộ là do agent. Mở đầu cho ý: làm nhiều hơn với ít người hơn. Số liệu là ước tính làm tròn từ nguồn thứ cấp; người nghe nên tự tra cứu.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">B · Làm việc với agent là xu thế</div>
+  <h1>ARPE: doanh thu mỗi nhân viên</h1>
+  <div class="row" style="margin-top:24px">
+    <div class="node"><b>Doanh thu năm</b></div>
+    <div class="lead acc" style="flex:none;font-weight:800">÷</div>
+    <div class="node"><b>Số nhân viên</b></div>
+    <div class="lead acc" style="flex:none;font-weight:800">=</div>
+    <div class="node a"><b>ARPE</b></div>
+  </div>
+  <p class="sm gap">Số càng cao, mỗi người tạo ra càng nhiều giá trị.</p>
+  <aside class="notes">Giải thích ARPE bằng lời: annual revenue per employee, tức doanh thu mỗi nhân viên. Chỉ là một thước đo thô, không đo chất lượng.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">B · Làm việc với agent là xu thế</div>
+  <h1 style="font-size:48px;margin-bottom:6px">ARPE: <span class="acc">ước tính</span>, mỗi năm, USD</h1>
+  <div class="chart">
+    <div class="c"><div class="v">~350 nghìn</div><div class="b" style="height:27px"></div></div>
+    <div class="c"><div class="v">~600 nghìn</div><div class="b" style="height:46px"></div></div>
+    <div class="c"><div class="v acc">~2–5 triệu</div><div class="b hi" style="height:270px"></div></div>
+  </div>
+  <div class="labels"><div>Mọi ngành</div><div>SaaS hàng đầu</div><div>Startup AI hàng đầu</div></div>
+  <p class="src">Tra cứu: ARPE, revenue per employee, AI startup</p>
+  <aside class="notes">Chiều cao cột đúng tỉ lệ (cột startup AI vẽ ở mức giữa khoảng). Các startup AI hàng đầu ước tính khoảng 2–5 triệu USD mỗi nhân viên, SaaS hàng đầu khoảng 0,6 triệu. Nói "nhiều công ty", không nói "tất cả". Số liệu là ước tính làm tròn từ nguồn thứ cấp; người nghe nên tự tra cứu.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">B · Làm việc với agent là xu thế</div>
+  <div class="big">~2,7 triệu</div>
+  <p class="lead">USD doanh thu mỗi nhân viên ở Lovable (ước tính).</p>
+  <p class="sm gap">Chỉ là một ví dụ, không phải quy luật.</p>
+  <p class="src">Tra cứu: Lovable, revenue per employee</p>
+  <aside class="notes">Khoảng 2,7 triệu USD mỗi nhân viên. Chỉ dùng Lovable; không đưa ví dụ khác lên slide. Số liệu là ước tính làm tròn từ nguồn thứ cấp; người nghe nên tự tra cứu.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">B · Làm việc với agent là xu thế</div>
+  <h1>Nhiều công ty chọn làm việc với agent thay vì thuê thêm người</h1>
+  <div class="row" style="margin-top:14px;gap:22px">
+    <div class="row" style="gap:4px;color:var(--mute)"><svg class="ico"><use href="#person"/></svg><svg class="ico"><use href="#person"/></svg><svg class="ico"><use href="#person"/></svg><svg class="ico"><use href="#person"/></svg></div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="row" style="gap:4px"><svg class="ico"><use href="#person"/></svg><svg class="ico"><use href="#gear"/></svg><svg class="ico"><use href="#gear"/></svg></div>
+  </div>
+  <p class="sm gap">Nhiều, không phải tất cả. Chúng ta mới có vài ví dụ.</p>
+  <aside class="notes">Thông điệp khối B: làm việc với agent thay vì với nhiều người. Giữ "nhiều công ty", không "tất cả": chỉ có vài ví dụ. Chuyển sang khối C: người hướng dẫn đã làm gì.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">C · Người hướng dẫn đã làm gì</div>
+  <h1>Trước: nhiều công cụ. Sau: hai công cụ.</h1>
+  <div class="row" style="gap:30px;margin-top:8px">
+    <div class="col grow">
+      <div class="row"><div class="node">n8n</div><div class="node">OpenClaw</div></div>
+      <div class="row"><div class="node">Công cụ khác</div><div class="node">Công cụ khác</div></div>
+    </div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="col grow">
+      <div class="node a">Hermes Agent</div>
+      <div class="node a">Claude Code</div>
+    </div>
+  </div>
+  <p class="sm gap">0xdchu thay phần lớn việc lặp lại bằng agent.</p>
+  <aside class="notes">Câu chuyện của người hướng dẫn: thay phần lớn việc lặp lại trong các dự án bằng agent; bỏ n8n và OpenClaw; giờ chỉ dùng Hermes Agent và Claude Code để dựng đội agent. Đây là chỗ duy nhất trước Phần 2 được nêu tên công cụ. "Công cụ khác" là ô minh hoạ, không phải danh sách thật.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">C · Người hướng dẫn đã làm gì</div>
+  <div class="cols" style="margin-top:10px">
+    <div class="node a"><b class="acc" style="font-size:110px;line-height:1.1">30</b><small>dự án cùng lúc</small></div>
+    <div class="node a"><b class="acc" style="font-size:110px;line-height:1.1">&lt;5</b><small>người</small></div>
+    <div class="node a"><b class="acc" style="font-size:110px;line-height:1.1">~100</b><small>task mỗi tuần</small></div>
+  </div>
+  <p class="sm gap">Số liệu của 0xdchu, tự báo cáo, chưa kiểm toán. <span class="chip">[SỐ LIỆU THÊM]</span></p>
+  <aside class="notes">Ba con số do 0xdchu tự báo cáo (2026-12-05), chưa kiểm toán: khoảng 30 dự án cùng lúc, dưới 5 người ("ít hơn một bàn tay nhân sự"), khoảng 100 task mỗi tuần. Không thêm con số suy ra (tiết kiệm chi phí, giờ, task mỗi người). [SỐ LIỆU THÊM] chỉ điền nếu chủ sở hữu đưa số.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">C · Người hướng dẫn đã làm gì</div>
+  <div class="row" style="gap:48px;margin-top:6px">
+    <div class="ph" style="width:340px;height:340px;display:flex;flex-direction:column;justify-content:center;flex:none">[ẢNH 0xdchu]<small>chưa có ảnh</small></div>
+    <div class="col">
+      <h1 style="margin-bottom:6px">0xdchu</h1>
+      <p class="lead">Người hướng dẫn hôm nay.</p>
+      <p class="lead">Chạy đội agent thật trong các dự án của chính mình.</p>
+    </div>
+  </div>
+  <aside class="notes">Ảnh chưa được cung cấp: giữ ô [ẢNH 0xdchu] cho đến khi chủ sở hữu đưa ảnh. Không tạo hay dùng khuôn mặt khác.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">C · Người hướng dẫn đã làm gì</div>
+  <h1>Đội truyền thống cần bao nhiêu người cho cùng khối lượng việc?</h1>
+  <div class="ph" style="margin-top:14px">[ƯỚC TÍNH NHÂN SỰ]<small>Chưa có. Sẽ ghi là "ước tính" với khoảng thấp, cơ sở, cao. Không phải số đo.</small></div>
+  <aside class="notes">Chỗ chờ cho kết quả ước tính (xem docs/workload-estimate-handoff.md; chưa làm). Khi có: hai cột "đội truyền thống (ước tính)" và "đội của 0xdchu", có thanh khoảng; ghi là ước tính, số của 0xdchu là tự báo cáo. Nếu chưa có dữ liệu, bỏ slide này; không tự bịa con số.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Cách học hôm nay</div>
+  <h1>Làm trực tiếp, mang về dùng được</h1>
+  <div class="row" style="margin-top:20px">
+    <div class="node"><b>Xem</b><small>tôi làm mẫu</small></div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node"><b>Làm theo</b><small>cùng từng bước</small></div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><b>Mang về</b><small>đội của riêng bạn</small></div>
+  </div>
+  <aside class="notes">Quy tắc buổi học: hands-on. Cuối buổi mỗi người có một đội 3 vai cho một việc từ công việc của chính mình, dùng được vào thứ Hai.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Nhắc quan trọng</div>
+  <h1>Che tên và số trước khi dán vào AI</h1>
+  <div class="row" style="margin-top:12px;gap:24px">
+    <div class="node l"><small>Ví dụ trước</small>Anh Tuấn, hợp đồng 250 triệu</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a l"><small>Ví dụ sau</small>[KHÁCH A], hợp đồng [SỐ TIỀN]</div>
+  </div>
+  <p class="sm gap">Nội dung bạn dán sẽ được gửi tới nhà cung cấp AI.</p>
+  <aside class="notes">Dặn một lần, nhắc lại ở Phần 3. Che tên người, công ty, số tiền, số điện thoại trước khi dán vào bất kỳ AI nào, kể cả trong tệp ghi chú. Ví dụ trên là ví dụ minh hoạ bịa ra, không phải dữ liệu thật.</aside>
+</section>
+
+<!-- ================= PHẦN 1 ================= -->
+
+<section class="slide sec">
+  <div class="num">Phần 1 · 30 phút</div>
+  <h1>Quen thuộc: bắt đầu từ ChatGPT</h1>
+  <p class="lead">Một việc văn phòng ai cũng biết.</p>
+  <aside class="notes">Phần 1: 30 phút. Bắt đầu từ thứ cả phòng đã biết. Chưa nhắc công cụ nào khác trong 15 phút đầu.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 1 · Quen thuộc</div>
+  <h1>Việc quen thuộc: báo cáo tuần</h1>
+  <div class="row" style="margin-top:14px">
+    <div class="node"><svg class="ico"><use href="#doc"/></svg><small>Ghi chú rời rạc</small></div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><b>ChatGPT</b></div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node"><svg class="ico"><use href="#doc"/></svg><small>Báo cáo tuần</small></div>
+  </div>
+  <aside class="notes">Chọn báo cáo tuần vì ai cũng gặp. Cả phòng cùng làm sau phần demo.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 1 · Quen thuộc</div>
+  <h1>Xem: ChatGPT viết báo cáo tuần</h1>
+  <div class="ph" style="margin-top:14px">[DEMO TRỰC TIẾP]<small>Chuyển sang cửa sổ ChatGPT hoặc ghi màn hình.</small></div>
+  <aside class="notes">Chỗ chờ cho demo hoặc ghi màn hình: ChatGPT viết một báo cáo tuần từ ghi chú rời rạc. Chưa có video; chủ sở hữu chọn demo trực tiếp hay ghi sẵn.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 1 · Quen thuộc</div>
+  <h1>Một người làm hết mọi việc</h1>
+  <div class="row" style="margin-top:14px;gap:28px">
+    <svg class="ico xl"><use href="#person"/></svg>
+    <div class="cols grow" style="flex-wrap:wrap">
+      <div class="node" style="flex:0 0 46%">Tìm số liệu</div>
+      <div class="node" style="flex:0 0 46%">Viết bài</div>
+      <div class="node" style="flex:0 0 46%">Soát lỗi</div>
+      <div class="node" style="flex:0 0 46%">Làm hình</div>
+    </div>
+  </div>
+  <aside class="notes">Đây là cách dùng ChatGPT phổ biến: một cuộc trò chuyện, một "người" làm tất cả.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 1 · Quen thuộc</div>
+  <h1>Ba giới hạn của một người</h1>
+  <div class="cols" style="margin-top:12px">
+    <div class="node"><svg class="ico"><use href="#voice"/></svg><b>Một giọng</b><small>mọi việc nghe như nhau</small></div>
+    <div class="node"><svg class="ico"><use href="#docx"/></svg><b>Hay quên</b><small>mất bối cảnh giữa chừng</small></div>
+    <div class="node"><svg class="ico"><use href="#redo"/></svg><b>Làm lại</b><small>mỗi lần bắt đầu từ đầu</small></div>
+  </div>
+  <aside class="notes">Ba giới hạn: một giọng, quên bối cảnh, mỗi lần làm lại từ đầu. Chỉ nói như một quan sát từ trải nghiệm chung, không đưa số liệu.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 1 · Thắng nhanh</div>
+  <h1>Chép lời nhắc này</h1>
+  <div class="code" style="margin-top:8px">Viết báo cáo tuần 5 dòng từ ghi chú sau: [dán ghi chú]. Gồm: đã làm, kết quả, vướng mắc, tuần sau.</div>
+  <p class="sm gap">Thay [dán ghi chú] bằng ghi chú của bạn, đã che tên và số.</p>
+  <aside class="notes">Thắng nhanh trong 10 phút đầu để không ai bỏ cuộc. Cho cả phòng chép lời nhắc. Nhắc lại việc che tên và số.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 1 · Thắng nhanh</div>
+  <h1>Thử ngay: 10 phút</h1>
+  <div class="col" style="margin-top:10px;gap:14px">
+    <div class="node l" style="flex:none">1 · Mở ChatGPT</div>
+    <div class="node l" style="flex:none">2 · Dán lời nhắc cùng ghi chú đã che</div>
+    <div class="node l a" style="flex:none">3 · Đọc kết quả và giơ tay</div>
+  </div>
+  <aside class="notes">10 phút làm. Đi quanh phòng giúp người bị kẹt. Sau đó hỏi: dùng được ngay, cần sửa nhiều, hay chưa tốt?</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 1 · Quen thuộc</div>
+  <h1>Kết quả của bạn thế nào?</h1>
+  <div class="cols" style="margin-top:14px">
+    <div class="node a"><b>Dùng được</b></div>
+    <div class="node"><b>Cần sửa nhiều</b></div>
+    <div class="node"><b>Chưa tốt</b></div>
+  </div>
+  <p class="sm gap">Giơ tay. Ghi nhớ phần cần sửa: đội sẽ làm giúp.</p>
+  <aside class="notes">Đếm nhanh bằng giơ tay. Phần "cần sửa" chính là việc mà người duyệt trong đội sẽ làm.</aside>
+</section>
+
+<section class="slide sec">
+  <div class="num">Chuyển phần</div>
+  <h1>Nếu thuê một người làm hết mọi việc thì sao?</h1>
+  <p class="lead acc" style="font-weight:800;font-size:44px">Bạn cần một đội.</p>
+  <aside class="notes">Câu chuyển: từ một người sang một đội. Dẫn sang Phần 2.</aside>
+</section>
+
+<!-- ================= PHẦN 2 ================= -->
+
+<section class="slide sec">
+  <div class="num">Phần 2 · 80 phút</div>
+  <h1>Mới nhưng dễ: đội 3 vai</h1>
+  <p class="lead">Chia một việc cho ba vai.</p>
+  <aside class="notes">Phần 2: 80 phút. Chia một việc thành 3 vai: nghiên cứu, viết, duyệt.</aside>
+</section>
+
+<section class="slide sec">
+  <div class="num">Một câu để nhớ</div>
+  <h1 style="font-size:70px;max-width:1060px">Đừng dùng AI như một người, hãy dùng như một đội.</h1>
+  <aside class="notes">Câu cần nhớ. Nhắc lại ở phần Hỏi đáp.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Đội 3 vai</div>
+  <h1>Ba vai, giao việc nối tiếp</h1>
+  <div class="row" style="margin-top:16px">
+    <div class="node a"><svg class="ico"><use href="#search"/></svg><b>Người nghiên cứu</b></div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#pen"/></svg><b>Người viết</b></div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#check"/></svg><b>Người duyệt</b></div>
+  </div>
+  <p class="sm gap">Mỗi vai nhận một việc, giao lại một kết quả.</p>
+  <aside class="notes">Đồ hoạ chính của buổi học. Quay lại slide này nhiều lần. "Vai" là role, "giao việc" là hand over a task.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Vai 1</div>
+  <div class="row" style="gap:28px"><svg class="ico xl"><use href="#search"/></svg><h1 style="margin:0">Người nghiên cứu</h1></div>
+  <div class="col" style="margin-top:22px;gap:14px">
+    <div class="node l" style="flex:none"><small>Nhận</small>Câu hỏi và tài liệu của bạn</div>
+    <div class="node l" style="flex:none"><small>Giao lại</small>5 ý chính, kèm nguồn</div>
+  </div>
+  <aside class="notes">Vai nghiên cứu: tìm và gom ý chính. Nhận câu hỏi và tài liệu đã che tên, số. Giao lại ghi chú 5 ý có nguồn.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Vai 2</div>
+  <div class="row" style="gap:28px"><svg class="ico xl"><use href="#pen"/></svg><h1 style="margin:0">Người viết</h1></div>
+  <div class="col" style="margin-top:22px;gap:14px">
+    <div class="node l" style="flex:none"><small>Nhận</small>5 ý chính từ người nghiên cứu</div>
+    <div class="node l" style="flex:none"><small>Giao lại</small>Bản nháp đúng giọng của bạn</div>
+  </div>
+  <aside class="notes">Vai viết: nhận ghi chú 5 ý, viết bản nháp theo giọng và độ dài bạn yêu cầu.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Vai 3</div>
+  <div class="row" style="gap:28px"><svg class="ico xl"><use href="#check"/></svg><h1 style="margin:0">Người duyệt</h1></div>
+  <div class="col" style="margin-top:22px;gap:14px">
+    <div class="node l" style="flex:none"><small>Nhận</small>Bản nháp và tiêu chí của bạn</div>
+    <div class="node l" style="flex:none"><small>Giao lại</small>Danh sách cần sửa, rồi bản đã sửa</div>
+  </div>
+  <aside class="notes">Vai duyệt: soát lỗi và thiếu sót theo tiêu chí bạn đặt. Đây là vai ChatGPT một mình thường bỏ qua.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Công cụ</div>
+  <h1>Công cụ chúng ta dùng hôm nay</h1>
+  <div class="row" style="gap:12px;margin-top:6px">
+    <div class="node a"><svg class="ico"><use href="#search"/></svg><b>Gemini</b><small>Người nghiên cứu: tra nội dung YouTube</small></div>
+    <div class="col" style="align-items:center;gap:6px"><svg class="arr"><use href="#arrow"/></svg><svg class="arr" style="transform:scaleX(-1)"><use href="#arrow"/></svg></div>
+    <div class="node a"><svg class="ico"><use href="#crown"/></svg><b>Claude Code</b><small>Trưởng nhóm: viết và duyệt</small></div>
+    <div class="col" style="align-items:center;gap:6px"><svg class="arr"><use href="#arrow"/></svg><svg class="arr" style="transform:scaleX(-1)"><use href="#arrow"/></svg></div>
+    <div class="node a"><svg class="ico"><use href="#image"/></svg><b>Codex</b><small>Người thiết kế: làm hình ảnh</small><span class="chip">[CÔNG CỤ ẢNH]</span></div>
+  </div>
+  <p class="sm gap">Công cụ chỉ là phương tiện. Bài học là cách giao việc.</p>
+  <aside class="notes">Claude Code là trưởng nhóm, gọi Gemini để tra cứu nội dung YouTube và gọi tính năng tạo ảnh của Codex để thiết kế hình ảnh. Mũi tên đi: giao việc; mũi tên về: kết quả. Chưa chốt: "codex imagen" là tạo ảnh của Codex hay Imagen của Google: giữ [CÔNG CỤ ẢNH]. Không nói chi tiết cài đặt trên slide.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Công cụ</div>
+  <h1>Bạn cần tài khoản không?</h1>
+  <div class="ph" style="margin-top:14px">[TÀI KHOẢN NGƯỜI THAM DỰ]<small>Chưa quyết định: người tham dự có cần tài khoản riêng không.</small></div>
+  <aside class="notes">Chưa quyết định: người tham dự có cần tài khoản riêng cho Claude Code, Gemini, Codex hay không (brief: "nothing to install beforehand, to confirm"). Chủ sở hữu quyết định rồi thay slide này.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Ví dụ 1</div>
+  <h1>Báo cáo tuần: ba lần giao việc</h1>
+  <div class="row" style="gap:8px;margin-top:10px">
+    <div class="node"><small>Vào</small>Ghi chú tuần</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#search"/></svg>Nghiên cứu</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#pen"/></svg>Viết</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#check"/></svg>Duyệt</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node"><small>Ra</small>Báo cáo</div>
+  </div>
+  <aside class="notes">Ví dụ 1. Đầu vào là ghi chú tuần đã che tên và số; ba lần giao việc; đầu ra là báo cáo. Nội dung demo chi tiết chưa chốt; không nêu kết quả đã đo.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Ví dụ 1</div>
+  <h1>Xem đội làm báo cáo tuần</h1>
+  <div class="ph" style="margin-top:14px">[DEMO TRỰC TIẾP]<small>Ghi màn hình hoặc làm trực tiếp. Dừng sau mỗi lần giao việc.</small></div>
+  <aside class="notes">Chỗ chờ demo 1. Dừng sau mỗi lần giao việc, hỏi cả phòng: vai tiếp theo nhận gì? Chưa có video. Không hứa kết quả trước khi chạy.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Ví dụ 2</div>
+  <h1>Việc khác: tóm tắt cuộc họp</h1>
+  <div class="row" style="gap:8px;margin-top:10px">
+    <div class="node"><small>Vào</small>Biên bản thô</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#search"/></svg>Rút quyết định</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#pen"/></svg>Viết email</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#check"/></svg>Duyệt</div>
+  </div>
+  <p class="sm gap">Cùng ba vai, việc khác.</p>
+  <aside class="notes">Ví dụ 2 cho thấy cùng đội 3 vai dùng được cho việc khác. Có thể đổi sang trả lời email nếu phòng thích hơn.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Ví dụ 2</div>
+  <h1>Xem đội tóm tắt cuộc họp</h1>
+  <div class="ph" style="margin-top:14px">[DEMO TRỰC TIẾP]<small>Ghi màn hình hoặc làm trực tiếp.</small></div>
+  <aside class="notes">Chỗ chờ demo 2 (tóm tắt cuộc họp hoặc trả lời email). Chưa có video.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Giao việc tốt</div>
+  <h1>Giao việc tốt có 3 dòng</h1>
+  <div class="cols" style="margin-top:10px">
+    <div class="node"><b>1 · Mục tiêu</b><small>Làm để làm gì, cho ai</small></div>
+    <div class="node"><b>2 · Đầu vào</b><small>Tài liệu đã che tên và số</small></div>
+    <div class="node a"><b>3 · Thế nào là xong</b><small>Độ dài, giọng văn, tiêu chí</small></div>
+  </div>
+  <aside class="notes">Danh sách kiểm tra cho một lần giao việc: mục tiêu, đầu vào, thế nào là xong. Quay lại slide này ở Phần 3.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Lỗi hay gặp 1/3</div>
+  <h1>Giao việc mơ hồ</h1>
+  <div class="row" style="gap:24px;margin-top:10px">
+    <div class="node l"><small>Sai</small>"Viết giúp tôi cái báo cáo."</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a l"><small>Đúng</small>Mục tiêu, đầu vào, thế nào là xong.</div>
+  </div>
+  <aside class="notes">Lỗi 1: giao việc mơ hồ. Sửa bằng 3 dòng giao việc.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Lỗi hay gặp 2/3</div>
+  <h1>Bỏ qua người duyệt</h1>
+  <div class="row" style="gap:24px;margin-top:10px">
+    <div class="node l"><small>Sai</small>Viết xong là gửi luôn.</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a l"><small>Đúng</small>Luôn có một lượt duyệt trước khi dùng.</div>
+  </div>
+  <aside class="notes">Lỗi 2: bỏ qua vai duyệt. AI viết trôi chảy nhưng vẫn có thể sai; bạn vẫn là người chịu trách nhiệm.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 2 · Lỗi hay gặp 3/3</div>
+  <h1>Dán dữ liệu thật chưa che</h1>
+  <div class="row" style="gap:24px;margin-top:10px">
+    <div class="node l"><small>Sai</small>Dán nguyên tên và số tiền thật.</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a l"><small>Đúng</small>Che tên và số trước.</div>
+  </div>
+  <aside class="notes">Lỗi 3: dữ liệu thật chưa che. Nhắc lại slide Che tên và số.</aside>
+</section>
+
+<section class="slide sec" id="s-break">
+  <div class="num">Nghỉ giải lao</div>
+  <div class="timer" id="cd">10:00</div>
+  <div class="row" style="margin-top:20px;gap:20px"><button class="btn" id="cdbtn" type="button">Bắt đầu (T)</button><span class="sm">Quay lại sau 10 phút.</span></div>
+  <aside class="notes">Nghỉ 10 phút. Bấm T hoặc nút để bắt đầu đếm ngược, bấm lại để dừng. Chưa quyết định có cần nghỉ dài hơn hoặc chia buổi thành 2 phần.</aside>
+</section>
+
+<!-- ================= PHẦN 3 ================= -->
+
+<section class="slide sec">
+  <div class="num">Phần 3 · 60 phút</div>
+  <h1>Của bạn: dựng đội riêng</h1>
+  <p class="lead">Một việc từ công việc của chính bạn.</p>
+  <aside class="notes">Phần 3: 60 phút. Mỗi người dựng đội 3 vai cho việc của mình từ mẫu. Nhắc lại: che tên và số.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 3 · Bước 1/5</div>
+  <h1>Chọn một việc của bạn</h1>
+  <p class="lead">Việc lặp lại, mất 30 phút trở lên, bạn biết thế nào là tốt.</p>
+  <aside class="notes">Gợi ý: báo cáo tuần, tóm tắt cuộc họp, trả lời email, bản nháp đề xuất. Chọn một việc nhỏ, không phải việc quan trọng nhất.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 3 · Bước 2/5</div>
+  <h1>Chia thành ba vai</h1>
+  <div class="row" style="margin-top:12px">
+    <div class="node a"><svg class="ico"><use href="#search"/></svg>Nghiên cứu</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#pen"/></svg>Viết</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#check"/></svg>Duyệt</div>
+  </div>
+  <p class="sm gap">Mỗi vai làm đúng một việc.</p>
+  <aside class="notes">Mỗi người viết tên 3 vai cho việc của mình. Vai có thể đổi tên cho hợp việc.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 3 · Bước 3/5</div>
+  <h1>Viết giao việc cho từng vai</h1>
+  <p class="lead">Mỗi vai: mục tiêu, đầu vào, thế nào là xong.</p>
+  <aside class="notes">Dùng danh sách 3 dòng của "Giao việc tốt". Đi quanh phòng đọc giao việc của vài người.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 3 · Bước 4/5</div>
+  <h1>Chạy từng vai, chuyển kết quả</h1>
+  <p class="lead">Kết quả của vai trước là đầu vào của vai sau.</p>
+  <aside class="notes">Chạy lần lượt. Dán kết quả vai 1 làm đầu vào vai 2, và tiếp tục. Chỉ dùng dữ liệu đã che.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 3 · Bước 5/5</div>
+  <h1>Duyệt và sửa</h1>
+  <p class="lead">Đọc danh sách cần sửa, quyết định sửa gì, chạy lại.</p>
+  <aside class="notes">Bạn là người quyết định cuối cùng. Chạy lại lượt viết một lần với danh sách cần sửa.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 3 · Mẫu</div>
+  <h1>Mẫu: đội của tôi</h1>
+  <div class="code" style="font-size:26px;margin-top:6px">Việc của tôi: ____________<br>Nghiên cứu nhận ____ → giao ____<br>Viết nhận ____ → giao ____<br>Duyệt nhận ____ → giao ____</div>
+  <aside class="notes">Mẫu điền chỗ trống: việc, 3 vai, các lần giao việc. Mỗi người điền trong 5 phút trước khi chạy.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 3 · Kiểm tra</div>
+  <h1>Đội của bạn chạy được khi…</h1>
+  <div class="col" style="margin-top:6px;gap:14px">
+    <div class="node l" style="flex:none">Mỗi vai biết mình nhận gì, giao gì.</div>
+    <div class="node l" style="flex:none">Có người duyệt trước khi bạn dùng.</div>
+    <div class="node l a" style="flex:none">Chạy lại lần hai cho kết quả gần giống.</div>
+  </div>
+  <aside class="notes">Ba điều kiện để coi đội là chạy được. Nếu một điều chưa đạt, sửa giao việc của vai đó.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Phần 3 · Chia sẻ</div>
+  <h1>Hai đến ba bạn chia sẻ</h1>
+  <p class="lead">Việc của bạn là gì? Ba vai là gì? Kết quả ra sao?</p>
+  <aside class="notes">Mời 2–3 người chia sẻ. Nhắc người chia sẻ che tên và số trong ví dụ.</aside>
+</section>
+
+<!-- ================= PHẦN MỞ RỘNG: CÔNG TY AGENTIC-NATIVE ================= -->
+
+<section class="slide sec">
+  <div class="num">Phần mở rộng · theo phòng</div>
+  <h1 style="font-size:64px">Xây công ty agentic-native, từ plan đến thực thi</h1>
+  <p class="lead">Con người quyết định, agent thực thi, mọi thứ đều có người kiểm.</p>
+  <aside class="notes">Nói "đội làm việc với AI" trước, "công ty" sau: người nghe là nhân viên văn phòng. Phần này nối từ đội 3 vai vừa dựng lên một nhóm hoặc một phòng ban. Không có thời lượng cố định: buổi học tự do, câu hỏi được chào đón bất cứ lúc nào, độ dài phần này theo phòng. Sáu bước: tư duy, lên plan, dựng đội, giao việc bằng thẻ việc, con mắt khác duyệt, vận hành. Chưa kiểm với khán giả thật.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Nguồn gốc</div>
+  <h1>Đây là cách làm của một người</h1>
+  <p class="lead">Cách làm của 0xdchu. Chưa đo so với cách khác, không phải chuẩn. Lấy phần hợp với bạn.</p>
+  <aside class="notes">Nói thẳng ngay đầu phần: phương pháp này đến từ cách người hướng dẫn tự chạy đội agent của mình. Đây là kinh nghiệm một người, chưa được so với cách làm khác, không phải tiêu chuẩn. Khuyến khích người nghe thử, bỏ phần không hợp. Không nêu tên công cụ riêng, tên kho mã hay luật nội bộ trên slide. Không có số liệu tiết kiệm thời gian hay chi phí.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Bước 1/6 · Tư duy</div>
+  <h1>Thiết kế công việc quanh agent từ đầu</h1>
+  <div class="cols" style="margin-top:6px">
+    <div class="node l">Cách cũ
+      <div class="row" style="gap:6px;margin:10px 0 6px"><svg class="ico" style="width:52px;height:52px;color:var(--mute)"><use href="#person"/></svg><svg class="arr" style="width:36px;color:var(--mute)"><use href="#arrow"/></svg><svg class="ico" style="width:52px;height:52px;color:var(--mute)"><use href="#person"/></svg><svg class="arr" style="width:36px;color:var(--mute)"><use href="#arrow"/></svg><svg class="ico" style="width:52px;height:52px;color:var(--mute)"><use href="#person"/></svg><svg class="arr" style="width:36px;color:var(--mute)"><use href="#arrow"/></svg><svg class="ico" style="width:52px;height:52px;color:var(--mute)"><use href="#person"/></svg></div>
+      <small>Nhiều người chuyền việc.</small></div>
+    <div class="node l a">Cách mới
+      <div class="row" style="gap:10px;margin:10px 0 6px"><svg class="ico" style="width:52px;height:52px"><use href="#crown"/></svg><svg class="ico" style="width:52px;height:52px"><use href="#person"/></svg><svg class="arr" style="width:36px"><use href="#arrow"/></svg><svg class="ico" style="width:52px;height:52px"><use href="#gear"/></svg><svg class="ico" style="width:52px;height:52px"><use href="#gear"/></svg><svg class="ico" style="width:52px;height:52px"><use href="#gear"/></svg></div>
+      <small>Vài người quyết định, agent thực thi.</small></div>
+  </div>
+  <aside class="notes">Agentic-native nghĩa là công việc được thiết kế quanh agent ngay từ đầu, không phải thêm agent vào thói quen cũ. Bên trái: nhiều người chuyền việc qua lại, mỗi lần chuyền là một lần chờ và một lần hiểu sai. Bên phải: vài người quyết định, agent làm. Nối với doanh thu mỗi nhân viên ở phần mở đầu: ít người hơn, mỗi người làm ra nhiều hơn. Chỉ nói như một hướng đi, không đưa số mới.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Bước 1/6 · Tư duy</div>
+  <h1>Một câu để nhớ</h1>
+  <div class="row" style="margin-top:14px">
+    <div class="node a"><svg class="ico"><use href="#crown"/></svg>Người quyết định</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#gear"/></svg>Agent thực thi</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#check"/></svg>Có người kiểm</div>
+  </div>
+  <p class="sm gap">Việc nào cũng có đủ ba chỗ này.</p>
+  <aside class="notes">Câu cần nhớ của cả phần: con người quyết định, agent thực thi, mọi thứ đều có người kiểm. Hỏi cả phòng: việc nào bạn đang làm mà thiếu một trong ba chỗ này? Thường thiếu chỗ cuối, chỗ kiểm.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Bước 2/6 · Plan</div>
+  <h1>Viết đích đến trước</h1>
+  <div class="code" style="font-size:30px;margin-top:6px">Mục tiêu: một câu<br>Xong là: nhìn thấy được điều gì</div>
+  <p class="sm gap">Kết quả trước, cách làm sau.</p>
+  <aside class="notes">Mỗi việc lớn bắt đầu bằng một câu mục tiêu và mô tả "xong" trông như thế nào. Ví dụ: "gửi báo cáo tuần cho sếp trước 9 giờ thứ Hai; xong là có một trang, ba ý chính, không có tên khách thật". Không viết cách làm ở bước này. Nếu chưa mô tả được "xong", chưa nên giao cho agent.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Bước 2/6 · Plan</div>
+  <h1>Liệt kê việc, rồi chia vai</h1>
+  <div class="row" style="margin-top:12px">
+    <div class="node"><svg class="ico"><use href="#doc"/></svg>Danh sách việc</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#person"/></svg>Mỗi vai một nhóm việc</div>
+  </div>
+  <p class="sm gap">Mỗi việc có một người chịu trách nhiệm.</p>
+  <aside class="notes">Viết hết các việc cần làm để đạt mục tiêu, rồi gom thành nhóm và đặt tên vai cho từng nhóm. Mỗi việc phải có một người chịu trách nhiệm cuối cùng (là người thật). Việc không có chủ sẽ không ai duyệt.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Bước 2/6 · Plan</div>
+  <h1 style="font-size:50px">Chấm đèn theo giá của sai lầm</h1>
+  <div class="cols" style="margin-top:4px;gap:18px">
+    <div class="node" style="border-color:#16A34A"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#16A34A"/></svg><b>Xanh · Dễ</b>Sai: sửa ngay.<small>Agent tự làm.</small></div>
+    <div class="node" style="border-color:#F59E0B"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#F59E0B"/></svg><b>Vàng · Vừa</b>Sai: phải dọn.<small>Agent khác duyệt.</small></div>
+    <div class="node" style="border-color:#DC2626"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#DC2626"/></svg><b>Đỏ · Khó</b>Sai: không lấy lại.<small>Người làm hoặc duyệt.</small></div>
+  </div>
+  <aside class="notes">Chấm từng việc theo giá của một sai lầm, không theo cảm giác việc khó hay dễ. Xanh: sai thì sửa bằng một cú bấm (bản nháp, ghi chú); agent tự làm. Vàng: sai để lại dọn dẹp (mẫu dùng chung, tài liệu gửi khách); một agent khác duyệt. Đỏ: sai không quay lại được (tiền chuyển đi, thứ gì đó gửi ra hoặc công bố, dữ liệu bị xoá); người thật làm hoặc duyệt. Mỗi ô có chữ lẫn màu để người khó phân biệt màu vẫn đọc được. Nếu phân vân giữa hai mức, chọn mức nặng hơn.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Bước 3/6 · Dựng đội</div>
+  <h1>Vai rõ, luật ngắn</h1>
+  <div class="cols" style="margin-top:6px">
+    <div class="node l"><svg class="ico"><use href="#person"/></svg>Mỗi vai một việc</div>
+    <div class="node l a"><svg class="ico"><use href="#doc"/></svg>Một file luật ngắn<small>Giọng văn · điều không được làm · chỗ cất bí mật</small></div>
+  </div>
+  <aside class="notes">Mỗi vai chỉ làm một việc, tên vai nói rõ việc đó. File luật là một trang ngắn mà agent luôn đọc trước khi làm: giọng văn, điều không bao giờ được làm, và bí mật (mật khẩu, khoá) để ở đâu, không bao giờ dán vào chat hay file. Không đưa luật nội bộ thật lên màn hình.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Bước 3/6 · Dựng đội</div>
+  <h1>Kiến thức một chỗ, quyền vừa đủ</h1>
+  <div class="cols" style="margin-top:6px">
+    <div class="node l"><svg class="ico"><use href="#doc"/></svg>Kiến thức để một nơi<small>Agent không bắt đầu từ số không.</small></div>
+    <div class="node l a"><svg class="ico"><use href="#gear"/></svg>Quyền đủ cho việc đó<small>Không hơn.</small></div>
+  </div>
+  <aside class="notes">Để thông tin chung (quy trình, mẫu, câu hỏi hay gặp) ở một nơi để mọi agent cùng đọc, nên lần nào cũng không phải giải thích lại. Mỗi agent chỉ được truy cập những gì việc của nó cần: đọc thư mục này, không đụng thư mục kia. Quyền càng rộng thì sai lầm càng đắt.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Bước 4/6 · Giao việc</div>
+  <h1 style="font-size:50px">Giao việc bằng một thẻ việc</h1>
+  <svg viewBox="0 0 720 280" style="width:760px;max-width:100%;height:auto;align-self:center;margin-top:2px" role="img" aria-label="Thẻ việc một trang với bốn dòng: mục tiêu, được chạm, không được chạm, xong khi">
+    <rect x="4" y="4" width="712" height="272" rx="18" fill="var(--card)" stroke="var(--acc)" stroke-width="4"/>
+    <rect x="4" y="4" width="712" height="52" rx="18" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="4"/>
+    <text x="28" y="40" font-size="26" font-weight="800" fill="var(--acc)">THẺ VIỆC</text>
+    <g font-size="26" fill="var(--ink)">
+      <text x="28" y="100" font-weight="800">Mục tiêu</text><line x1="300" y1="104" x2="690" y2="104" stroke="var(--line)" stroke-width="3"/>
+      <text x="28" y="152" font-weight="800">Được chạm</text><line x1="300" y1="156" x2="690" y2="156" stroke="var(--line)" stroke-width="3"/>
+      <text x="28" y="204" font-weight="800">Không được chạm</text><line x1="300" y1="208" x2="690" y2="208" stroke="var(--line)" stroke-width="3" stroke-dasharray="8 8"/>
+      <text x="28" y="256" font-weight="800">Xong khi</text><line x1="300" y1="260" x2="690" y2="260" stroke="var(--line)" stroke-width="3"/>
+    </g>
+  </svg>
+  <aside class="notes">Mỗi việc giao đi mang một thẻ một trang với bốn dòng: mục tiêu; agent được chạm vào đâu; không được chạm vào đâu; và xong khi nào, kiểm bằng cách nào. Thẻ cũng ghi mức đèn (xanh, vàng, đỏ) và người chịu trách nhiệm. Thẻ là thứ người duyệt dùng để kiểm, nên viết cho kiểm được. Mẫu thẻ việc nằm trong tài liệu mang về (chỗ chờ ở slide cuối phần).</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Bước 5/6 · Con mắt khác</div>
+  <h1>Agent viết không tự duyệt</h1>
+  <div class="row" style="margin-top:10px">
+    <div class="node"><svg class="ico"><use href="#pen"/></svg>Agent viết</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#search"/></svg>Agent khác duyệt</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#crown"/></svg>Người duyệt việc đỏ</div>
+  </div>
+  <aside class="notes">Agent đã viết không được tự duyệt bài của mình: nó có cùng điểm mù với chính nó. Một agent thứ hai, tốt nhất là một mô hình khác, duyệt đối chiếu với thẻ việc. Người thật chỉ duyệt các việc đỏ (và việc vàng khi cần). Nhờ vậy người không phải đọc mọi thứ.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Bước 5/6 · Con mắt khác</div>
+  <h1>Ví dụ thật: trước và sau</h1>
+  <div class="ph" style="margin-top:14px">[VÍ DỤ THẬT]<small>Trước và sau khi duyệt, đã che tên, số.</small></div>
+  <aside class="notes">Chỗ chờ: người hướng dẫn chọn một ví dụ thật, hiện thẻ việc và nhận xét của người duyệt thứ hai, đã che tên và số. Chủ sở hữu chưa chọn ví dụ. Nếu không có ví dụ, bỏ slide này, không bịa.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Bước 6/6 · Vận hành</div>
+  <h1>Một bảng theo dõi việc</h1>
+  <svg viewBox="0 0 960 300" style="width:900px;max-width:100%;height:auto;align-self:center;margin-top:4px" role="img" aria-label="Bảng ba cột: đang làm, xong, chờ người">
+    <g font-size="26" font-weight="800" fill="var(--ink)">
+      <text x="20" y="34">Đang làm</text><text x="340" y="34">Xong</text><text x="660" y="34" fill="var(--warn)">Chờ người</text>
+    </g>
+    <g stroke-width="3">
+      <rect x="10" y="50" width="290" height="240" rx="16" fill="none" stroke="var(--line)"/>
+      <rect x="330" y="50" width="290" height="240" rx="16" fill="none" stroke="var(--line)"/>
+      <rect x="650" y="50" width="290" height="240" rx="16" fill="var(--warn-soft)" stroke="var(--warn)"/>
+      <rect x="30" y="72" width="250" height="52" rx="10" fill="var(--card)" stroke="var(--line)"/>
+      <rect x="30" y="140" width="250" height="52" rx="10" fill="var(--card)" stroke="var(--line)"/>
+      <rect x="350" y="72" width="250" height="52" rx="10" fill="var(--acc-soft)" stroke="var(--acc)"/>
+      <rect x="350" y="140" width="250" height="52" rx="10" fill="var(--acc-soft)" stroke="var(--acc)"/>
+      <rect x="350" y="208" width="250" height="52" rx="10" fill="var(--acc-soft)" stroke="var(--acc)"/>
+      <rect x="670" y="72" width="250" height="52" rx="10" fill="var(--card)" stroke="var(--warn)"/>
+    </g>
+    <circle cx="905" cy="98" r="9" fill="#DC2626"/>
+  </svg>
+  <p class="sm" style="margin-top:6px">Mỗi việc một thẻ. Việc đỏ nằm ở cột chờ người.</p>
+  <aside class="notes">Mọi việc có một thẻ trong một bảng theo dõi: đang làm, xong, chờ người. Cột "chờ người" là nơi việc đỏ và việc cần quyết định dừng lại. Mỗi sáng người phụ trách nhìn cột này trước. Không nêu tên phần mềm cụ thể: bảng giấy, bảng tính hay công cụ quản lý việc đều được.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Bước 6/6 · Vận hành</div>
+  <h1 style="font-size:50px">Mỗi tuần một vòng nhìn lại</h1>
+  <svg viewBox="0 0 960 260" style="width:900px;max-width:100%;height:auto;align-self:center;margin-top:2px" role="img" aria-label="Vòng lặp: xong gì, sửa lại bao nhiêu, agent sai gì, thêm luật">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g font-size="24" font-weight="700" fill="var(--ink)" text-anchor="middle" stroke-width="3">
+      <rect x="10" y="20" width="270" height="70" rx="14" fill="var(--card)" stroke="var(--line)"/><text x="145" y="63">Xong những gì</text>
+      <rect x="680" y="20" width="270" height="70" rx="14" fill="var(--card)" stroke="var(--line)"/><text x="815" y="63">Sửa lại bao nhiêu</text>
+      <rect x="680" y="170" width="270" height="70" rx="14" fill="var(--card)" stroke="var(--line)"/><text x="815" y="213">Agent sai gì</text>
+      <rect x="10" y="170" width="270" height="70" rx="14" fill="var(--acc-soft)" stroke="var(--acc)"/><text x="145" y="213">Thêm một luật</text>
+    </g>
+    <g fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" marker-end="url(#ah)">
+      <path d="M290 55H660"/><path d="M815 100V150"/><path d="M670 205H300"/><path d="M145 160V110"/>
+    </g>
+  </svg>
+  <p class="sm" style="margin-top:6px">Luật mới đi ra từ lỗi thật. <span class="chip">[VÍ DỤ THẬT]</span></p>
+  <aside class="notes">Mỗi tuần nhìn lại một lần, bốn câu hỏi theo vòng: tuần này xong những việc gì; bao nhiêu việc phải sửa lại; agent sai ở đâu; vậy thêm luật gì vào file luật. Luật được cập nhật từ lỗi thật, nên đội tốt dần lên. Chỗ chờ [VÍ DỤ THẬT]: người hướng dẫn chọn một lỗi và một luật mới sinh ra từ đó, đã che tên và số. Chủ sở hữu chưa chọn ví dụ. Không đưa số về thời gian hay chi phí tiết kiệm.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Chỗ hay vấp · 1/2</div>
+  <h1>Ba chỗ hay vấp</h1>
+  <div class="col" style="margin-top:6px;gap:14px">
+    <div class="node l" style="flex:none">Tin kết quả mà không kiểm.</div>
+    <div class="node l" style="flex:none">Việc không có chủ, nên không ai duyệt.</div>
+    <div class="node l a" style="flex:none">Dán tên, số, mật khẩu thật vào lệnh hay file.</div>
+  </div>
+  <aside class="notes">Một: tin kết quả mà không kiểm; agent viết trôi chảy cả khi sai. Hai: việc không có chủ thì không ai chịu duyệt, nên mỗi thẻ việc phải có tên một người. Ba: tên, số, mật khẩu thật không dán vào lệnh hay file; che trước, như đã nhắc ở phần đầu.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Chỗ hay vấp · 2/2</div>
+  <h1>Hai chỗ nữa</h1>
+  <div class="col" style="margin-top:6px;gap:14px">
+    <div class="node l" style="flex:none">Cho agent nhiều quyền hơn mức cần.</div>
+    <div class="node l a" style="flex:none">Bắt đầu từ quy trình khó nhất, thay vì một việc lặp lại, ít rủi ro.</div>
+  </div>
+  <aside class="notes">Bốn: cho quyền rộng "cho tiện"; sai lầm sẽ đắt hơn nhiều. Năm: bắt đầu bằng quy trình khó nhất của công ty. Nên bắt đầu bằng một việc lặp lại, ít rủi ro (đèn xanh), chạy ổn rồi mới mở rộng.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Mang về</div>
+  <h1>Năm dòng để mang về</h1>
+  <div class="col" style="margin-top:2px;gap:8px">
+    <div class="node l" style="flex:none;padding:10px 20px">1 · Mục tiêu rõ.</div>
+    <div class="node l" style="flex:none;padding:10px 20px">2 · Vai rõ.</div>
+    <div class="node l" style="flex:none;padding:10px 20px">3 · Luật ngắn.</div>
+    <div class="node l" style="flex:none;padding:10px 20px">4 · Thẻ việc.</div>
+    <div class="node l a" style="flex:none;padding:10px 20px">5 · Agent thứ hai duyệt, người duyệt việc đỏ.</div>
+  </div>
+  <aside class="notes">Danh sách năm dòng để chụp màn hình hoặc in. Đọc lần lượt: mục tiêu và "xong là"; vai, mỗi vai một việc; luật ngắn, cập nhật từ lỗi; thẻ việc cho mỗi việc giao; agent thứ hai duyệt và người duyệt việc đỏ. Nhắc lại: đây là cách làm của một người, lấy phần hợp với bạn.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Mang về</div>
+  <h1>Tài liệu mang về</h1>
+  <div class="ph" style="margin-top:14px">[TÀI LIỆU MANG VỀ]<small>Mẫu thẻ việc và file luật. Chủ sở hữu điền sau.</small></div>
+  <aside class="notes">Chỗ chờ cho tài liệu phát: mẫu thẻ việc và mẫu file luật. Chủ sở hữu chưa quyết định có phát hay không và phát ở đâu. Không tự tạo liên kết hay mã QR.</aside>
+</section>
+
+<!-- ================= PHẦN 4 ================= -->
+
+<section class="slide">
+  <div class="tag">Phần 4 · Hỏi đáp · 60 phút</div>
+  <h1>Hỏi đáp</h1>
+  <div class="node l" style="flex:1;margin-top:10px;border-style:dashed;font-weight:400;color:var(--mute)">Câu hỏi gõ từ người tham dự hiện ở đây.</div>
+  <aside class="notes">Khối hỏi đáp riêng 60 phút. Khu vực này để hiển thị câu hỏi gõ; cách thu câu hỏi chưa chốt (chat, biểu mẫu, hay giơ tay).</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Tóm lại</div>
+  <h1 style="font-size:50px">Đừng dùng AI như một người, hãy dùng như một đội.</h1>
+  <div class="row" style="margin-top:16px">
+    <div class="node a"><svg class="ico"><use href="#search"/></svg>Nghiên cứu</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#pen"/></svg>Viết</div>
+    <svg class="arr"><use href="#arrow"/></svg>
+    <div class="node a"><svg class="ico"><use href="#check"/></svg>Duyệt</div>
+  </div>
+  <aside class="notes">Tóm lại bằng câu cần nhớ và đồ hoạ 3 vai.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Tiếp theo</div>
+  <h1>Bạn làm gì tiếp theo?</h1>
+  <div class="col" style="margin-top:10px;gap:14px">
+    <div class="node l" style="flex:none">Dùng đội của bạn cho việc thật vào thứ Hai.</div>
+    <div class="node l" style="flex:none">Trang cá nhân của 0xdchu: ứng dụng, công cụ, sự kiện.</div>
+    <div class="node l" style="flex:none">Sự kiện tiếp theo.</div>
+  </div>
+  <aside class="notes">Chưa có liên kết hay mã QR: chủ sở hữu nói chưa cần (2026-12-05). Slide kế tiếp là chỗ chờ.</aside>
+</section>
+
+<section class="slide">
+  <div class="tag">Tiếp theo</div>
+  <h1>Liên kết</h1>
+  <div class="ph" style="margin-top:14px">[LINK/QR SAU]<small>Chủ sở hữu điền sau.</small></div>
+  <aside class="notes">Chỗ chờ liên kết và mã QR. Không tự tạo mã QR hay liên kết.</aside>
+</section>
+
+<section class="slide sec" id="s-last">
+  <h1>Cảm ơn bạn</h1>
+  <p class="lead">0xdchu</p>
+  <aside class="notes"><b>Danh sách chỗ chờ chưa điền:</b> [TÀI KHOẢN NGƯỜI THAM DỰ] (slide Bạn cần tài khoản không?); [CÔNG CỤ ẢNH] (slide Công cụ chúng ta dùng hôm nay: Codex tạo ảnh hay Imagen của Google); [ẢNH 0xdchu] (khối C); [LINK/QR SAU] (slide Liên kết); [SỐ LIỆU THÊM] (khối C, chỉ nếu chủ sở hữu đưa số); [ƯỚC TÍNH NHÂN SỰ] (khối C, đội truyền thống cần bao nhiêu người, chưa làm); [DEMO TRỰC TIẾP] (3 slide: ChatGPT ở Phần 1, ví dụ 1 và ví dụ 2 ở Phần 2); [VÍ DỤ THẬT] (2 slide trong phần Công ty AI: Ví dụ thật trước và sau ở bước 5, và vòng nhìn lại hằng tuần ở bước 6; chủ sở hữu chưa chọn ví dụ); [TÀI LIỆU MANG VỀ] (slide Tài liệu mang về: mẫu thẻ việc và file luật, chưa quyết định phát hay không). Quyết định còn mở: nghỉ dài hơn hoặc chia 2 phần; thời lượng phần mở đầu; cách thu câu hỏi.</aside>
+</section>
+
+</div>
+
+<div id="notes" aria-live="polite"></div>
+<div id="hud"><button id="prev" type="button" aria-label="Slide trước">&larr;</button><span id="pos"></span><button id="next" type="button" aria-label="Slide sau">&rarr;</button><span>N ghi chú · F toàn màn hình · D sáng/tối</span></div>
+
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var N=slides.length, cur=0;
+  var pos=document.getElementById('pos'), notes=document.getElementById('notes');
+
+  slides.forEach(function(s,i){
+    var f=document.createElement('div'); f.className='ft';
+    f.innerHTML='<span>0xdchu · Dựng đội AI</span><span>'+(i+1)+' / '+N+'</span>';
+    s.appendChild(f);
+  });
+
+  function fit(){
+    var k=Math.min(window.innerWidth/1280, window.innerHeight/720);
+    deck.style.transform='translate('+(-640*k)+'px,'+(-360*k)+'px) scale('+k+')';
+  }
+  function show(i){
+    cur=Math.max(0,Math.min(N-1,i));
+    slides.forEach(function(s,j){ s.classList.toggle('on',j===cur); });
+    pos.textContent=(cur+1)+' / '+N;
+    var a=slides[cur].querySelector('.notes');
+    notes.innerHTML=a?a.innerHTML:'';
+    try{ history.replaceState(null,'','#'+(cur+1)); }catch(e){}
+  }
+  function go(d){ show(cur+d); }
+
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){ e.preventDefault(); go(1); }
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){ e.preventDefault(); go(-1); }
+    else if(k==='Home'){ show(0); }
+    else if(k==='End'){ show(N-1); }
+    else if(k==='n'||k==='N'){ document.body.classList.toggle('notes-on'); }
+    else if(k==='f'||k==='F'){
+      try{ if(document.fullscreenElement){ document.exitFullscreen(); } else { document.documentElement.requestFullscreen(); } }catch(err){}
+    }
+    else if(k==='d'||k==='D'){
+      var r=document.documentElement, t=r.getAttribute('data-theme');
+      var dark=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+      r.setAttribute('data-theme',dark?'light':'dark');
+    }
+    else if(k==='t'||k==='T'){ toggleTimer(); }
+  });
+  document.getElementById('prev').addEventListener('click',function(){go(-1);});
+  document.getElementById('next').addEventListener('click',function(){go(1);});
+  var x0=null;
+  document.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(x0===null) return;
+    var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>50) go(dx<0?1:-1);
+  });
+
+  // Đếm ngược giờ nghỉ
+  var left=600, tm=null, cd=document.getElementById('cd'), btn=document.getElementById('cdbtn');
+  function paint(){ var m=Math.floor(left/60), s=left%60; cd.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+  function toggleTimer(){
+    if(slides[cur].id!=='s-break') return;
+    if(tm){ clearInterval(tm); tm=null; btn.textContent='Tiếp tục (T)'; return; }
+    if(left<=0){ left=600; paint(); }
+    btn.textContent='Dừng (T)';
+    tm=setInterval(function(){ left--; paint(); if(left<=0){ clearInterval(tm); tm=null; btn.textContent='Bắt đầu lại (T)'; } },1000);
+  }
+  btn.addEventListener('click',toggleTimer);
+
+  window.addEventListener('resize',fit);
+  window.addEventListener('hashchange',function(){ var n=parseInt(location.hash.slice(1),10); if(n) show(n-1); });
+  fit();
+  var n0=parseInt(location.hash.slice(1),10);
+  show(n0?n0-1:0);
+})();
+</script>
+</body>
+</html>
