@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dựng đội AI làm việc thay bạn trong 3 tiếng</title>
 <style>
-:root{--bg:#F4F5F8;--card:#FFFFFF;--ink:#0B1020;--mute:#3A4157;--line:#C4C8D6;--acc:#0F766E;--acc-soft:#E6F3F1;--warn:#92400E;--warn-soft:#FEF3C7;--stage:#0B1020}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B1020;--card:#161C33;--ink:#F4F5F8;--mute:#C4C8D6;--line:#3A4157;--acc:#3DD6C3;--acc-soft:#10312F;--warn:#FBBF24;--warn-soft:#3A2A06;--stage:#000000}}
-:root[data-theme="dark"]{--bg:#0B1020;--card:#161C33;--ink:#F4F5F8;--mute:#C4C8D6;--line:#3A4157;--acc:#3DD6C3;--acc-soft:#10312F;--warn:#FBBF24;--warn-soft:#3A2A06;--stage:#000000}
+:root{--bg:#F0EEE6;--card:#FAF9F5;--ink:#141413;--mute:#4D4C48;--line:#CFCBBE;--acc:#B5502D;--acc-soft:#F3E1D8;--warn:#3E6A93;--warn-soft:#E1EAF3;--stage:#141413}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1F1E1D;--ink:#FAF9F5;--mute:#B0AEA5;--line:#3D3D3A;--acc:#E08A6A;--acc-soft:#33231D;--warn:#8FB4DA;--warn-soft:#1D2A38;--stage:#000000}}
+:root[data-theme="dark"]{--bg:#141413;--card:#1F1E1D;--ink:#FAF9F5;--mute:#B0AEA5;--line:#3D3D3A;--acc:#E08A6A;--acc-soft:#33231D;--warn:#8FB4DA;--warn-soft:#1D2A38;--stage:#000000}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:var(--stage);color:var(--ink);font-family:"Segoe UI","Helvetica Neue",Arial,"Noto Sans",system-ui,sans-serif}
 #deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
@@ -63,14 +63,14 @@ h1{font-size:60px;line-height:1.12;font-weight:800;letter-spacing:-.01em;margin-
 .tl .qa{background:var(--card);border-color:var(--line)}
 .tl .br{background:var(--card);border-color:var(--line);font-size:20px;padding:14px 4px}
 .notes{display:none}
-#hud{position:fixed;right:10px;top:8px;display:flex;gap:8px;align-items:center;font-size:14px;color:#aab;opacity:.55;z-index:5}
+#hud{position:fixed;right:10px;top:8px;display:flex;gap:8px;align-items:center;font-size:14px;color:#B0AEA5;opacity:.55;z-index:5}
 #hud:hover{opacity:1}
-#hud button{font:inherit;background:#222a44;color:#e8ebf5;border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
-#notes{display:none;position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:#0B1020;color:#F4F5F8;border-top:3px solid #3DD6C3;padding:14px 28px 20px;font-size:20px;line-height:1.5;z-index:9}
+#hud button{font:inherit;background:#3D3D3A;color:#FAF9F5;border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
+#notes{display:none;position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:#141413;color:#FAF9F5;border-top:3px solid #E08A6A;padding:14px 28px 20px;font-size:20px;line-height:1.5;z-index:9}
 body.notes-on #notes{display:block}
-#notes b{color:#3DD6C3}
+#notes b{color:#E08A6A}
 @media print{
- :root,:root[data-theme="dark"],:root[data-theme="light"]{--bg:#F4F5F8;--card:#FFFFFF;--ink:#0B1020;--mute:#3A4157;--line:#C4C8D6;--acc:#0F766E;--acc-soft:#E6F3F1;--warn:#92400E;--warn-soft:#FEF3C7;--stage:#fff}
+ :root,:root[data-theme="dark"],:root[data-theme="light"]{--bg:#F0EEE6;--card:#FAF9F5;--ink:#141413;--mute:#4D4C48;--line:#CFCBBE;--acc:#B5502D;--acc-soft:#F3E1D8;--warn:#3E6A93;--warn-soft:#E1EAF3;--stage:#fff}
  @page{size:1280px 720px;margin:0}
  html,body{height:auto;overflow:visible;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #deck{position:static;transform:none!important;width:1280px;height:auto}
@@ -108,21 +108,6 @@ body.notes-on #notes{display:block}
   <div class="row" style="margin:26px 0 22px"><svg class="ico xl"><use href="#person"/></svg><svg class="arr"><use href="#arrow"/></svg><svg class="ico xl"><use href="#person"/></svg><svg class="arr"><use href="#arrow"/></svg><svg class="ico xl"><use href="#person"/></svg></div>
   <p class="lead">Người hướng dẫn: <b>0xdchu</b></p>
   <aside class="notes">Chào mừng. Tên buổi là tên làm việc, chưa chốt. Chưa nhắc tên công cụ nào. Nói một câu: hôm nay bạn rời đi với một đội 3 vai chạy được cho việc của chính bạn.</aside>
-</section>
-
-<section class="slide">
-  <div class="tag">Lịch buổi học</div>
-  <h1>3 tiếng thực hành, 1 giờ hỏi đáp</h1>
-  <div class="tl">
-    <div style="flex:30">Quen thuộc<small>30'</small></div>
-    <div style="flex:80">Đội 3 vai<small>80'</small></div>
-    <div class="br" style="flex:10">Nghỉ<br>10'</div>
-    <div style="flex:60">Đội của bạn<small>60'</small></div>
-    <div style="flex:40">Công ty AI<small>theo phòng</small></div>
-    <div class="qa" style="flex:60">Hỏi đáp<small>60'</small></div>
-  </div>
-  <p class="sm">Thời lượng là bản nháp.</p>
-  <aside class="notes">Chạy theo lịch: 30 + 80 + 10 + 60 = 180 phút nội dung, rồi 60 phút hỏi đáp riêng. Phần "Công ty AI" (xây công ty agentic-native, từ plan đến thực thi) chèn giữa "Đội của bạn" và hỏi đáp; không có thời lượng cố định, độ dài theo phòng (độ rộng khối trên hình chỉ là ước chừng). Thời lượng phần mở đầu chưa được chốt trong brief: tính vào 30 phút đầu hoặc thêm; cần quyết định. Chưa chốt có cần nghỉ dài hơn hoặc chia 2 phiên.</aside>
 </section>
 
 <section class="slide">
@@ -291,7 +276,7 @@ body.notes-on #notes{display:block}
     <svg class="arr"><use href="#arrow"/></svg>
     <div class="node a"><b>Mang về</b><small>đội của riêng bạn</small></div>
   </div>
-  <aside class="notes">Quy tắc buổi học: hands-on. Cuối buổi mỗi người có một đội 3 vai cho một việc từ công việc của chính mình, dùng được vào thứ Hai.</aside>
+  <aside class="notes">Quy tắc của buổi: hands-on. Cuối buổi mỗi người có một đội 3 vai cho một việc từ công việc của chính mình, dùng được vào thứ Hai.</aside>
 </section>
 
 <section class="slide">
@@ -425,7 +410,7 @@ body.notes-on #notes{display:block}
     <div class="node a"><svg class="ico"><use href="#check"/></svg><b>Người duyệt</b></div>
   </div>
   <p class="sm gap">Mỗi vai nhận một việc, giao lại một kết quả.</p>
-  <aside class="notes">Đồ hoạ chính của buổi học. Quay lại slide này nhiều lần. "Vai" là role, "giao việc" là hand over a task.</aside>
+  <aside class="notes">Đồ hoạ chính của buổi. Quay lại slide này nhiều lần. "Vai" là role, "giao việc" là hand over a task.</aside>
 </section>
 
 <section class="slide">
@@ -659,7 +644,7 @@ body.notes-on #notes{display:block}
   <div class="num">Phần mở rộng · theo phòng</div>
   <h1 style="font-size:64px">Xây công ty agentic-native, từ plan đến thực thi</h1>
   <p class="lead">Con người quyết định, agent thực thi, mọi thứ đều có người kiểm.</p>
-  <aside class="notes">Nói "đội làm việc với AI" trước, "công ty" sau: người nghe là nhân viên văn phòng. Phần này nối từ đội 3 vai vừa dựng lên một nhóm hoặc một phòng ban. Không có thời lượng cố định: buổi học tự do, câu hỏi được chào đón bất cứ lúc nào, độ dài phần này theo phòng. Sáu bước: tư duy, lên plan, dựng đội, giao việc bằng thẻ việc, con mắt khác duyệt, vận hành. Chưa kiểm với khán giả thật.</aside>
+  <aside class="notes">Nói "đội làm việc với AI" trước, "công ty" sau: người nghe là nhân viên văn phòng. Phần này nối từ đội 3 vai vừa dựng lên một nhóm hoặc một phòng ban. Không có thời lượng cố định: buổi tự do, câu hỏi được chào đón bất cứ lúc nào, độ dài phần này theo phòng. Sáu bước: tư duy, lên plan, dựng đội, giao việc bằng thẻ việc, con mắt khác duyệt, vận hành. Chưa kiểm với khán giả thật.</aside>
 </section>
 
 <section class="slide">
@@ -721,9 +706,9 @@ body.notes-on #notes{display:block}
   <div class="tag">Bước 2/6 · Plan</div>
   <h1 style="font-size:50px">Chấm đèn theo giá của sai lầm</h1>
   <div class="cols" style="margin-top:4px;gap:18px">
-    <div class="node" style="border-color:#16A34A"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#16A34A"/></svg><b>Xanh · Dễ</b>Sai: sửa ngay.<small>Agent tự làm.</small></div>
-    <div class="node" style="border-color:#F59E0B"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#F59E0B"/></svg><b>Vàng · Vừa</b>Sai: phải dọn.<small>Agent khác duyệt.</small></div>
-    <div class="node" style="border-color:#DC2626"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#DC2626"/></svg><b>Đỏ · Khó</b>Sai: không lấy lại.<small>Người làm hoặc duyệt.</small></div>
+    <div class="node" style="border-color:#788C5D"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#788C5D"/></svg><b>Xanh · Dễ</b>Sai: sửa ngay.<small>Agent tự làm.</small></div>
+    <div class="node" style="border-color:#D4A04A"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#D4A04A"/></svg><b>Vàng · Vừa</b>Sai: phải dọn.<small>Agent khác duyệt.</small></div>
+    <div class="node" style="border-color:#B5473B"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#B5473B"/></svg><b>Đỏ · Khó</b>Sai: không lấy lại.<small>Người làm hoặc duyệt.</small></div>
   </div>
   <aside class="notes">Chấm từng việc theo giá của một sai lầm, không theo cảm giác việc khó hay dễ. Xanh: sai thì sửa bằng một cú bấm (bản nháp, ghi chú); agent tự làm. Vàng: sai để lại dọn dẹp (mẫu dùng chung, tài liệu gửi khách); một agent khác duyệt. Đỏ: sai không quay lại được (tiền chuyển đi, thứ gì đó gửi ra hoặc công bố, dữ liệu bị xoá); người thật làm hoặc duyệt. Mỗi ô có chữ lẫn màu để người khó phân biệt màu vẫn đọc được. Nếu phân vân giữa hai mức, chọn mức nặng hơn.</aside>
 </section>
@@ -803,7 +788,7 @@ body.notes-on #notes{display:block}
       <rect x="350" y="208" width="250" height="52" rx="10" fill="var(--acc-soft)" stroke="var(--acc)"/>
       <rect x="670" y="72" width="250" height="52" rx="10" fill="var(--card)" stroke="var(--warn)"/>
     </g>
-    <circle cx="905" cy="98" r="9" fill="#DC2626"/>
+    <circle cx="905" cy="98" r="9" fill="#B5473B"/>
   </svg>
   <p class="sm" style="margin-top:6px">Mỗi việc một thẻ. Việc đỏ nằm ở cột chờ người.</p>
   <aside class="notes">Mọi việc có một thẻ trong một bảng theo dõi: đang làm, xong, chờ người. Cột "chờ người" là nơi việc đỏ và việc cần quyết định dừng lại. Mỗi sáng người phụ trách nhìn cột này trước. Không nêu tên phần mềm cụ thể: bảng giấy, bảng tính hay công cụ quản lý việc đều được.</aside>
