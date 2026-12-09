@@ -1,0 +1,6 @@
+{
+ "commands": [
+  "! grep -rEn \"ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY\" --include=*.html --include=*.md ."
+ ],
+ "timeout_minutes": 5
+}
