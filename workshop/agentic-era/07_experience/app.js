@@ -218,9 +218,35 @@
     }).join('') + '</div>';
   };
 
+  // Đội agent: bảng Vai trò | Nhiệm vụ | Công cụ, mỗi bước hiện một dòng.
+  R.team = function (sc) {
+    var L = window.LOGOS || {};
+    return '<h2 class="g-title">' + esc(sc.headline) + '</h2><table class="tm2"><thead><tr><th>Vai trò</th><th>Nhiệm vụ</th><th>Công cụ</th></tr></thead><tbody>' +
+      sc.members.map(function (m, i) {
+        return '<tr data-step="' + i + '"><td><span class="tm2-ic">' + icon(m.icon) + '</span><b>' + esc(m.role) + '</b></td>' +
+          '<td class="tk">' + esc(m.task) + '</td>' +
+          '<td><span class="tm2-logo">' + (L[m.logo] || '') + '</span>' + esc(m.tool) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  };
+
+  // Sơ đồ tổ chức: host ở trên, mỗi nhánh một việc. Bước 1: người chuyển thành agent.
+  R.org = function (sc) {
+    var L = window.LOGOS || {};
+    var person = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
+    return '<h2 class="g-title">' + esc(sc.headline) + '</h2><div class="org">' +
+      '<div class="org-host"><div class="org-hh"><span class="org-ic">' + person + '</span>' + esc(sc.host) + '</div><div class="org-ha" data-step="2"><span class="org-ic">' + (L[sc.hostLogo] || '') + '</span>' + esc(sc.hostAgent) + '</div></div><div class="org-bus"></div>' +
+      '<div class="org-row">' + sc.branches.map(function (b) {
+        return '<div class="org-br"><div class="org-job">' + esc(b.job) + '</div><div class="org-card">' +
+          '<div class="org-h"><span class="org-ic">' + person + '</span><b>' + esc(b.human) + '</b></div>' +
+          '<div class="org-a" data-step="2"><span class="org-ic ag">' + icon(b.icon) + '</span><b>' + esc(b.agent) + '</b><i><span class="fl-logo">' + (L[b.logo] || '') + '</span>' + esc(b.tool) + '</i></div>' +
+          '</div></div>';
+      }).join('') + '</div>' +
+      '<div class="org-cap"><span class="org-cb" data-step="1">' + esc(sc.before) + '</span><span class="org-ca" data-step="3">' + esc(sc.after) + '</span></div></div>';
+  };
+
   R.flow = function (sc) {
     function node(n) {
-      return '<div class="fl-node"><div class="fl-agent">' + esc(n.agent) + '</div><div class="fl-tool">' + esc(n.tool) + '</div><div class="fl-out">' + esc(n.out) + '</div></div>';
+      return '<div class="fl-node"><div class="fl-agent">' + esc(n.agent) + '</div><div class="fl-tool"><span class="fl-logo">' + ((window.LOGOS || {})[n.logo] || '') + '</span>' + esc(n.tool) + '</div><div class="fl-out">' + esc(n.out) + '</div></div>';
     }
     var n = sc.stages.length;
     return '<h2 class="g-title">' + esc(sc.headline) + '</h2><div class="fl">' +
@@ -268,6 +294,9 @@
     Marketing: '<path d="M3 10v4h4l7 4V6L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/>',
     Media: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
     Operations: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+    Ticket: '<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',
+    Mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    Screen: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>',
     QA: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
     owner: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/>'
   };

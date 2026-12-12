@@ -290,25 +290,44 @@ window.SCENES = [
     notes: 'Đây là case thật, không phải kịch bản. Nhấn: buổi trưa, vì sáng và chiều đều bận việc chính.'
   },
   {
-    id: 'case-flow', type: 'flow', act: 'III', at: 51, title: 'Case thật · Luồng công việc',
-    goal: 'Hiểu cách đội vận hành',
-    headline: 'Một mục tiêu. Sáu agent. Một luồng.',
-    goalNode: { name: 'Mục tiêu', sub: 'Workshop miễn phí 13/12, đủ chỗ' },
-    stages: [
-      [ { agent: 'Writer', tool: 'Gemini', out: 'Copy cho mọi kênh' } ],
-      [ { agent: 'Designer', tool: 'Codex', out: 'Hình ảnh' }, { agent: 'Coordinator', tool: 'HiEvent', out: 'Vé sự kiện' } ],
-      [ { agent: 'Web Designer', tool: 'Claude Code', out: 'Landing page' } ],
-      [ { agent: 'Email', tool: 'Resend', out: 'Email thông báo' }, { agent: 'Slide', tool: 'Claude Code', out: 'Bản trình chiếu này' } ]
+    id: 'case-org', type: 'org', act: 'III', at: 51, title: 'Case thật · Sơ đồ tổ chức',
+    goal: 'Thấy khối lượng việc',
+    headline: 'Để làm chương trình này.',
+    host: 'Host', hostAgent: 'Hermes Agent', hostLogo: 'hermes',
+    branches: [
+      { job: 'Nghiên cứu', human: 'Researcher', icon: 'Research', agent: 'Researcher', logo: 'grok', tool: 'Grok Build' },
+      { job: 'Viết nội dung', human: 'Copywriter', icon: 'Content', agent: 'Writer', logo: 'antigravity', tool: 'Antigravity' },
+      { job: 'Thiết kế hình', human: 'Designer', icon: 'Design', agent: 'Designer', logo: 'codex', tool: 'Codex' },
+      { job: 'Landing page', human: 'Web dev', icon: 'Development', agent: 'Web Designer', logo: 'meta', tool: 'Meta Muse' },
+      { job: 'Vé sự kiện', human: 'Event Manager', icon: 'Ticket', agent: 'Event Manager', logo: 'hievents', tool: 'HiEvent' },
+      { job: 'Email', human: 'Email Marketer', icon: 'Mail', agent: 'Email', logo: 'resend', tool: 'Resend' },
+      { job: 'Slide', human: 'Slide Designer', icon: 'Screen', agent: 'Slide', logo: 'claude', tool: 'Claude Code' }
     ],
-    result: { name: 'Kết quả', sub: 'Đóng đăng ký · Sold out' },
-    notes: 'Đi từ trái sang phải. Copy của Writer chảy vào mọi đầu ra; link vé của Coordinator vào landing và email.\nMỗi bước bấm hiện một chặng.'
+    before: '1 host + 7 nhân sự · nhiều tuần',
+    after: '1 orchestrator agent + 7 agent · 2 buổi trưa',
+    notes: 'Bước 0: sơ đồ toàn người. Bấm 1: hiện "1 host + 7 nhân sự". Bấm 2: cả sơ đồ chuyển thành agent, host thành Hermes Agent. Bấm 3: hiện "1 orchestrator agent + 7 agent".'
+  },
+  {
+    id: 'case-team', type: 'team', act: 'III', at: 54, title: 'Case thật · Đội agent',
+    goal: 'Phân vai rõ',
+    headline: 'Đội đã làm ra chương trình này.',
+    members: [
+      { icon: 'Research', role: 'Researcher', task: 'Tìm số liệu thị trường, đối chiếu nguồn', logo: 'grok', tool: 'Grok Build' },
+      { icon: 'Content', role: 'Writer', task: 'Viết tiêu đề, copy landing, nội dung email', logo: 'antigravity', tool: 'Antigravity' },
+      { icon: 'Design', role: 'Designer', task: 'Thiết kế nhân vật và hình ảnh', logo: 'codex', tool: 'Codex' },
+      { icon: 'Development', role: 'Web Designer', task: 'Dựng landing page và trang đăng ký', logo: 'meta', tool: 'Meta Muse' },
+      { icon: 'Ticket', role: 'Event Manager', task: 'Tạo sự kiện, phát vé, đóng đăng ký khi đủ', logo: 'hievents', tool: 'HiEvent' },
+      { icon: 'Mail', role: 'Email', task: 'Gửi email xác nhận và nhắc lịch', logo: 'resend', tool: 'Resend' },
+      { icon: 'Screen', role: 'Slide', task: 'Dựng bản trình chiếu này', logo: 'claude', tool: 'Claude Code' }
+    ],
+    notes: 'Mỗi bước hiện một dòng: vai trò, nhiệm vụ, công cụ.'
   },
   {
     id: 'case-landing', type: 'example', act: 'III', at: 56, title: 'Case thật · Landing page',
     goal: 'Tin cậy',
     headline: 'Landing page',
     slots: [
-      { title: 'free.donniechu.com', hint: 'Landing page thật của chương trình', kind: 'page', media: { type: 'image', src: '../08_assets/case/landing-hero.png' }, evidence: 'product', credit: 'Web Designer · Claude Code' }
+      { title: 'free.donniechu.com', hint: 'Landing page thật của chương trình', kind: 'page', media: { type: 'image', src: '../08_assets/case/landing-hero.png' }, evidence: 'product', credit: 'Web Designer · Meta Muse' }
     ],
     notes: 'Mở trang thật nếu mạng ổn: free.donniechu.com. Chỉ vào chữ SOLD OUT.'
   },
@@ -318,10 +337,11 @@ window.SCENES = [
     headline: 'Cùng một chương trình.',
     cols: ['Việc', 'Trước đây', 'Lần này'],
     rows: [
-      ['Viết nội dung', 'Copywriter', 'Writer · Gemini'],
+      ['Nghiên cứu thị trường', 'Researcher', 'Researcher · Grok Build'],
+      ['Viết nội dung', 'Copywriter', 'Writer · Antigravity'],
       ['Thiết kế hình', 'Designer', 'Designer · Codex'],
-      ['Landing page', 'Web designer + dev', 'Web Designer · Claude Code'],
-      ['Vé sự kiện', 'Điều phối sự kiện', 'Coordinator · HiEvent'],
+      ['Landing page', 'Web designer + dev', 'Web Designer · Meta Muse'],
+      ['Vé sự kiện', 'Điều phối sự kiện', 'Event Manager · HiEvent'],
       ['Email thông báo', 'Email marketer', 'Email · Resend'],
       ['Slide trình chiếu', 'Designer slide', 'Slide · Claude Code']
     ],
