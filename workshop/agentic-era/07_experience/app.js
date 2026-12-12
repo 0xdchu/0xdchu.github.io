@@ -218,6 +218,27 @@
     }).join('') + '</div>';
   };
 
+  R.flow = function (sc) {
+    function node(n) {
+      return '<div class="fl-node"><div class="fl-agent">' + esc(n.agent) + '</div><div class="fl-tool">' + esc(n.tool) + '</div><div class="fl-out">' + esc(n.out) + '</div></div>';
+    }
+    var n = sc.stages.length;
+    return '<h2 class="g-title">' + esc(sc.headline) + '</h2><div class="fl">' +
+      '<div class="fl-end"><b>' + esc(sc.goalNode.name) + '</b><span>' + esc(sc.goalNode.sub) + '</span></div>' +
+      sc.stages.map(function (st, i) {
+        return '<div class="fl-arrow" data-step="' + i + '">→</div><div class="fl-stage" data-step="' + i + '">' + st.map(node).join('') + '</div>';
+      }).join('') +
+      '<div class="fl-arrow" data-step="' + n + '">→</div><div class="fl-end result" data-step="' + n + '"><b>' + esc(sc.result.name) + '</b><span>' + esc(sc.result.sub) + '</span></div></div>';
+  };
+
+  R.compare = function (sc) {
+    return '<h2 class="g-title">' + esc(sc.headline) + '</h2><table class="cmp"><thead><tr>' +
+      sc.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      sc.rows.map(function (r, i) {
+        return '<tr data-step="' + i + '"><td>' + esc(r[0]) + '</td><td class="h">' + esc(r[1]) + '</td><td class="a">' + esc(r[2]) + '</td></tr>';
+      }).join('') + '</tbody><tfoot><tr data-step="' + sc.rows.length + '"><td>' + esc(sc.total[0]) + '</td><td class="h">' + esc(sc.total[1]) + '</td><td class="a">' + esc(sc.total[2]) + '</td></tr></tfoot></table>';
+  };
+
   R.keyword = function (sc) {
     return '<div class="kw">' + esc(sc.word) + '</div>' +
       '<div class="kw-full" data-step="1">' + esc(sc.full) + '</div>' +

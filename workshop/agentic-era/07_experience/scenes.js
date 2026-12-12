@@ -281,53 +281,52 @@ window.SCENES = [
     notes: 'Từ đây ưu tiên tương tác thật và đối chiếu minh chứng.'
   },
   {
-    id: 'w37', type: 'example', act: 'III', at: 49, title: 'W37 · Giao việc bằng giọng nói',
-    goal: 'Ham muốn',
-    headline: 'Một câu giao việc. Một phiếu nhận việc.',
-    slots: [
-      { code: 'W37', title: 'Phiếu nhận việc', hint: 'Câu giao việc nói ra → phiếu có tiêu chí nhận kết quả', kind: 'page', media: { type: 'mock', id: 'w37' }, evidence: 'illustration' }
+    id: 'case-open', type: 'statement', act: 'III', at: 49, title: 'Case thật · Chương trình này',
+    goal: 'Bất ngờ',
+    lines: [
+      { text: 'Chương trình bạn đang xem.', soft: true },
+      { text: 'Một đội agent chuẩn bị. Trong <em>hai buổi trưa</em>.' }
     ],
-    notes: 'Nói một câu giao việc. Giữ hình ở phiếu nhận việc và nhắc lại tiêu chí nhận kết quả.\nP04. Chuyển bản ghi có nhãn nếu phiếu chưa xuất hiện.'
+    notes: 'Đây là case thật, không phải kịch bản. Nhấn: buổi trưa, vì sáng và chiều đều bận việc chính.'
   },
   {
-    id: 'w01-w25', type: 'example', act: 'III', at: 49, title: 'W01, W25 · Landing page và báo giá',
+    id: 'case-flow', type: 'flow', act: 'III', at: 51, title: 'Case thật · Luồng công việc',
+    goal: 'Hiểu cách đội vận hành',
+    headline: 'Một mục tiêu. Sáu agent. Một luồng.',
+    goalNode: { name: 'Mục tiêu', sub: 'Workshop miễn phí 13/12, đủ chỗ' },
+    stages: [
+      [ { agent: 'Writer', tool: 'Gemini', out: 'Copy cho mọi kênh' } ],
+      [ { agent: 'Designer', tool: 'Codex', out: 'Hình ảnh' }, { agent: 'Coordinator', tool: 'HiEvent', out: 'Vé sự kiện' } ],
+      [ { agent: 'Web Designer', tool: 'Claude Code', out: 'Landing page' } ],
+      [ { agent: 'Email', tool: 'Resend', out: 'Email thông báo' }, { agent: 'Slide', tool: 'Claude Code', out: 'Bản trình chiếu này' } ]
+    ],
+    result: { name: 'Kết quả', sub: 'Đóng đăng ký · Sold out' },
+    notes: 'Đi từ trái sang phải. Copy của Writer chảy vào mọi đầu ra; link vé của Coordinator vào landing và email.\nMỗi bước bấm hiện một chặng.'
+  },
+  {
+    id: 'case-landing', type: 'example', act: 'III', at: 56, title: 'Case thật · Landing page',
     goal: 'Tin cậy',
-    headline: 'Bấm thử. Đổi thử.',
+    headline: 'Landing page',
     slots: [
-      { code: 'W01', title: 'Landing page chiến dịch', hint: 'Thử một hành động, dừng trước khi gửi thật', kind: 'page', media: { type: 'mock', id: 'w01' }, evidence: 'illustration' },
-      { code: 'W25', title: 'Máy tính báo giá', hint: 'Đổi một lựa chọn, xem giá đổi theo', kind: 'page', media: { type: 'mock', id: 'w25' }, evidence: 'illustration' }
+      { title: 'free.donniechu.com', hint: 'Landing page thật của chương trình', kind: 'page', media: { type: 'image', src: '../08_assets/case/landing-hero.png' }, evidence: 'product', credit: 'Web Designer · Claude Code' }
     ],
-    notes: 'Dừng trước đăng nhập, thanh toán hoặc gửi dữ liệu thật.\nChuyển clip ngắn nếu kẹt. W25 chờ tài sản (P05).'
+    notes: 'Mở trang thật nếu mạng ổn: free.donniechu.com. Chỉ vào chữ SOLD OUT.'
   },
   {
-    id: 'w26-w30', type: 'example', act: 'III', at: 55, title: 'W26, W30 · CRM và lịch nội dung',
-    goal: 'Tin cậy',
-    headline: 'Việc tiếp theo và điểm duyệt',
-    slots: [
-      { code: 'W26', title: 'CRM và việc tiếp theo', hint: 'Mở một lead và việc tiếp theo', kind: 'page', media: { type: 'mock', id: 'w26' }, evidence: 'illustration' },
-      { code: 'W30', title: 'Lịch nội dung có duyệt', hint: 'Duyệt một bản nháp trong môi trường thử', kind: 'page', media: { type: 'mock', id: 'w30' }, evidence: 'illustration' }
+    id: 'case-compare', type: 'compare', act: 'III', at: 60, title: 'Case thật · Người và agent',
+    goal: 'Choáng',
+    headline: 'Cùng một chương trình.',
+    cols: ['Việc', 'Trước đây', 'Lần này'],
+    rows: [
+      ['Viết nội dung', 'Copywriter', 'Writer · Gemini'],
+      ['Thiết kế hình', 'Designer', 'Designer · Codex'],
+      ['Landing page', 'Web designer + dev', 'Web Designer · Claude Code'],
+      ['Vé sự kiện', 'Điều phối sự kiện', 'Coordinator · HiEvent'],
+      ['Email thông báo', 'Email marketer', 'Email · Resend'],
+      ['Slide trình chiếu', 'Designer slide', 'Slide · Claude Code']
     ],
-    notes: 'P03. Dự phòng: chuỗi ảnh có nhãn.'
-  },
-  {
-    id: 'w38-w41', type: 'example', act: 'III', at: 62, title: 'W38, W41 · Telegram và hỏi đáp có nguồn',
-    goal: 'Tin cậy',
-    headline: 'Giao qua tin nhắn. Trả lời có nguồn.',
-    slots: [
-      { code: 'W38', title: 'Giao yêu cầu qua Telegram', hint: 'Bản ghi giao brief, đã ẩn định danh', kind: 'recording', media: { type: 'mock', id: 'w38' }, evidence: 'illustration' },
-      { code: 'W41', title: 'Hỏi đáp có kho kiến thức', hint: 'Mở nguồn của một câu trả lời', kind: 'page', media: { type: 'mock', id: 'w41' }, evidence: 'illustration' }
-    ],
-    notes: 'P04/P03. Kiểm chat đã ẩn định danh và nguồn đọc được trên Zoom.'
-  },
-  {
-    id: 'w43-w46', type: 'example', act: 'III', at: 69, title: 'W43, W46 · Webinar và kiểm lỗi',
-    goal: 'Quy mô, kiểm soát',
-    headline: 'Một đầu vào, nhiều đầu ra, có người gác.',
-    slots: [
-      { code: 'W43', title: 'Tái chế một webinar', hint: 'Một webinar → ba đầu ra', kind: 'image', media: { type: 'mock', id: 'w43' }, evidence: 'illustration' },
-      { code: 'W46', title: 'Kiểm lỗi trước công bố', hint: 'Một lỗi giá hoặc link bị chặn trước khi công bố', kind: 'recording', media: { type: 'mock', id: 'w46' }, evidence: 'illustration' }
-    ],
-    notes: 'P04. Dùng đoạn quay có điểm lỗi và quyết định xử lý rõ ràng.'
+    total: ['Tổng', '5–7 người · nhiều tuần', 'Một người điều phối · 2 buổi trưa'],
+    notes: 'Đọc từng dòng rồi dừng ở dòng tổng. Không thêm số giờ chi tiết nếu chưa đo.'
   },
   {
     id: 'update', type: 'mission', mode: 'update', act: 'III', at: 77, title: 'Cập nhật Signature Challenge',
