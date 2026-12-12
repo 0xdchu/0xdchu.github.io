@@ -395,3 +395,5 @@ body.presenter #presenter { display: grid; grid-template-columns: 1.15fr 1fr; ga
 .pt-n { font-family: var(--mono); font-size: 28px; color: var(--signal); }
 .pt-ladder b { font-size: 34px; font-weight: 650; line-height: 1.15; letter-spacing: -.01em; }
 .pt-note { margin-top: 36px; font-size: 44px; color: var(--mute); }
+.g-tile { transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.g-tile.later { opacity: 0; transform: scale(.97); }

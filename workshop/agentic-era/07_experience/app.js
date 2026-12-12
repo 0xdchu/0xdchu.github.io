@@ -211,8 +211,8 @@
     var per = sc.per || 6, pages = [];
     for (var i = 0; i < sc.items.length; i += per) pages.push(sc.items.slice(i, i + per));
     return '<h2 class="g-title">' + esc(sc.headline) + '</h2><div class="g-stack">' + pages.map(function (pg, p) {
-      return '<div class="g-page n' + pg.length + '" data-only="' + p + '">' + pg.map(function (it) {
-        return '<figure class="g-tile"><img src="' + esc(it.src) + '" alt="' + esc(it.cap) + '" loading="eager">' +
+      return '<div class="g-page n' + pg.length + '" data-span="' + (p * per) + '-' + (p * per + pg.length - 1) + '">' + pg.map(function (it, k) {
+        return '<figure class="g-tile" data-step="' + (p * per + k) + '"><img src="' + esc(it.src) + '" alt="' + esc(it.cap) + '" loading="eager">' +
           '<figcaption><b>' + esc(it.cap) + '</b>' + (it.tool ? '<span>' + esc(it.tool) + '</span>' : '') + '</figcaption></figure>';
       }).join('') + '</div>';
     }).join('') + '</div>';
@@ -496,6 +496,7 @@
 
   function applySteps() {
     $$('#scene [data-step]').forEach(function (n) { n.classList.toggle('later', +n.dataset.step > state.step); });
+    $$('#scene [data-span]').forEach(function (n) { var r = n.dataset.span.split('-'); n.classList.toggle('off', state.step < +r[0] || state.step > +r[1]); });
     $$('#scene [data-only]').forEach(function (n) { var k = +n.dataset.only, last = $$('#scene [data-only]').length - 1; n.classList.toggle('off', k !== Math.min(state.step, last)); });
   }
 
