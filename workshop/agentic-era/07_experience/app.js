@@ -219,13 +219,18 @@
   };
 
   // Đội agent: bảng Vai trò | Nhiệm vụ | Công cụ, mỗi bước hiện một dòng.
+  function logoSet(k, cls) {
+    var L = window.LOGOS || {};
+    return String(k || '').split('+').map(function (x) { return L[x] || ''; }).join('</span><span class="' + (cls || 'fl-logo') + '">');
+  }
+
   R.team = function (sc) {
     var L = window.LOGOS || {};
     return '<h2 class="g-title">' + esc(sc.headline) + '</h2><table class="tm2"><thead><tr><th>Vai trò</th><th>Nhiệm vụ</th><th>Công cụ</th></tr></thead><tbody>' +
       sc.members.map(function (m, i) {
         return '<tr data-step="' + i + '"><td><span class="tm2-ic">' + icon(m.icon) + '</span><b>' + esc(m.role) + '</b></td>' +
           '<td class="tk">' + esc(m.task) + '</td>' +
-          '<td><span class="tm2-logo">' + (L[m.logo] || '') + '</span>' + esc(m.tool) + '</td></tr>';
+          '<td><span class="tm2-logo">' + logoSet(m.logo, 'tm2-logo') + '</span>' + esc(m.tool) + '</td></tr>';
       }).join('') + '</tbody></table>';
   };
 
@@ -238,10 +243,25 @@
       '<div class="org-row">' + sc.branches.map(function (b) {
         return '<div class="org-br"><div class="org-job">' + esc(b.job) + '</div><div class="org-card">' +
           '<div class="org-h"><span class="org-ic">' + person + '</span><b>' + esc(b.human) + '</b></div>' +
-          '<div class="org-a" data-step="2"><span class="org-ic ag">' + icon(b.icon) + '</span><b>' + esc(b.agent) + '</b><i><span class="fl-logo">' + (L[b.logo] || '') + '</span>' + esc(b.tool) + '</i></div>' +
+          '<div class="org-a" data-step="2"><span class="org-ic ag">' + icon(b.icon) + '</span><b>' + esc(b.agent) + '</b><i><span class="fl-logo">' + logoSet(b.logo) + '</span>' + esc(b.tool) + '</i></div>' +
           '</div></div>';
       }).join('') + '</div>' +
       '<div class="org-cap"><span class="org-cb" data-step="1">' + esc(sc.before) + '</span><span class="org-ca" data-step="3">' + esc(sc.after) + '</span></div></div>';
+  };
+
+  // Sơ đồ hệ thống: một doanh nghiệp, nhiều luồng việc, mỗi bước một người.
+  R.system = function (sc) {
+    var person = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
+    var n = sc.lanes.length;
+    return '<h2 class="g-title">' + esc(sc.headline) + '</h2><div class="sys">' +
+      '<div class="sys-root"><span>' + esc(sc.root) + '</span></div><div class="sys-lanes">' +
+      sc.lanes.map(function (l, i) {
+        return '<div class="sys-lane" data-step="' + (i + 1) + '"><div class="sys-name">' + esc(l.name) + '</div>' +
+          l.steps.map(function (st, k) {
+            return (k ? '<i class="sys-ar">→</i>' : '') + '<div class="sys-p"><span class="sys-ic">' + person + '</span><b>' + esc(st[0]) + '</b><small>' + esc(st[1]) + '</small></div>';
+          }).join('') + '</div>';
+      }).join('') + '</div></div>' +
+      '<div class="sys-cap" data-step="' + (n + 1) + '">' + sc.caption + '</div>';
   };
 
   R.flow = function (sc) {

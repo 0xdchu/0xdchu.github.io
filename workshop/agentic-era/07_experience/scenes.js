@@ -285,9 +285,9 @@ window.SCENES = [
     goal: 'Bất ngờ',
     lines: [
       { text: 'Chương trình bạn đang xem.', soft: true },
-      { text: 'Một đội agent chuẩn bị. Trong <em>hai buổi trưa</em>.' }
+      { text: 'Đoán xem cần <em>bao nhiêu người</em>, chuẩn bị trong <em>bao lâu</em>?' }
     ],
-    notes: 'Đây là case thật, không phải kịch bản. Nhấn: buổi trưa, vì sáng và chiều đều bận việc chính.'
+    notes: 'Hỏi khán giả, để họ đoán vài giây rồi mới bấm sang sơ đồ. Đáp án ở màn sau: trước đây 1 host + 7 nhân sự, nhiều tuần; lần này 1 orchestrator agent + 7 agent, 2 buổi trưa (sáng và chiều đều bận việc chính).'
   },
   {
     id: 'case-org', type: 'org', act: 'III', at: 51, title: 'Case thật · Sơ đồ tổ chức',
@@ -299,11 +299,11 @@ window.SCENES = [
       { job: 'Viết nội dung', human: 'Copywriter', icon: 'Content', agent: 'Writer', logo: 'antigravity', tool: 'Antigravity' },
       { job: 'Thiết kế hình', human: 'Designer', icon: 'Design', agent: 'Designer', logo: 'codex', tool: 'Codex' },
       { job: 'Landing page', human: 'Web dev', icon: 'Development', agent: 'Web Designer', logo: 'meta', tool: 'Meta Muse' },
-      { job: 'Vé sự kiện', human: 'Event Manager', icon: 'Ticket', agent: 'Event Manager', logo: 'hievents', tool: 'HiEvent' },
-      { job: 'Email', human: 'Email Marketer', icon: 'Mail', agent: 'Email', logo: 'resend', tool: 'Resend' },
+      { job: 'Vé sự kiện', human: 'Event Manager', icon: 'Ticket', agent: 'Event Manager', logo: 'claude+hievents', tool: 'Claude Code + HiEvent' },
+      { job: 'Email', human: 'Email Marketer', icon: 'Mail', agent: 'Email', logo: 'claude+resend', tool: 'Claude Code + Resend' },
       { job: 'Slide', human: 'Slide Designer', icon: 'Screen', agent: 'Slide', logo: 'claude', tool: 'Claude Code' }
     ],
-    before: '1 host + 7 nhân sự · nhiều tuần',
+    before: 'Trước đây · 1 host + 7 nhân sự · nhiều tuần',
     after: '1 orchestrator agent + 7 agent · 2 buổi trưa',
     notes: 'Bước 0: sơ đồ toàn người. Bấm 1: hiện "1 host + 7 nhân sự". Bấm 2: cả sơ đồ chuyển thành agent, host thành Hermes Agent. Bấm 3: hiện "1 orchestrator agent + 7 agent".'
   },
@@ -316,8 +316,8 @@ window.SCENES = [
       { icon: 'Content', role: 'Writer', task: 'Viết tiêu đề, copy landing, nội dung email', logo: 'antigravity', tool: 'Antigravity' },
       { icon: 'Design', role: 'Designer', task: 'Thiết kế nhân vật và hình ảnh', logo: 'codex', tool: 'Codex' },
       { icon: 'Development', role: 'Web Designer', task: 'Dựng landing page và trang đăng ký', logo: 'meta', tool: 'Meta Muse' },
-      { icon: 'Ticket', role: 'Event Manager', task: 'Tạo sự kiện, phát vé, đóng đăng ký khi đủ', logo: 'hievents', tool: 'HiEvent' },
-      { icon: 'Mail', role: 'Email', task: 'Gửi email xác nhận và nhắc lịch', logo: 'resend', tool: 'Resend' },
+      { icon: 'Ticket', role: 'Event Manager', task: 'Tạo sự kiện, phát vé, đóng đăng ký khi đủ', logo: 'claude+hievents', tool: 'Claude Code + HiEvent' },
+      { icon: 'Mail', role: 'Email', task: 'Gửi email xác nhận và nhắc lịch', logo: 'claude+resend', tool: 'Claude Code + Resend' },
       { icon: 'Screen', role: 'Slide', task: 'Dựng bản trình chiếu này', logo: 'claude', tool: 'Claude Code' }
     ],
     notes: 'Mỗi bước hiện một dòng: vai trò, nhiệm vụ, công cụ.'
@@ -341,20 +341,46 @@ window.SCENES = [
       ['Viết nội dung', 'Copywriter', 'Writer · Antigravity'],
       ['Thiết kế hình', 'Designer', 'Designer · Codex'],
       ['Landing page', 'Web designer + dev', 'Web Designer · Meta Muse'],
-      ['Vé sự kiện', 'Điều phối sự kiện', 'Event Manager · HiEvent'],
-      ['Email thông báo', 'Email marketer', 'Email · Resend'],
+      ['Vé sự kiện', 'Điều phối sự kiện', 'Event Manager · Claude Code + HiEvent'],
+      ['Email thông báo', 'Email marketer', 'Email · Claude Code + Resend'],
       ['Slide trình chiếu', 'Designer slide', 'Slide · Claude Code']
     ],
     total: ['Tổng', '5–7 người · nhiều tuần', 'Một người điều phối · 2 buổi trưa'],
     notes: 'Đọc từng dòng rồi dừng ở dòng tổng. Không thêm số giờ chi tiết nếu chưa đo.'
   },
   {
-    id: 'update', type: 'mission', mode: 'update', act: 'III', at: 77, title: 'Cập nhật Signature Challenge',
-    goal: 'Hồi hộp, tin cậy',
-    kicker: 'Signature Challenge',
-    headline: 'Nhiệm vụ đang ở đâu',
-    ask: 'Bạn muốn xem đầu ra nào nhất?',
-    notes: 'Chỉ báo trạng thái quan sát được: đã nhận, đang xem hoặc đang lỗi. Cập nhật ở cột phải trước khi lật cảnh.\nP07. Giữ thứ tự công bố theo phạm vi đã chốt.'
+    id: 'gap', type: 'statement', act: 'III', at: 77, title: 'Khoảng cách',
+    goal: 'Thấm',
+    lines: [
+      { text: 'Bạn có hiểu được <em>khoảng cách</em>' },
+      { text: 'giữa một đội nhân sự', soft: true },
+      { text: 'và một đội agent?', soft: true }
+    ],
+    notes: 'Dừng lại. Để câu hỏi lơ lửng vài giây rồi mới sang giờ nghỉ.'
+  },
+  {
+    id: 'system', type: 'system', act: 'III', at: 79, title: 'Doanh nghiệp là nhiều luồng việc',
+    goal: 'Thấy nút thắt',
+    headline: 'Doanh nghiệp nào cũng là nhiều luồng việc.',
+    root: 'Doanh nghiệp của bạn',
+    lanes: [
+      { name: 'Marketing', steps: [['Nghiên cứu', 'Researcher'], ['Nội dung', 'Copywriter'], ['Hình ảnh', 'Designer'], ['Quảng cáo', 'Ads'], ['Báo cáo', 'Analyst']] },
+      { name: 'Bán hàng', steps: [['Tìm khách', 'SDR'], ['Tư vấn', 'Sales'], ['Báo giá', 'Sales admin'], ['Hợp đồng', 'Pháp chế'], ['Chốt', 'Account']] },
+      { name: 'Vận hành', steps: [['Nhận đơn', 'Điều phối'], ['Kho', 'Thủ kho'], ['Giao hàng', 'Logistics'], ['Đối soát', 'Kế toán'], ['Báo cáo', 'Quản lý']] },
+      { name: 'Chăm sóc', steps: [['Tiếp nhận', 'CSKH'], ['Xử lý', 'Kỹ thuật'], ['Theo dõi', 'CSKH'], ['Phản hồi', 'QA'], ['Giữ chân', 'CRM']] },
+      { name: 'Tài chính', steps: [['Hóa đơn', 'Kế toán'], ['Công nợ', 'Kế toán'], ['Lương', 'HR'], ['Thuế', 'Kế toán trưởng'], ['Báo cáo', 'CFO']] }
+    ],
+    caption: 'Mỗi ô là một người. <em>Nhân sự</em> là nút thắt của hầu hết mô hình kinh doanh.',
+    notes: 'Bấm lần lượt từng luồng. Bước cuối: mọi ô người đổi màu, đó là nút thắt: tuyển, đào tạo, nghỉ việc, giờ làm có hạn.'
+  },
+  {
+    id: 'bottleneck', type: 'statement', act: 'III', at: 81, title: 'Nút thắt của bạn',
+    goal: 'Tự soi',
+    lines: [
+      { text: '<em>Bottleneck</em> của bạn', },
+      { text: 'nằm ở đâu?', soft: true }
+    ],
+    notes: 'Câu chốt trước giờ nghỉ. Mời khán giả nghĩ về một luồng việc trong doanh nghiệp mình đang kẹt vì thiếu người.'
   },
   {
     id: 'break', type: 'break', act: 'break', at: 83, title: 'Nghỉ',
