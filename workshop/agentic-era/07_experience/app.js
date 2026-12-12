@@ -382,7 +382,7 @@
     var a = actOf(sc);
     return '<div class="num">CHAPTER ' + esc(a.id) + '</div><h1>' + esc(a.name) + '</h1>' +
       '<div class="vi">' + esc(sc.vi) + '</div>' +
-      '<div class="q" data-step="1">' + esc(sc.question) + '</div>';
+      (sc.question ? '<div class="q" data-step="1">' + esc(sc.question) + '</div>' : '');
   };
 
   R.statement = function (sc) {
@@ -544,7 +544,8 @@
   var START_AT = (function () {
     var t = params.get('start') || SHOW.startAt, d = new Date();
     if (t && /^\d{1,2}:\d{2}$/.test(t)) { var p = t.split(':'); d.setHours(+p[0], +p[1], 0, 0); return d.getTime(); }
-    return Date.now() + 15 * 60000;
+    var m = +(params.get('min') || SHOW.countdownMinutes || 10);
+    return Date.now() + m * 60000;
   })();
   function countText() { var l = START_AT - Date.now(); return l > 0 ? mmss(l) : '00:00'; }
   R.countdown = function () {

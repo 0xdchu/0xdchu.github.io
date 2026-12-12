@@ -23,8 +23,9 @@ window.SHOW = {
   // Đầu mối liên hệ cuối chương trình. Để null cho tới khi chốt; khi null, màn hình khán giả không hiện liên hệ.
   contact: null,
   breakMinutes: 10,
-  // Giờ bắt đầu cho màn đếm ngược (giờ máy, HH:MM). Ghi đè bằng ?start=HH:MM trên địa chỉ. Để null: đếm 15 phút từ lúc mở trang.
+  // Giờ bắt đầu cho màn đếm ngược (giờ máy, HH:MM). Ghi đè bằng ?start=HH:MM. Để null: đếm countdownMinutes phút từ lúc mở trang (ghi đè bằng ?min=N).
   startAt: null,
+  countdownMinutes: 10,
   acts: [
     { id: 'I', name: 'The Shift' },
     { id: 'II', name: 'The Possibility' },
@@ -51,7 +52,7 @@ window.SCENES = [
   {
     id: 'countdown', type: 'countdown', act: 'I', at: 0, title: 'Đếm ngược',
     goal: 'Chờ vào',
-    notes: 'Mở trước giờ. Đặt giờ bắt đầu bằng ?start=HH:MM trên địa chỉ, ví dụ index.html?start=20:00. Hết giờ thì bấm → sang bìa.'
+    notes: 'Mở trước giờ. Mặc định đếm 10 phút từ lúc mở trang. Đổi số phút bằng ?min=N (index.html?min=5), hoặc giờ cố định bằng ?start=HH:MM. Hết giờ thì bấm → sang bìa.'
   },
   {
     id: 'open', type: 'title', act: 'I', at: 0, title: 'Mở màn',
@@ -138,7 +139,6 @@ window.SCENES = [
   {
     id: 'act2', type: 'act', act: 'II', at: 18, title: 'Chapter II',
     vi: 'Mở rộng điều có thể',
-    question: 'Công việc của tôi có ví dụ nào?',
     notes: 'Montage: đầu ra trước, bình luận ngắn sau. Khi trễ, cắt phần bình luận.'
   },
   {
@@ -284,7 +284,6 @@ window.SCENES = [
   {
     id: 'act3', type: 'act', act: 'III', at: 49, title: 'Chapter III',
     vi: 'Sản phẩm thật, đầu ra chuyên nghiệp',
-    question: 'Các đầu ra này hoạt động thật chứ?',
     notes: 'Từ đây ưu tiên tương tác thật và đối chiếu minh chứng.'
   },
   {
@@ -359,7 +358,7 @@ window.SCENES = [
     id: 'gap', type: 'statement', act: 'III', at: 77, title: 'Khoảng cách',
     goal: 'Thấm',
     lines: [
-      { text: 'Bạn có hiểu được <em>khoảng cách</em>' },
+      { text: 'Bạn có đo được <em>khoảng cách</em>' },
       { text: 'giữa một đội nhân sự', soft: true },
       { text: 'và một đội agent?', soft: true }
     ],
