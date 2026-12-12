@@ -540,6 +540,20 @@
       }).join('') + '</div>';
   };
 
+  // Đếm ngược đầu giờ.
+  var START_AT = (function () {
+    var t = params.get('start') || SHOW.startAt, d = new Date();
+    if (t && /^\d{1,2}:\d{2}$/.test(t)) { var p = t.split(':'); d.setHours(+p[0], +p[1], 0, 0); return d.getTime(); }
+    return Date.now() + 15 * 60000;
+  })();
+  function countText() { var l = START_AT - Date.now(); return l > 0 ? mmss(l) : '00:00'; }
+  R.countdown = function () {
+    return '<div class="cd"><div class="cd-top"><span class="cv-mark">BYFAT</span></div>' +
+      '<div class="cd-mid"><div class="cd-lbl">Chương trình bắt đầu sau</div><div class="cd-num" data-start>' + countText() + '</div>' +
+      '<div class="cd-at">Build Your First Agents Team · bắt đầu lúc ' + hhmm(START_AT) + '</div></div>' +
+      '<div class="cd-foot">Bật loa, giữ Zoom mở. Hẹn gặp bạn trong ít phút.</div></div>';
+  };
+
   R.break = function () {
     var passed = missionItems().filter(function (m) { return state.items[m.id].status === 'passed' && !isRecording(m.id); }).length;
     return '<div class="lbl">Nghỉ giải lao</div>' +
@@ -904,6 +918,8 @@
     if (fromHash) commit({ i: state.i, step: state.step });
     setInterval(function () {
       if (VIEW === 'presenter') { tickPresenter(); return; }
+      var cs = $('[data-start]');
+      if (cs) { cs.textContent = countText(); cs.classList.toggle('done', START_AT <= Date.now()); }
       var c = $('[data-count]');
       if (c && state.breakEnd) {
         var left = state.breakEnd - Date.now();

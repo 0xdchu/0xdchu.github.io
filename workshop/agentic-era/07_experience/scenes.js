@@ -23,6 +23,8 @@ window.SHOW = {
   // Đầu mối liên hệ cuối chương trình. Để null cho tới khi chốt; khi null, màn hình khán giả không hiện liên hệ.
   contact: null,
   breakMinutes: 10,
+  // Giờ bắt đầu cho màn đếm ngược (giờ máy, HH:MM). Ghi đè bằng ?start=HH:MM trên địa chỉ. Để null: đếm 15 phút từ lúc mở trang.
+  startAt: null,
   acts: [
     { id: 'I', name: 'The Shift' },
     { id: 'II', name: 'The Possibility' },
@@ -46,6 +48,11 @@ window.SHOW = {
 
 window.SCENES = [
   /* ================= I · THE SHIFT · 00–18 ================= */
+  {
+    id: 'countdown', type: 'countdown', act: 'I', at: 0, title: 'Đếm ngược',
+    goal: 'Chờ vào',
+    notes: 'Mở trước giờ. Đặt giờ bắt đầu bằng ?start=HH:MM trên địa chỉ, ví dụ index.html?start=20:00. Hết giờ thì bấm → sang bìa.'
+  },
   {
     id: 'open', type: 'title', act: 'I', at: 0, title: 'Mở màn',
     goal: 'Tò mò',
