@@ -1,0 +1,74 @@
+/* THE AGENTIC ERA — bản dựng minh họa cho các ô ví dụ (media.type = 'mock').
+ * Mọi luật đều nằm dưới .slot.mock (riêng nhãn .chip.illustration ở style.css). Cỡ chữ gốc lấy theo kích thước ô (cqw/cqh), mọi kích thước bên trong dùng em,
+ * nên cùng một bản dựng co giãn được từ ô 528×300 tới ô 1664×600. */
+
+.slot.mock { container-type: size; background: #fff; }
+
+.slot.mock .mx { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden;
+  font-family: var(--font); font-size: min(2.1cqw, 3.3cqh); line-height: 1.28; color: #17171f; background: #fff;
+  --a: #5b4bdb; --ink: #17171f; --mu: #6c6c7d; --ln: #e6e6ee; --soft: #f5f5f9; text-align: left; }
+.slot.mock .mx *, .slot.mock .mx *::before, .slot.mock .mx *::after { box-sizing: border-box; }
+.slot.mock .mx svg { display: block; }
+.slot.mock .mx .serif { font-family: "Playfair Display", "Times New Roman", "Noto Serif", serif; }
+.slot.mock .mx .mono { font-family: var(--mono); }
+.slot.mock .mx .num { font-variant-numeric: tabular-nums; }
+
+/* bố cục */
+.slot.mock .mx .r { display: flex; } .mx .c { display: flex; flex-direction: column; }
+.slot.mock .mx .f1 { flex: 1; min-width: 0; min-height: 0; } .mx .f2 { flex: 2; min-width: 0; min-height: 0; } .mx .f3 { flex: 3; min-width: 0; min-height: 0; }
+.slot.mock .mx .ac { align-items: center; } .mx .as { align-items: stretch; } .mx .ae { align-items: flex-end; }
+.slot.mock .mx .jb { justify-content: space-between; } .mx .jc { justify-content: center; } .mx .je { justify-content: flex-end; }
+.slot.mock .mx .g1 { gap: .4em; } .mx .g2 { gap: .8em; } .mx .g3 { gap: 1.3em; }
+.slot.mock .mx .wrap { flex-wrap: wrap; }
+.slot.mock .mx .rel { position: relative; } .mx .abs { position: absolute; }
+.slot.mock .mx .fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+.slot.mock .mx .nosh { flex-shrink: 0; }
+.slot.mock .mx .ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* chữ */
+.slot.mock .mx .h1 { font-size: 2.5em; line-height: 1.04; font-weight: 700; letter-spacing: -.03em; }
+.slot.mock .mx .h2 { font-size: 1.5em; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
+.slot.mock .mx .h3 { font-size: 1.05em; font-weight: 700; letter-spacing: -.01em; }
+.slot.mock .mx .sm { font-size: .82em; } .mx .xs { font-size: .7em; }
+.slot.mock .mx .mu { color: var(--mu); } .mx .b { font-weight: 700; } .mx .sb { font-weight: 600; }
+.slot.mock .mx .up { text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+.slot.mock .mx .ctr { text-align: center; } .mx .rt { text-align: right; }
+
+/* thành phần */
+.slot.mock .mx .chrome { display: flex; align-items: center; gap: .45em; padding: 0 .9em; height: 2.5em; flex: none; background: #f1f1f5; border-bottom: 1px solid #e3e3ea; }
+.slot.mock .mx .chrome i { width: .65em; height: .65em; border-radius: 50%; background: #d4d4dc; }
+.slot.mock .mx .chrome i:nth-child(1) { background: #f08c84; } .mx .chrome i:nth-child(2) { background: #f2cc6b; } .mx .chrome i:nth-child(3) { background: #7fd08f; }
+.slot.mock .mx .chrome u { flex: 1; max-width: 22em; margin-left: .7em; text-decoration: none; background: #fff; border-radius: 1em; padding: .2em 1em; font-size: .74em; color: #8a8a99; }
+.slot.mock .mx .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4em; padding: .55em 1.15em; border-radius: 2em; background: var(--ink); color: #fff; font-weight: 600; font-size: .84em; white-space: nowrap; line-height: 1.1; }
+.slot.mock .mx .btn.a { background: var(--a); } .mx .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px currentColor; }
+.slot.mock .mx .btn.sq { border-radius: .55em; }
+.slot.mock .mx .pill { display: inline-flex; align-items: center; gap: .35em; padding: .22em .72em; border-radius: 2em; font-size: .7em; font-weight: 600; line-height: 1.2; white-space: nowrap; background: #eceaf9; color: #4a3fb4; }
+.slot.mock .mx .pill.g { background: #e2f5e8; color: #1d7a3c; } .mx .pill.y { background: #fdf0d0; color: #946a00; } .mx .pill.rd { background: #fde5e2; color: #b3261e; }
+.slot.mock .mx .pill.bl { background: #e1edfd; color: #1f58b0; } .mx .pill.gr { background: #eeeef3; color: #5b5b6c; } .mx .pill.k { background: #17171f; color: #fff; }
+.slot.mock .mx .card { background: #fff; border: 1px solid var(--ln); border-radius: .85em; padding: .85em; }
+.slot.mock .mx .av { flex: none; width: 2em; height: 2em; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .78em; font-weight: 700; color: #fff; background: #7b6cf0; }
+.slot.mock .mx .av.s { width: 1.55em; height: 1.55em; font-size: .62em; }
+.slot.mock .mx .dot { flex: none; width: .6em; height: .6em; border-radius: 50%; background: currentColor; }
+.slot.mock .mx .ln { height: .42em; border-radius: .3em; background: #e3e3ec; margin: .4em 0; }
+.slot.mock .mx .ck { flex: none; width: 1.25em; height: 1.25em; border-radius: .35em; border: 1.6px solid #c5c5d2; display: inline-flex; align-items: center; justify-content: center; font-size: .9em; color: #fff; }
+.slot.mock .mx .ck.on { background: #1d9a52; border-color: #1d9a52; } .mx .ck.no { background: #d6372c; border-color: #d6372c; }
+.slot.mock .mx .kpi { flex: 1; min-width: 0; padding: .75em .9em; border: 1px solid var(--ln); border-radius: .8em; background: #fff; }
+.slot.mock .mx .kpi .v { font-size: 1.7em; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; margin-top: .15em; }
+.slot.mock .mx .up-g { color: #1d8a4c; } .mx .dn-r { color: #d6372c; }
+
+/* so sánh Trước / Sau */
+.slot.mock .mx .cmp { position: relative; flex: 1; display: flex; min-height: 0; }
+.slot.mock .mx .cmp > .h { flex: 1; position: relative; overflow: hidden; min-width: 0; }
+.slot.mock .mx .cmp .tg { position: absolute; top: .9em; padding: .32em .95em; border-radius: 2em; background: rgba(12, 12, 18, .72); color: #fff; font-size: .78em; font-weight: 600; letter-spacing: .02em; backdrop-filter: blur(4px); z-index: 3; }
+.slot.mock .mx .cmp .tg.l { left: .9em; } .mx .cmp .tg.r { right: .9em; background: #a48be0; color: #17171f; }
+.slot.mock .mx .cmp .dv { position: absolute; left: 50%; top: 0; bottom: 0; width: .22em; background: #fff; transform: translateX(-50%); z-index: 4; box-shadow: 0 0 1.4em rgba(0, 0, 0, .35); }
+.slot.mock .mx .cmp .dv::after { content: "‹ ›"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 2.5em; height: 2.5em; border-radius: 50%; background: #fff; color: #17171f; font-size: .85em; font-weight: 700; display: flex; align-items: center; justify-content: center; letter-spacing: -.05em; box-shadow: 0 .2em 1em rgba(0, 0, 0, .3); }
+.slot.mock .mx .cap-b { position: absolute; left: .9em; right: .9em; bottom: .9em; z-index: 3; font-size: .72em; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); font-weight: 500; }
+
+/* bảng */
+.slot.mock .mx table { border-collapse: collapse; width: 100%; }
+.slot.mock .mx th { text-align: left; font-size: .7em; letter-spacing: .06em; text-transform: uppercase; color: var(--mu); font-weight: 600; padding: .55em .7em; border-bottom: 1.5px solid var(--ln); background: #fafafc; white-space: nowrap; }
+.slot.mock .mx td { padding: .7em .7em; border-bottom: 1px solid #efeff4; font-size: .86em; white-space: nowrap; }
+.slot.mock .mx tr.hot td { background: #fff4e2; } .mx tr.hot td:first-child { box-shadow: inset 3px 0 0 #f08a00; }
+.slot.mock .mx .bar { height: .55em; border-radius: .3em; background: #ececf3; overflow: hidden; } .mx .bar > i { display: block; height: 100%; border-radius: .3em; background: var(--a); }
+.slot.mock .mx.wide { font-size: min(2.1cqw, 3.9cqh); }

@@ -1,0 +1,506 @@
+/* THE AGENTIC ERA — dữ liệu cảnh.
+ *
+ * Tệp này là nơi duy nhất cần sửa khi đưa ví dụ vào. Thứ tự, mốc phút và lời dẫn bám theo
+ * ../04_storyboard/storyboard_150_min.md. Các ô ví dụ hiện dùng bản dựng minh họa (media.type = 'mock',
+ * vẽ trong mocks.js, nhãn "Bản dựng minh họa"); thay bằng ví dụ thật khi đã duyệt nguồn.
+ *
+ * Gắn một ví dụ vào ô: thêm `media` và `evidence` vào slot, ví dụ
+ *   media: { type: 'image', src: '../08_assets/w02-after.webp' }
+ *   media: { type: 'compare', before: '../08_assets/w02-a.webp', after: '../08_assets/w02-b.webp' }
+ *   media: { type: 'video', src: '../08_assets/w07.mp4', poster: '../08_assets/w07.webp' }
+ *   media: { type: 'page', src: 'https://preview.example/…' }   // mở trong khung
+ *   media: { type: 'mock', id: 'w01' }   // bản dựng minh họa trong mocks.js (window.MOCKS[id])
+ *   evidence: 'live' | 'recording' | 'product' | 'simulation' | 'illustration'
+ *     live = trực tiếp, recording = bản ghi chạy thật, product = sản phẩm có sẵn,
+ *     simulation = mô phỏng với giả định công khai,
+ *     illustration = bản dựng minh họa, không phải đầu ra thật.
+ * Chỉ gắn evidence khi nguồn và quyền trình chiếu đã được duyệt (xem ../03_showcase/demo_inventory.md).
+ */
+
+window.SHOW = {
+  title: 'THE AGENTIC ERA',
+  promise: ['You bring the goal.', 'We deliver the output.'],
+  // Đầu mối liên hệ cuối chương trình. Để null cho tới khi chốt; khi null, màn hình khán giả không hiện liên hệ.
+  contact: null,
+  breakMinutes: 10,
+  acts: [
+    { id: 'I', name: 'The Shift' },
+    { id: 'II', name: 'The Possibility' },
+    { id: 'III', name: 'The Proof' },
+    { id: 'break', name: 'Nghỉ' },
+    { id: 'IV', name: 'The Competitive Gap' },
+    { id: 'V', name: 'The New Role' },
+    { id: 'VI', name: 'The Machine' }
+  ],
+  // Signature Challenge. Gói cơ sở và gói mở rộng theo ../03_showcase/signature_challenge.md.
+  // Trạng thái do người điều phối đặt trong màn hình người trình bày; ứng dụng không tự suy ra.
+  mission: [
+    { id: 'competitors', name: 'Đối chiếu hai đối thủ có nguồn' },
+    { id: 'approach', name: 'Hướng tiếp cận một phân khúc' },
+    { id: 'landing', name: 'Landing page xem thử' },
+    { id: 'ad', name: 'Một hình quảng cáo', extended: true },
+    { id: 'social', name: 'Ba biến thể nội dung xã hội', extended: true },
+    { id: 'kpi', name: 'Kế hoạch KPI', extended: true }
+  ]
+};
+
+window.SCENES = [
+  /* ================= I · THE SHIFT · 00–18 ================= */
+  {
+    id: 'open', type: 'title', act: 'I', at: 0, title: 'Mở màn',
+    goal: 'Tò mò',
+    notes: 'Bắt đầu chia sẻ đúng cửa sổ. Để màn hình tên chương trình vài giây rồi mới nói.'
+  },
+  {
+    id: 'goal', type: 'workforce', act: 'I', at: 1, title: 'Một mục tiêu · AI Workforce',
+    goal: 'Thấy cả hệ thống',
+    line: 'Một mục tiêu.',
+    owner: { name: 'Business Owner', sub: 'Đưa ra mục tiêu và quyết định' },
+    core: { name: 'AI Workforce', sub: 'Điều phối · Thực thi · Kiểm soát' },
+    roles: ['Research', 'Analytics', 'Design', 'Content', 'Development', 'Marketing', 'Media', 'Operations', 'QA'],
+    output: { name: 'Business Outputs', sub: 'Kết quả phục vụ mục tiêu kinh doanh' },
+    notes: 'Bước 1: người chủ đặt mục tiêu. Bước 2: một đội AI chia vai, điều phối và tự kiểm. Bước 3: đầu ra phục vụ kinh doanh.\nCả buổi hôm nay là đi qua từng ô trong hình này.'
+  },
+  {
+    id: 'act1', type: 'act', act: 'I', at: 3, title: 'Chapter I',
+    vi: 'Từ dùng công cụ đến giao việc cho hệ thống',
+    question: 'Tôi có thể giao việc gì?',
+    notes: 'Đặt câu hỏi của chapter rồi chuyển ngay sang câu nhấn.'
+  },
+  {
+    id: 'stat-teams', type: 'stat', act: 'I', at: 3, title: 'Con số · Đội nhỏ, giá trị lớn',
+    goal: 'Choáng',
+    kicker: 'Đội nhỏ. Giá trị lớn.',
+    before: { when: '2012', value: '13 người', note: 'Instagram về tay Facebook với giá 1 tỷ USD. Hiếm đến mức thành giai thoại.' },
+    after: { when: '2025', value: '1 người', note: 'Base44: một nhà sáng lập, sáu tháng, bán cho Wix 80 triệu USD.' },
+    source: 'Nguồn: TechCrunch 18/6/2025 (Base44 có 8 nhân viên khi bán); Facebook 2012.',
+    notes: 'Đừng giải thích công nghệ. Để hai con số tự nói.\nKiểm lại nguồn trước buổi diễn.'
+  },
+  {
+    id: 'stat-solo', type: 'stat', act: 'I', at: 4, title: 'Con số · Startup một người',
+    goal: 'Tò mò',
+    kicker: 'Ngày càng nhiều người khởi nghiệp một mình.',
+    before: { when: '2019', value: '23,7%', note: 'startup mới có một nhà sáng lập' },
+    after: { when: 'Nửa đầu 2025', value: '36,3%', note: 'startup mới có một nhà sáng lập' },
+    source: 'Nguồn: Carta, Solo Founders Report 2025.',
+    notes: 'Giữ nhịp: con số này là cái bẫy cảm xúc, câu chốt ở hai màn sau.'
+  },
+  {
+    id: 'arpe', type: 'keyword', act: 'I', at: 5, title: 'Từ khóa · ARPE',
+    goal: 'Ghi nhớ',
+    word: 'ARPE',
+    full: 'Annual Revenue Per Employee',
+    vi: 'Doanh thu mỗi năm trên mỗi nhân sự',
+    notes: 'Dừng ở đây ba giây. Đây là từ khóa của cả buổi.'
+  },
+  {
+    id: 'stat-arpe', type: 'stat', act: 'I', at: 5, title: 'Con số · ARPE',
+    goal: 'Choáng',
+    kicker: 'Doanh thu trên mỗi nhân sự.',
+    before: { when: 'SaaS niêm yết', value: '$300K', note: 'mỗi người, mỗi năm' },
+    after: { when: 'AI-native', value: '$2–4M', note: 'mỗi người, mỗi năm · gấp gần 10 lần' },
+    source: 'Nguồn: Redpoint, dẫn trong Forbes 31/3/2026. Ví dụ: Lovable 400 triệu USD ARR / 146 người ≈ 2,7 triệu USD mỗi người.',
+    notes: 'ARPE = Annual Revenue Per Employee. Chỉ nói một lần, sau đó dùng chữ "doanh thu mỗi người".'
+  },
+  {
+    id: 'stat-saas', type: 'stat', act: 'I', at: 6, title: 'Con số · SaaS',
+    goal: 'Giật mình',
+    kicker: 'Phần mềm từng là cỗ máy in tiền.',
+    before: { when: 'Trước', value: 'Bán công cụ', note: 'tính tiền theo số người dùng' },
+    after: { when: '3/2/2026', value: '−285 tỷ $', note: 'vốn hóa bốc hơi trong một ngày khi agent làm thay người dùng' },
+    source: 'Nguồn: Bloomberg 3/2/2026; S&P Global: chỉ số phần mềm Bắc Mỹ giảm hơn 20% từ đầu năm đến 6/2/2026.',
+    notes: 'Thông điệp: khách không mua công cụ nữa, khách mua kết quả.'
+  },
+  {
+    id: 'takeaway', type: 'statement', act: 'I', at: 7, title: 'Câu chốt · ARPE',
+    goal: 'Tỉnh táo',
+    lines: [
+      { text: 'Đừng vội mơ công ty một người.', soft: true },
+      { text: 'Hãy tăng <em>doanh thu mỗi người</em>.' }
+    ],
+    notes: 'Dẫn chứng nếu được hỏi: startup một nhà sáng lập chiếm 30% số startup mới năm 2024 nhưng chỉ nhận 14,7% vốn (Carta).\nĐây là lời hứa của cả buổi: đội của bạn giữ nguyên, sản lượng mỗi người tăng.'
+  },
+  {
+    id: 'brief', type: 'prompt', act: 'I', at: 7, title: 'Mời đề bài',
+    goal: 'Tham gia',
+    question: 'Bạn muốn giao kết quả gì?',
+    notes: 'Mời gửi đề bài qua chat; chọn một đề và chạy thật trong buổi.\nTiêu chí: mô tả được trong hai câu; một nhóm khách hàng; một mục tiêu bán hàng rõ; người gửi đồng ý cho trình chiếu.\nĐiều phối lọc quyền, độ rõ và khả năng làm trong buổi.\nNgười gửi xác nhận phần được phép hiển thị. Dùng brief dự phòng nếu cần, và nói rõ nguồn gốc.'
+  },
+
+  /* ================= II · THE POSSIBILITY · 18–49 ================= */
+  {
+    id: 'act2', type: 'act', act: 'II', at: 18, title: 'Chapter II',
+    vi: 'Mở rộng điều có thể',
+    question: 'Công việc của tôi có ví dụ nào?',
+    notes: 'Montage: đầu ra trước, bình luận ngắn sau. Khi trễ, cắt phần bình luận.'
+  },
+  {
+    id: 'g-visual', type: 'gallery', act: 'II', at: 18, title: 'Montage · Hình ảnh',
+    headline: 'Một tấm ảnh. Cả một studio.',
+    items: [
+      { src: '../08_assets/web/visual/product-photo-pebblely-grid.jpg', cap: 'Ảnh studio cho cả catalogue', tool: 'Pebblely' },
+      { src: '../08_assets/web/visual/product-photo-nanobanana-consistency.jpg', cap: 'Người mẫu cầm đúng sản phẩm của bạn', tool: 'Gemini' },
+      { src: '../08_assets/web/visual/product-photo-pomelli-photoshoot.jpg', cap: 'Chai serum thành ảnh chiến dịch', tool: 'Google Pomelli' },
+      { src: '../08_assets/web/visual/product-photo-photoroom-sunglasses.webp', cap: 'Đặt sản phẩm vào mọi bối cảnh', tool: 'Photoroom' },
+      { src: '../08_assets/web/visual/photo-edit-nanobanana-before-after.png', cap: 'Sửa ảnh bằng một câu nói', tool: 'Nano Banana' },
+      { src: '../08_assets/web/visual/photo-edit-gemini-reimagine.webp', cap: 'Đổi bối cảnh bằng lời', tool: 'Gemini' },
+      { src: '../08_assets/web/visual/fashion-ideogram-shirt-before.webp', cap: 'Ảnh sản phẩm gốc', tool: 'Ideogram' },
+      { src: '../08_assets/web/visual/fashion-ideogram-shirt-lookbook-after.webp', cap: 'Thành lookbook ba ảnh', tool: 'Ideogram' },
+      { src: '../08_assets/web/visual/fashion-botika-denim-after.webp', cap: 'Người mẫu ảo mặc đồ thật', tool: 'Botika' },
+      { src: '../08_assets/web/visual/fashion-botika-knit-after.webp', cap: 'Không cần buổi chụp', tool: 'Botika' },
+      { src: '../08_assets/web/visual/fashion-nanobananapro-campaign-shoot.webp', cap: 'Sáu ảnh rời thành một chiến dịch', tool: 'Nano Banana Pro' },
+      { src: '../08_assets/web/visual/fashion-recraft-art-direction.jpg', cap: 'Ảnh tạp chí', tool: 'Recraft' }
+    ],
+    notes: 'Để hình nói. Mỗi trang một nhịp ngắn, không giải thích công cụ.\nẢnh là ví dụ công khai của các hãng; nguồn ở 08_assets/web/*/SOURCES.md.'
+  },
+  {
+    id: 'g-brand', type: 'gallery', act: 'II', at: 22, title: 'Montage · Quảng cáo',
+    headline: 'Một thông điệp. Mọi định dạng.',
+    items: [
+      { src: '../08_assets/web/visual/ad-resize-nanobananapro-aspect-ratios.webp', cap: 'Một ảnh, mọi khung hình', tool: 'Nano Banana Pro' },
+      { src: '../08_assets/web/visual/ad-variants-pomelli-4-backgrounds.jpg', cap: 'Bốn phiên bản quảng cáo', tool: 'Google Pomelli' },
+      { src: '../08_assets/web/visual/ad-variants-runway-ads.png', cap: 'Quảng cáo kèm số liệu chiến dịch', tool: 'Runway Ads' },
+      { src: '../08_assets/web/visual/packaging-nanobananapro-translate-before-after.webp', cap: 'Bao bì dịch sang tiếng Hàn', tool: 'Nano Banana Pro' },
+      { src: '../08_assets/web/visual/packaging-brandmark-noble-tide.png', cap: 'Logo lên bao bì', tool: 'Brandmark' },
+      { src: '../08_assets/web/visual/brand-identity-brandmark-merch.png', cap: 'Bộ nhận diện thương hiệu', tool: 'Brandmark' },
+      { src: '../08_assets/web/visual/poster-recraft-boldy.jpg', cap: 'Poster ngoài trời', tool: 'Recraft' },
+      { src: '../08_assets/web/visual/infographic-nanobananapro-chai-recipe.webp', cap: 'Infographic như menu quán', tool: 'Nano Banana Pro' },
+      { src: '../08_assets/web/visual/infographic-nanobananapro-plant.webp', cap: 'Infographic hướng dẫn', tool: 'Nano Banana Pro' },
+      { src: '../08_assets/web/visual/merch-design-ideogram-asap-tee.webp', cap: 'Thiết kế in áo', tool: 'Ideogram' },
+      { src: '../08_assets/web/visual/video-heygen-avatar-presentation.png', cap: 'Video thuyết trình bằng avatar', tool: 'HeyGen' },
+      { src: '../08_assets/web/visual/video-veo31-ingredients.png', cap: 'Video từ ảnh tham chiếu', tool: 'Google Veo 3.1' }
+    ],
+    notes: 'Để hình nói. Mỗi trang một nhịp ngắn, không giải thích công cụ.\nẢnh là ví dụ công khai của các hãng; nguồn ở 08_assets/web/*/SOURCES.md.'
+  },
+  {
+    id: 'g-space', type: 'gallery', act: 'II', at: 26, title: 'Montage · Không gian',
+    headline: 'Chưa xây đã thấy.',
+    items: [
+      { src: '../08_assets/web/visual/interior-interiorai-before.jpg', cap: 'Phòng ngủ gốc', tool: 'Interior AI' },
+      { src: '../08_assets/web/visual/interior-interiorai-after-scandinavian.png', cap: 'Phong cách Bắc Âu', tool: 'Interior AI' },
+      { src: '../08_assets/web/visual/interior-interiorai-after-artdeco.png', cap: 'Phong cách Art Deco', tool: 'Interior AI' },
+      { src: '../08_assets/web/visual/interior-roomgpt-before-after.png', cap: 'Bừa bộn → gọn đẹp', tool: 'RoomGPT' },
+      { src: '../08_assets/web/visual/realestate-virtualstagingai-before-after.png', cap: 'Phòng trống → sẵn sàng rao bán', tool: 'Virtual Staging AI' },
+      { src: '../08_assets/web/visual/realestate-reimaginehome-backyard.webp', cap: 'Sân sau làm lại', tool: 'REimagineHome' }
+    ],
+    notes: 'Để hình nói. Mỗi trang một nhịp ngắn, không giải thích công cụ.\nẢnh là ví dụ công khai của các hãng; nguồn ở 08_assets/web/*/SOURCES.md.'
+  },
+  {
+    id: 'g-web', type: 'gallery', act: 'II', at: 30, title: 'Montage · Website',
+    headline: 'Một câu lệnh. Một website.',
+    items: [
+      { src: '../08_assets/web/build/lovable-home-decor-store.webp', cap: 'Cửa hàng nội thất online', tool: 'Lovable' },
+      { src: '../08_assets/web/build/v0-furniture-brand-site.jpg', cap: 'Website thương hiệu', tool: 'v0' },
+      { src: '../08_assets/web/build/lovable-fashion-storefront.webp', cap: 'Shop thời trang', tool: 'Lovable' },
+      { src: '../08_assets/web/build/lovable-barbershop-booking.webp', cap: 'Đặt lịch tiệm tóc', tool: 'Lovable' },
+      { src: '../08_assets/web/build/lovable-glamping-booking-site.webp', cap: 'Đặt chỗ khu nghỉ', tool: 'Lovable' },
+      { src: '../08_assets/web/build/lovable-bakery-order-page.webp', cap: 'Đặt bánh online', tool: 'Lovable' },
+      { src: '../08_assets/web/build/lovable-real-estate-site.webp', cap: 'Môi giới bất động sản', tool: 'Lovable' },
+      { src: '../08_assets/web/build/lovable-law-firm-site.webp', cap: 'Văn phòng luật', tool: 'Lovable' },
+      { src: '../08_assets/web/build/v0-payments-landing.png', cap: 'Landing page', tool: 'v0' },
+      { src: '../08_assets/web/build/framer-ai-agent-building-site.png', cap: 'Agent đang tự dựng website', tool: 'Framer AI' },
+      { src: '../08_assets/web/build/a0dev-mobile-app-sports-picks.png', cap: 'App điện thoại hoàn chỉnh', tool: 'a0.dev' },
+      { src: '../08_assets/web/build/beautifulai-smart-slides-gallery.png', cap: 'Slide thuyết trình', tool: 'Beautiful.ai' }
+    ],
+    notes: 'Để hình nói. Mỗi trang một nhịp ngắn, không giải thích công cụ.\nẢnh là ví dụ công khai của các hãng; nguồn ở 08_assets/web/*/SOURCES.md.'
+  },
+  {
+    id: 'g-tools', type: 'gallery', act: 'II', at: 34, title: 'Montage · Công cụ nội bộ',
+    headline: 'Phần mềm riêng cho đúng cách bạn làm.',
+    items: [
+      { src: '../08_assets/web/build/lovable-sales-crm-pipeline.webp', cap: 'CRM bán hàng', tool: 'Lovable' },
+      { src: '../08_assets/web/build/lovable-cfo-finance-dashboard.webp', cap: 'Dòng tiền đi đâu', tool: 'Lovable' },
+      { src: '../08_assets/web/build/lovable-customer-health-dashboard.webp', cap: 'Doanh thu nào sắp mất', tool: 'Lovable' },
+      { src: '../08_assets/web/build/lovable-marketing-campaign-hub.webp', cap: 'Điều phối chiến dịch', tool: 'Lovable' },
+      { src: '../08_assets/web/build/lovable-construction-cost-estimator.webp', cap: 'Báo giá xây dựng tự động', tool: 'Lovable' },
+      { src: '../08_assets/web/build/lovable-quote-generator.webp', cap: 'Soạn báo giá cho sales', tool: 'Lovable' },
+      { src: '../08_assets/web/build/lovable-hiring-ats.webp', cap: 'Tuyển dụng', tool: 'Lovable' },
+      { src: '../08_assets/web/build/lovable-content-calendar.webp', cap: 'Lịch nội dung', tool: 'Lovable' },
+      { src: '../08_assets/web/build/v0-energy-ops-dashboard.png', cap: 'Vận hành năng lượng', tool: 'v0' },
+      { src: '../08_assets/web/build/v0-project-task-dashboard.jpg', cap: 'Quản lý dự án', tool: 'v0' },
+      { src: '../08_assets/web/build/lovable-sales-attribution-dashboard.webp', cap: 'Kênh nào ra doanh số', tool: 'Lovable' },
+      { src: '../08_assets/web/build/v0-investment-dashboard.png', cap: 'Danh mục đầu tư', tool: 'v0' }
+    ],
+    notes: 'Để hình nói. Mỗi trang một nhịp ngắn, không giải thích công cụ.\nẢnh là ví dụ công khai của các hãng; nguồn ở 08_assets/web/*/SOURCES.md.'
+  },
+  {
+    id: 'g-analysis', type: 'gallery', act: 'II', at: 38, title: 'Montage · Phân tích',
+    headline: 'Từ dữ liệu thô đến quyết định.',
+    items: [
+      { src: '../08_assets/web/work/excel-agent-mode-charts.png', cap: 'Excel tự dựng biểu đồ', tool: 'Excel Agent Mode' },
+      { src: '../08_assets/web/work/claude-fs-comps-analysis.png', cap: 'So sánh định giá cùng ngành', tool: 'Claude' },
+      { src: '../08_assets/web/work/claude-fs-price-chart.png', cap: 'Biểu đồ có chú thích sự kiện', tool: 'Claude' },
+      { src: '../08_assets/web/work/tableau-pulse-metrics-digest.jpg', cap: 'Tự báo số liệu bất thường', tool: 'Tableau Pulse' },
+      { src: '../08_assets/web/work/manus-ai-slides-sales-deck.png', cap: 'Bộ slide bán hàng có ROI', tool: 'Manus' },
+      { src: '../08_assets/web/work/claude-research-sales-call-prep.png', cap: 'Chuẩn bị cuộc gọi bán hàng', tool: 'Claude Research' },
+      { src: '../08_assets/web/work/teams-copilot-meeting-recap.jpg', cap: 'Tóm tắt cuộc họp', tool: 'Teams Copilot' },
+      { src: '../08_assets/web/work/notion-ai-meeting-follow-up-tasks.png', cap: 'Họp xong, việc đã giao', tool: 'Notion AI' },
+      { src: '../08_assets/web/work/notion-ai-meeting-notes-project.png', cap: 'Ghi chú họp vào dự án', tool: 'Notion AI' },
+      { src: '../08_assets/web/work/fathom-ask-across-meetings.jpg', cap: 'Hỏi mọi cuộc họp đã ghi', tool: 'Fathom' }
+    ],
+    notes: 'Để hình nói. Mỗi trang một nhịp ngắn, không giải thích công cụ.\nẢnh là ví dụ công khai của các hãng; nguồn ở 08_assets/web/*/SOURCES.md.'
+  },
+  {
+    id: 'g-ops', type: 'gallery', act: 'II', at: 42, title: 'Montage · Vận hành',
+    headline: 'Agent không chỉ làm ra. Agent làm việc.',
+    items: [
+      { src: '../08_assets/web/work/intercom-fin-dispute-procedure.png', cap: 'CSKH xử lý trọn khiếu nại', tool: 'Intercom Fin' },
+      { src: '../08_assets/web/work/intercom-fin-performance-dashboard.png', cap: '55% hội thoại AI tự giải quyết', tool: 'Intercom Fin' },
+      { src: '../08_assets/web/work/zendesk-ai-agent-ticket-transfer.png', cap: 'Tự chuyển vé, tự gửi email', tool: 'Zendesk' },
+      { src: '../08_assets/web/work/zendesk-ai-recommendations.png', cap: 'Tự viết quy trình đổi trả', tool: 'Zendesk' },
+      { src: '../08_assets/web/work/zapier-agent-support-reply.png', cap: 'Đọc chính sách, soạn trả lời', tool: 'Zapier Agents' },
+      { src: '../08_assets/web/work/zendesk-ai-automation-potential.png', cap: '63,5% yêu cầu tự động', tool: 'Zendesk' },
+      { src: '../08_assets/web/work/hubspot-breeze-lead-qualification-agent.png', cap: 'Tự sàng lọc khách tiềm năng', tool: 'HubSpot Breeze' },
+      { src: '../08_assets/web/work/agentforce-goal-plan-at-risk-deals.jpg', cap: 'Cứu các hợp đồng sắp mất', tool: 'Agentforce' },
+      { src: '../08_assets/web/work/clay-lead-search-natural-language.png', cap: 'Tả khách lý tưởng, ra danh sách', tool: 'Clay' },
+      { src: '../08_assets/web/work/zapier-agent-meeting-prep.png', cap: 'Chuẩn bị họp, gửi vào Slack', tool: 'Zapier Agents' },
+      { src: '../08_assets/web/work/claude-chrome-gmail-agent.png', cap: 'Tự thao tác trong trình duyệt', tool: 'Claude for Chrome' },
+      { src: '../08_assets/web/work/claude-computer-use-operations.jpg', cap: 'Dùng máy tính như nhân viên', tool: 'Claude' }
+    ],
+    notes: 'Để hình nói. Mỗi trang một nhịp ngắn, không giải thích công cụ.\nẢnh là ví dụ công khai của các hãng; nguồn ở 08_assets/web/*/SOURCES.md.'
+  },
+  {
+    id: 'g-proactive', type: 'gallery', act: 'II', at: 46, title: 'Montage · Chủ động',
+    headline: 'Không đợi bạn ra lệnh.',
+    items: [
+      { src: '../08_assets/web/work/claude-duet-morning-brief.jpg', cap: 'Mỗi sáng tự nhắn việc cần duyệt', tool: 'Claude Duet' },
+      { src: '../08_assets/web/work/google-cc-your-day-ahead.png', cap: 'Ngày mai của bạn, gửi sẵn', tool: 'Google CC' },
+      { src: '../08_assets/web/work/chatgpt-pulse-daily-brief.png', cap: 'Bản tin hôm nay, không cần hỏi', tool: 'ChatGPT Pulse' },
+      { src: '../08_assets/web/work/manus-scheduled-tasks-calendar.png', cap: 'Việc tự chạy theo lịch', tool: 'Manus' },
+      { src: '../08_assets/web/work/claude-duet-connectors.png', cap: 'Nối với mọi app doanh nghiệp', tool: 'Claude Duet' },
+      { src: '../08_assets/web/work/gemini-spark-io-stage.png', cap: 'Agent chạy 24/7', tool: 'Gemini Spark' }
+    ],
+    notes: 'Để hình nói. Mỗi trang một nhịp ngắn, không giải thích công cụ.\nẢnh là ví dụ công khai của các hãng; nguồn ở 08_assets/web/*/SOURCES.md.'
+  },
+
+  /* ================= III · THE PROOF · 49–83 ================= */
+  {
+    id: 'act3', type: 'act', act: 'III', at: 49, title: 'Chapter III',
+    vi: 'Sản phẩm thật, đầu ra chuyên nghiệp',
+    question: 'Các đầu ra này hoạt động thật chứ?',
+    notes: 'Từ đây ưu tiên tương tác thật và đối chiếu minh chứng.'
+  },
+  {
+    id: 'w37', type: 'example', act: 'III', at: 49, title: 'W37 · Giao việc bằng giọng nói',
+    goal: 'Ham muốn',
+    headline: 'Một câu giao việc. Một phiếu nhận việc.',
+    slots: [
+      { code: 'W37', title: 'Phiếu nhận việc', hint: 'Câu giao việc nói ra → phiếu có tiêu chí nhận kết quả', kind: 'page', media: { type: 'mock', id: 'w37' }, evidence: 'illustration' }
+    ],
+    notes: 'Nói một câu giao việc. Giữ hình ở phiếu nhận việc và nhắc lại tiêu chí nhận kết quả.\nP04. Chuyển bản ghi có nhãn nếu phiếu chưa xuất hiện.'
+  },
+  {
+    id: 'w01-w25', type: 'example', act: 'III', at: 49, title: 'W01, W25 · Landing page và báo giá',
+    goal: 'Tin cậy',
+    headline: 'Bấm thử. Đổi thử.',
+    slots: [
+      { code: 'W01', title: 'Landing page chiến dịch', hint: 'Thử một hành động, dừng trước khi gửi thật', kind: 'page', media: { type: 'mock', id: 'w01' }, evidence: 'illustration' },
+      { code: 'W25', title: 'Máy tính báo giá', hint: 'Đổi một lựa chọn, xem giá đổi theo', kind: 'page', media: { type: 'mock', id: 'w25' }, evidence: 'illustration' }
+    ],
+    notes: 'Dừng trước đăng nhập, thanh toán hoặc gửi dữ liệu thật.\nChuyển clip ngắn nếu kẹt. W25 chờ tài sản (P05).'
+  },
+  {
+    id: 'w26-w30', type: 'example', act: 'III', at: 55, title: 'W26, W30 · CRM và lịch nội dung',
+    goal: 'Tin cậy',
+    headline: 'Việc tiếp theo và điểm duyệt',
+    slots: [
+      { code: 'W26', title: 'CRM và việc tiếp theo', hint: 'Mở một lead và việc tiếp theo', kind: 'page', media: { type: 'mock', id: 'w26' }, evidence: 'illustration' },
+      { code: 'W30', title: 'Lịch nội dung có duyệt', hint: 'Duyệt một bản nháp trong môi trường thử', kind: 'page', media: { type: 'mock', id: 'w30' }, evidence: 'illustration' }
+    ],
+    notes: 'P03. Dự phòng: chuỗi ảnh có nhãn.'
+  },
+  {
+    id: 'w38-w41', type: 'example', act: 'III', at: 62, title: 'W38, W41 · Telegram và hỏi đáp có nguồn',
+    goal: 'Tin cậy',
+    headline: 'Giao qua tin nhắn. Trả lời có nguồn.',
+    slots: [
+      { code: 'W38', title: 'Giao yêu cầu qua Telegram', hint: 'Bản ghi giao brief, đã ẩn định danh', kind: 'recording', media: { type: 'mock', id: 'w38' }, evidence: 'illustration' },
+      { code: 'W41', title: 'Hỏi đáp có kho kiến thức', hint: 'Mở nguồn của một câu trả lời', kind: 'page', media: { type: 'mock', id: 'w41' }, evidence: 'illustration' }
+    ],
+    notes: 'P04/P03. Kiểm chat đã ẩn định danh và nguồn đọc được trên Zoom.'
+  },
+  {
+    id: 'w43-w46', type: 'example', act: 'III', at: 69, title: 'W43, W46 · Webinar và kiểm lỗi',
+    goal: 'Quy mô, kiểm soát',
+    headline: 'Một đầu vào, nhiều đầu ra, có người gác.',
+    slots: [
+      { code: 'W43', title: 'Tái chế một webinar', hint: 'Một webinar → ba đầu ra', kind: 'image', media: { type: 'mock', id: 'w43' }, evidence: 'illustration' },
+      { code: 'W46', title: 'Kiểm lỗi trước công bố', hint: 'Một lỗi giá hoặc link bị chặn trước khi công bố', kind: 'recording', media: { type: 'mock', id: 'w46' }, evidence: 'illustration' }
+    ],
+    notes: 'P04. Dùng đoạn quay có điểm lỗi và quyết định xử lý rõ ràng.'
+  },
+  {
+    id: 'update', type: 'mission', mode: 'update', act: 'III', at: 77, title: 'Cập nhật Signature Challenge',
+    goal: 'Hồi hộp, tin cậy',
+    kicker: 'Signature Challenge',
+    headline: 'Nhiệm vụ đang ở đâu',
+    ask: 'Bạn muốn xem đầu ra nào nhất?',
+    notes: 'Chỉ báo trạng thái quan sát được: đã nhận, đang xem hoặc đang lỗi. Cập nhật ở cột phải trước khi lật cảnh.\nP07. Giữ thứ tự công bố theo phạm vi đã chốt.'
+  },
+  {
+    id: 'break', type: 'break', act: 'break', at: 83, title: 'Nghỉ',
+    goal: 'Giữ nhịp',
+    notes: 'Đặt giờ quay lại ở cột phải. Workflow và kiểm tra tiếp tục ngoài sóng.\nNhắc trước khi quay lại.'
+  },
+
+  /* ================= IV · THE COMPETITIVE GAP · 93–114 ================= */
+  {
+    id: 'act4', type: 'act', act: 'IV', at: 93, title: 'Chapter IV',
+    vi: 'Khi chênh lệch năng lực thực thi tích lũy',
+    question: 'Nếu đối thủ làm được đều đặn thì sao?',
+    notes: 'Chuyển giọng: từ khả năng sang hệ quả.'
+  },
+  {
+    id: 'w36', type: 'sim', act: 'IV', at: 93, title: 'W36 · Mô phỏng năng lực hai đội',
+    goal: 'Cấp thiết',
+    headline: 'Đội nào tồn việc nhiều hơn?',
+    teams: [
+      { name: 'Đội A', capacity: 6 },
+      { name: 'Đội B', capacity: 10 }
+    ],
+    arrivals: { from: 8, to: 12, min: 4, max: 16 },
+    rounds: 8,
+    notes: 'Bước 1: mời bỏ phiếu trên Zoom, chưa hiện kết quả.\nBước 2: hiện tồn việc. Bước 3: đổi việc đến từ 8 lên 12 (nút +/− hoặc phím ↑/↓).\nĐây là mô phỏng minh họa, giả định công khai. Dự phòng: tính trên bảng tĩnh.'
+  },
+  {
+    id: 'w59', type: 'example', act: 'IV', at: 101, title: 'W59 · Chiến dịch nhiều chi nhánh',
+    goal: 'Quy mô',
+    headline: 'Một chiến dịch, nhiều điểm bán',
+    slots: [
+      { code: 'W59', title: 'Gói marketing cho nhiều chi nhánh', hint: 'Cùng chiến dịch, điều chỉnh theo từng địa phương', kind: 'image', media: { type: 'mock', id: 'w59' }, evidence: 'illustration' }
+    ],
+    notes: 'P05. Ghi nhãn đầu ra mẫu. Khi trễ, giảm số biến thể.'
+  },
+  {
+    id: 'w51', type: 'example', act: 'IV', at: 107, title: 'W51 · Từ lead đến lịch hẹn',
+    goal: 'Liên hệ',
+    headline: 'Từ lead đến lịch hẹn',
+    slots: [
+      { code: 'W51', title: 'Bàn điều phối lead đến hẹn', hint: 'Theo một lead mẫu đến giờ hẹn', kind: 'page', media: { type: 'mock', id: 'w51' }, evidence: 'illustration' }
+    ],
+    ask: 'Bước nào doanh nghiệp bạn hay mắc nhất?',
+    notes: 'P05. Dùng chuỗi ba màn hình nếu luồng thử lỗi.\nĐiều phối kiểm tra gói cơ sở ở phút 114.'
+  },
+
+  /* ================= V · THE NEW ROLE · 114–130 ================= */
+  {
+    id: 'act5', type: 'act', act: 'V', at: 114, title: 'Chapter V',
+    vi: 'Sở hữu năng lực, giao triển khai và vận hành',
+    question: 'Tôi giữ quyền quyết định ở đâu?',
+    notes: 'Từ đây nói bằng ngôn ngữ trách nhiệm: ai duyệt, ai vận hành.'
+  },
+  {
+    id: 'w52-w55', type: 'example', act: 'V', at: 114, title: 'W52, W55 · Chuyển tuyến và duyệt ưu đãi',
+    goal: 'Chủ động',
+    headline: 'Người có quyền quyết định luôn ở đúng chỗ',
+    slots: [
+      { code: 'W52', title: 'Bàn hỗ trợ có chuyển tuyến', hint: 'Chuyển ca khó cho người phụ trách', kind: 'page', media: { type: 'mock', id: 'w52' }, evidence: 'illustration' },
+      { code: 'W55', title: 'Buồng duyệt ưu đãi', hint: 'Trả lại một ưu đãi để sửa', kind: 'page', media: { type: 'mock', id: 'w55' }, evidence: 'illustration' }
+    ],
+    notes: 'P06. Hiện rõ người có quyền quyết định. Dự phòng: chuỗi ảnh ghi nhãn.'
+  },
+  {
+    id: 'w44', type: 'example', act: 'V', at: 121, title: 'W44 · Bản tin sáng theo lịch',
+    goal: 'Tin cậy',
+    headline: 'Giờ chạy, nguồn, và một việc cần quyết định',
+    slots: [
+      { code: 'W44', title: 'Bản tin sáng theo lịch', hint: 'Dấu thời gian, nguồn và một quyết định cho quản lý', kind: 'page', media: { type: 'mock', id: 'w44' }, evidence: 'illustration' }
+    ],
+    notes: 'P06. Chỉ gọi là chạy theo lịch khi có bằng chứng. Nếu thiếu, dùng ví dụ minh họa có nhãn.'
+  },
+  {
+    id: 'w50', type: 'levels', act: 'V', at: 126, title: 'W50 · Bốn mức dịch vụ',
+    goal: 'Chủ động',
+    headline: 'Một gói creative tuần, bốn cách giao',
+    levels: [
+      { name: 'Done By You', make: 'Bạn', approve: 'Bạn', run: 'Bạn' },
+      { name: 'Do With You', make: 'Bạn và chúng tôi', approve: 'Bạn', run: 'Bạn' },
+      { name: 'Done For You', make: 'Chúng tôi', approve: 'Bạn', run: 'Bàn giao cho bạn' },
+      { name: 'Done Without You', make: 'Chúng tôi', approve: 'Bạn, tại các điểm duyệt', run: 'Chúng tôi', target: true }
+    ],
+    notes: 'P06. Đặt bốn mức cạnh nhau qua quyền duyệt, trách nhiệm bàn giao và vận hành.\nKhông biến thành bảng giá.'
+  },
+
+  /* ================= VI · THE MACHINE · 130–150 ================= */
+  {
+    id: 'act6', type: 'act', act: 'VI', at: 130, title: 'Chapter VI',
+    vi: 'Bên trong một cỗ máy Agent hoàn chỉnh',
+    question: 'Tôi có tự xây được không?',
+    notes: 'Khóa bản chiếu Signature Challenge ở phút 125.\nChương này mở nắp cỗ máy: từ khái niệm cơ bản nhất, tới niềm tin "tôi xây được, từng bước", tới người dẫn đường.'
+  },
+  {
+    id: 'reveal', type: 'reveal', act: 'VI', at: 130, title: 'W49 · Công bố Signature Challenge',
+    goal: 'Cao trào, tin cậy',
+    kicker: 'Signature Challenge',
+    headline: 'Từ đề bài đến đầu ra',
+    notes: 'Mở brief cạnh kết quả. Chỉ mở phần đã duyệt; gọi đúng tình trạng phần còn lại.\nKiểm hành động của landing page và đối chiếu nguồn. P07.\nCâu chuyển: "Đây là đầu ra. Giờ mở nắp cỗ máy làm ra nó."'
+  },
+  {
+    id: 'machine', type: 'machine', act: 'VI', at: 136, title: 'Cỗ máy Agent · chín bộ phận',
+    goal: 'Hiểu',
+    headline: 'Bên trong một cỗ máy Agent',
+    parts: [
+      { name: 'Model', vi: 'Bộ não', does: 'Đọc, hiểu và viết. Chỉ làm khi được hỏi.' },
+      { name: 'Instructions', vi: 'Lời giao việc', does: 'Vai trò, quy tắc và thế nào là đạt.' },
+      { name: 'Context', vi: 'Dữ liệu của bạn', does: 'Tài liệu, sản phẩm, khách hàng.' },
+      { name: 'Tools', vi: 'Đôi tay', does: 'Tìm web, đọc file, mở bảng tính, gửi email.' },
+      { name: 'Loop', vi: 'Vòng lặp', does: 'Lên kế hoạch, làm, tự xem lại, làm tiếp.', tag: 'Từ đây, nó thành Agent.', key: true },
+      { name: 'Memory', vi: 'Trí nhớ', does: 'Nhớ điều đã học qua mỗi lần chạy.' },
+      { name: 'Checks', vi: 'Kiểm tra', does: 'Thử trên ca thật, chấm đạt hay chưa.' },
+      { name: 'Approval', vi: 'Điểm duyệt', does: 'Người có quyền quyết định ở đúng chỗ.' },
+      { name: 'Operations', vi: 'Vận hành', does: 'Chạy theo lịch, nhiều Agent phối hợp.' }
+    ],
+    line: 'Chín bộ phận. Ráp từng cái một.',
+    notes: 'Mỗi bước hé một bộ phận, nói một câu bằng lời thường, không đi vào công cụ hay cài đặt.\nBa bộ phận đầu là thứ ai cũng đã dùng khi chat với AI. Bộ phận 05 là chỗ đổi chất: AI tự làm tiếp tới khi xong.\nNối lại cảnh trước: 07 và 08 là các điểm duyệt đã thấy ở Chapter III và V.\nChỉ nói cỗ máy W49 có bộ phận nào khi đã kiểm.'
+  },
+  {
+    id: 'path', type: 'path', act: 'VI', at: 141, title: 'Lộ trình tự xây',
+    goal: 'Tin mình làm được',
+    headline: 'Bạn có thể tự xây. Từng bước một.',
+    steps: [
+      'Chọn một việc thật',
+      'Viết lời giao việc',
+      'Nối dữ liệu của bạn',
+      'Thêm một công cụ',
+      'Chạy trọn một vòng',
+      'Thử ca thật, sửa lỗi',
+      'Dùng mỗi tuần'
+    ],
+    note: 'Mỗi bậc là một kỹ năng học được.',
+    notes: 'Mỗi bậc ráp thêm bộ phận của cỗ máy vừa xem. Không dạy cách làm ở đây: chỉ cho thấy đường đi có thật và có thứ tự.\nBắt đầu bằng một việc nhỏ của chính mình, không phải cả hệ thống.'
+  },
+  {
+    id: 'honest', type: 'statement', act: 'VI', at: 144, title: 'Câu chốt · Học và thử',
+    goal: 'Tỉnh táo',
+    lines: [
+      { text: 'Ai cũng tự xây được.' },
+      { text: 'Nhưng không ai xây đúng ngay lần đầu.', soft: true },
+      { text: 'Cần <em>học</em> và <em>thử</em> nghiêm túc.' }
+    ],
+    notes: 'Nói thật: bản đầu sẽ lạc đề, thiếu dữ liệu hoặc ra kết quả chưa dùng được. Sửa được, nhưng phải có phương pháp và thời gian.\nKhông dọa, không hứa nhanh.'
+  },
+  {
+    id: 'coach', type: 'example', act: 'VI', at: 145, title: 'Minh chứng của người trình bày',
+    goal: 'Tin cậy',
+    headline: 'Những cỗ máy đã xây và đang chạy',
+    slots: [
+      { title: 'Sản phẩm đã phát hành', hint: 'Sản phẩm thật của người trình bày, có tên và đường dẫn', kind: 'page' },
+      { title: 'Cỗ máy đang chạy hằng ngày', hint: 'Một Agent người trình bày đang vận hành, có bằng chứng', kind: 'recording' }
+    ],
+    notes: 'Để sản phẩm tự nói. Không tự giới thiệu, không mời học, không gọi mình là thầy.\nChỉ đưa lên khi có minh chứng đã duyệt. Ô trống hiện "chờ ví dụ thật"; nếu thiếu thì bỏ qua cảnh này.'
+  },
+  {
+    id: 'promise', type: 'promise', act: 'VI', at: 147, title: 'Câu chốt · 2027',
+    goal: 'Cấp thiết',
+    lines: ['2027: năm xây Agent.', 'Đừng để 2028 bỏ lại bạn.'],
+    notes: 'Câu chốt cả buổi: 2027 là năm quan trọng nhất để xây Agent. Nói xong thì dừng, không mời gọi gì thêm.\nĐầu mối liên hệ chỉ hiện khi SHOW.contact trong scenes.js đã được điền.'
+  },
+  {
+    id: 'qa', type: 'statement', act: 'VI', at: 148, title: 'Hỏi đáp và kết',
+    goal: 'Quan hệ',
+    lines: [
+      { text: 'Hỏi đáp' }
+    ],
+    notes: 'Giữ 150 là mốc đóng. Trả lời đúng câu được hỏi, không chuyển sang mời học hay chào dịch vụ.'
+  }
+];
