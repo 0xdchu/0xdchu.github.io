@@ -388,43 +388,147 @@ window.SCENES = [
     notes: 'Đặt giờ quay lại ở cột phải. Workflow và kiểm tra tiếp tục ngoài sóng.\nNhắc trước khi quay lại.'
   },
 
-  /* ================= IV · THE COMPETITIVE GAP · 93–114 ================= */
+  /* ================= IV · ANATOMY OF AN AGENT · 93–114 ================= */
   {
     id: 'act4', type: 'act', act: 'IV', at: 93, title: 'Chapter IV',
-    vi: 'Khi chênh lệch năng lực thực thi tích lũy',
-    question: 'Nếu đối thủ làm được đều đặn thì sao?',
-    notes: 'Chuyển giọng: từ khả năng sang hệ quả.'
+    vi: 'Giải phẫu một agent, từ cơ bản tới vận hành thật',
+    question: 'Bên trong một agent có gì?',
+    notes: 'Chuyển giọng sang học thuật. Mỗi level mở khóa một tầng.'
   },
   {
-    id: 'w36', type: 'sim', act: 'IV', at: 93, title: 'W36 · Mô phỏng năng lực hai đội',
-    goal: 'Cấp thiết',
-    headline: 'Đội nào tồn việc nhiều hơn?',
-    teams: [
-      { name: 'Đội A', capacity: 6 },
-      { name: 'Đội B', capacity: 10 }
-    ],
-    arrivals: { from: 8, to: 12, min: 4, max: 16 },
-    rounds: 8,
-    notes: 'Bước 1: mời bỏ phiếu trên Zoom, chưa hiện kết quả.\nBước 2: hiện tồn việc. Bước 3: đổi việc đến từ 8 lên 12 (nút +/− hoặc phím ↑/↓).\nĐây là mô phỏng minh họa, giả định công khai. Dự phòng: tính trên bảng tĩnh.'
+    id: 'ch4-film', type: 'film', act: 'IV', at: 93, title: 'Video mở Chapter IV',
+    goal: 'Mở nắp',
+    kicker: 'Chapter IV',
+    headline: 'Mở nắp một agent.',
+    src: '../08_assets/video/ch4-intro.mp4',
+    notes: 'Bấm → để phát (2 phút 45 giây). Zoom: Share Screen, tick "Share sound". Bấm ← để dừng. Hết video thì bấm → sang level 1.'
   },
   {
-    id: 'w59', type: 'example', act: 'IV', at: 101, title: 'W59 · Chiến dịch nhiều chi nhánh',
-    goal: 'Quy mô',
-    headline: 'Một chiến dịch, nhiều điểm bán',
-    slots: [
-      { code: 'W59', title: 'Gói marketing cho nhiều chi nhánh', hint: 'Cùng chiến dịch, điều chỉnh theo từng địa phương', kind: 'image', media: { type: 'mock', id: 'w59' }, evidence: 'illustration' }
-    ],
-    notes: 'P05. Ghi nhãn đầu ra mẫu. Khi trễ, giảm số biến thể.'
+    id: 'ladder', type: 'ladder', act: 'IV', at: 96, title: 'Chín level',
+    goal: 'Thấy lộ trình',
+    headline: 'Chín level của một agent.',
+    levels: ['Bộ não đoán chữ', 'Gắn thêm tay chân', 'Vòng lặp', 'Giải phẫu một agent', 'Quản lý ngữ cảnh', 'Mẫu luồng việc', 'Một đội agent', 'Giao thức kết nối', 'Vận hành thật'],
+    notes: 'Từ cơ bản tới nâng cao. Mỗi level mở khóa một tầng.'
   },
   {
-    id: 'w51', type: 'example', act: 'IV', at: 107, title: 'W51 · Từ lead đến lịch hẹn',
-    goal: 'Liên hệ',
-    headline: 'Từ lead đến lịch hẹn',
-    slots: [
-      { code: 'W51', title: 'Bàn điều phối lead đến hẹn', hint: 'Theo một lead mẫu đến giờ hẹn', kind: 'page', media: { type: 'mock', id: 'w51' }, evidence: 'illustration' }
+    id: 'lv-llm', type: 'level', act: 'IV', at: 97, title: 'Level 1 · Bộ não đoán chữ',
+    goal: 'Mở khóa',
+    n: 1, total: 9, en: 'LLM', headline: 'Bộ não đoán chữ', line: 'Chữ vào, chữ ra. Không nhớ, không tự làm gì.',
+    items: [
+      { src: '../08_assets/web/anatomy/llm-jalammar-gpt3-overview.gif', cap: 'Mô hình ngôn ngữ: chữ vào, chữ ra', credit: 'Jay Alammar' },
+      { src: '../08_assets/web/anatomy/llm-jalammar-generate-tokens.gif', cap: 'Máy sinh từng token một, nối dần thành câu trả lời', credit: 'Jay Alammar' },
+      { src: '../08_assets/web/anatomy/llm-jalammar-context-window.gif', cap: 'Mỗi token mới được đưa lại vào cửa sổ ngữ cảnh', credit: 'Jay Alammar' },
+      { src: '../08_assets/web/anatomy/llm-bytebytego-how-chatgpt-works.jpeg', cap: 'ChatGPT hoạt động thế nào: huấn luyện và trả lời', credit: 'ByteByteGo' }
     ],
-    ask: 'Bước nào doanh nghiệp bạn hay mắc nhất?',
-    notes: 'P05. Dùng chuỗi ba màn hình nếu luồng thử lỗi.\nĐiều phối kiểm tra gói cơ sở ở phút 114.'
+    notes: 'Mỗi bấm một sơ đồ.'
+  },
+  {
+    id: 'lv-augmented', type: 'level', act: 'IV', at: 99, title: 'Level 2 · Gắn thêm tay chân',
+    goal: 'Mở khóa',
+    n: 2, total: 9, en: 'Augmented LLM', headline: 'Gắn thêm tay chân', line: 'Nối công cụ, tra cứu và bộ nhớ vào bộ não.',
+    items: [
+      { src: '../08_assets/web/anatomy/augmented-anthropic-augmented-llm.png', cap: 'LLM tăng cường: LLM nối với tìm kiếm, công cụ, bộ nhớ', credit: 'Anthropic' },
+      { src: '../08_assets/web/anatomy/augmented-hf-system-prompt-tools.png', cap: 'Lời dặn hệ thống có kèm danh sách công cụ cho LLM', credit: 'Hugging Face Agents Course' },
+      { src: '../08_assets/web/anatomy/augmented-microsoft-what-are-agents.png', cap: 'Agent là gì: LLM, công cụ, bộ nhớ, môi trường', credit: 'Microsoft' }
+    ],
+    notes: 'Mỗi bấm một sơ đồ.'
+  },
+  {
+    id: 'lv-loop', type: 'level', act: 'IV', at: 101, title: 'Level 3 · Vòng lặp',
+    goal: 'Mở khóa',
+    n: 3, total: 9, en: 'Agent loop', headline: 'Vòng lặp', line: 'Nghĩ, làm, quan sát. Lặp tới khi xong việc.',
+    items: [
+      { src: '../08_assets/web/anatomy/loop-hf-thought-action-observation.gif', cap: 'Chu trình Thought-Action-Observation', credit: 'Hugging Face Agents Course' },
+      { src: '../08_assets/web/anatomy/loop-hf-react.png', cap: 'ReAct: xen kẽ suy luận và hành động', credit: 'Hugging Face Agents Course' },
+      { src: '../08_assets/web/anatomy/loop-anthropic-autonomous-agent.png', cap: 'Agent tự chủ: người giao việc, LLM lặp hành động với môi trường', credit: 'Anthropic' },
+      { src: '../08_assets/web/anatomy/loop-anthropic-coding-agent-flow.png', cap: 'Luồng việc của một agent lập trình', credit: 'Anthropic' }
+    ],
+    notes: 'Mỗi bấm một sơ đồ.'
+  },
+  {
+    id: 'lv-anatomy', type: 'level', act: 'IV', at: 103, title: 'Level 4 · Giải phẫu một agent',
+    goal: 'Mở khóa',
+    n: 4, total: 9, en: 'Anatomy', headline: 'Giải phẫu một agent', line: 'Lập kế hoạch, bộ nhớ, công cụ, hành động.',
+    items: [
+      { src: '../08_assets/web/anatomy/anatomy-lilianweng-overview.png', cap: 'Giải phẫu agent: lập kế hoạch, bộ nhớ, công cụ, hành động', credit: 'Lilian Weng' },
+      { src: '../08_assets/web/anatomy/anatomy-lilianweng-memory-types.png', cap: 'Các loại bộ nhớ: ngắn hạn, dài hạn, giác quan', credit: 'Lilian Weng' },
+      { src: '../08_assets/web/anatomy/anatomy-lilianweng-reflexion.png', cap: 'Reflexion: agent tự rút kinh nghiệm sau mỗi lần thử', credit: 'Lilian Weng' },
+      { src: '../08_assets/web/anatomy/anatomy-survey-agent-framework.png', cap: 'Khung kiến trúc agent: hồ sơ, bộ nhớ, lập kế hoạch, hành động', credit: 'Wang et al., "A Survey on LLM-based Autonomous Agents"' }
+    ],
+    notes: 'Mỗi bấm một sơ đồ.'
+  },
+  {
+    id: 'lv-context', type: 'level', act: 'IV', at: 105, title: 'Level 5 · Quản lý ngữ cảnh',
+    goal: 'Mở khóa',
+    n: 5, total: 9, en: 'Context engineering', headline: 'Quản lý ngữ cảnh', line: 'Đưa đúng thứ vào cửa sổ nhớ, đúng lúc, vừa đủ.',
+    items: [
+      { src: '../08_assets/web/anatomy/context-anthropic-prompt-vs-context.png', cap: 'Kỹ thuật prompt so với kỹ thuật ngữ cảnh', credit: 'Anthropic' },
+      { src: '../08_assets/web/anatomy/context-langchain-write-select-compress-isolate.png', cap: 'Bốn cách quản ngữ cảnh: ghi, chọn, nén, tách', credit: 'LangChain (Lance Martin)' },
+      { src: '../08_assets/web/anatomy/context-anthropic-system-prompt-calibration.png', cap: 'Viết lời dặn hệ thống vừa đủ: không quá cứng, không quá mơ hồ', credit: 'Anthropic' },
+      { src: '../08_assets/web/anatomy/context-microsoft-agentic-rag-loop.png', cap: 'Agentic RAG: tìm, đánh giá, tìm lại cho tới khi đủ', credit: 'Microsoft' }
+    ],
+    notes: 'Mỗi bấm một sơ đồ.'
+  },
+  {
+    id: 'lv-patterns', type: 'level', act: 'IV', at: 107, title: 'Level 6 · Mẫu luồng việc',
+    goal: 'Mở khóa',
+    n: 6, total: 9, en: 'Workflow patterns', headline: 'Mẫu luồng việc', line: 'Chuỗi, định tuyến, song song, điều phối, chấm và sửa.',
+    items: [
+      { src: '../08_assets/web/anatomy/patterns-anthropic-prompt-chaining.png', cap: 'Chuỗi prompt: bước này nối bước kia, có cổng kiểm', credit: 'Anthropic' },
+      { src: '../08_assets/web/anatomy/patterns-anthropic-routing.png', cap: 'Định tuyến: phân loại rồi chuyển đúng nơi xử lý', credit: 'Anthropic' },
+      { src: '../08_assets/web/anatomy/patterns-anthropic-parallelization.png', cap: 'Song song: chia việc chạy cùng lúc rồi gộp', credit: 'Anthropic' },
+      { src: '../08_assets/web/anatomy/patterns-anthropic-orchestrator-workers.png', cap: 'Điều phối - thợ: một LLM chia việc cho nhiều LLM', credit: 'Anthropic' },
+      { src: '../08_assets/web/anatomy/patterns-anthropic-evaluator-optimizer.png', cap: 'Chấm - sửa: một LLM làm, một LLM chấm, lặp lại', credit: 'Anthropic' }
+    ],
+    notes: 'Mỗi bấm một sơ đồ.'
+  },
+  {
+    id: 'lv-multi', type: 'level', act: 'IV', at: 109, title: 'Level 7 · Một đội agent',
+    goal: 'Mở khóa',
+    n: 7, total: 9, en: 'Multi-agent', headline: 'Một đội agent', line: 'Một agent điều phối, nhiều agent chuyên môn.',
+    items: [
+      { src: '../08_assets/web/anatomy/multi-anthropic-research-architecture.png', cap: 'Hệ nghiên cứu nhiều agent: agent chính và các agent con', credit: 'Anthropic' },
+      { src: '../08_assets/web/anatomy/multi-langgraph-supervisor.png', cap: 'Kiến trúc giám sát: một agent sếp điều các agent chuyên môn', credit: 'LangChain' },
+      { src: '../08_assets/web/anatomy/multi-langgraph-swarm.png', cap: 'Kiến trúc bầy: các agent tự chuyển việc cho nhau', credit: 'LangChain' },
+      { src: '../08_assets/web/anatomy/multi-anthropic-research-process.png', cap: 'Quy trình chi tiết: lập kế hoạch, giao việc, tổng hợp, trích dẫn', credit: 'Anthropic' }
+    ],
+    notes: 'Mỗi bấm một sơ đồ.'
+  },
+  {
+    id: 'lv-protocols', type: 'level', act: 'IV', at: 111, title: 'Level 8 · Giao thức kết nối',
+    goal: 'Mở khóa',
+    n: 8, total: 9, en: 'Protocols', headline: 'Giao thức kết nối', line: 'MCP nối agent với công cụ. A2A nối agent với agent.',
+    items: [
+      { src: '../08_assets/web/anatomy/protocols-mcp-connects.gif', cap: 'MCP nối mọi thứ lại với nhau', credit: 'Model Context Protocol' },
+      { src: '../08_assets/web/anatomy/protocols-mcp-simple-diagram.png', cap: 'MCP: ứng dụng AI nối với nhiều nguồn dữ liệu và công cụ', credit: 'Model Context Protocol (Anthropic)' },
+      { src: '../08_assets/web/anatomy/protocols-a2a-and-mcp.png', cap: 'A2A giữa các agent, MCP giữa agent và công cụ', credit: 'A2A Project (Google)' },
+      { src: '../08_assets/web/anatomy/protocols-a2a-agentic-stack.png', cap: 'Tầng lớp của hệ agent: mô hình, framework, MCP, A2A', credit: 'A2A Project (Google)' }
+    ],
+    notes: 'Mỗi bấm một sơ đồ.'
+  },
+  {
+    id: 'lv-production', type: 'level', act: 'IV', at: 113, title: 'Level 9 · Vận hành thật',
+    goal: 'Mở khóa',
+    n: 9, total: 9, en: 'Production', headline: 'Vận hành thật', line: 'Theo dõi, chấm điểm, rào chắn, người duyệt.',
+    items: [
+      { src: '../08_assets/web/anatomy/production-smolagents-tracing.gif', cap: 'Xem vết từng bước agent chạy', credit: 'Hugging Face smolagents' },
+      { src: '../08_assets/web/anatomy/production-hf-observability-evaluation.png', cap: 'Quan sát và chấm điểm agent khi chạy thật', credit: 'Hugging Face Agents Course' },
+      { src: '../08_assets/web/anatomy/production-microsoft-human-in-the-loop.png', cap: 'Người duyệt trong vòng lặp trước khi agent hành động', credit: 'Microsoft' },
+      { src: '../08_assets/web/anatomy/production-microsoft-threats.png', cap: 'Các mối đe doạ an toàn với agent', credit: 'Microsoft' },
+      { src: '../08_assets/web/anatomy/production-smolagents-sandbox.png', cap: 'Chạy code của agent trong hộp cát an toàn', credit: 'Hugging Face smolagents' }
+    ],
+    notes: 'Mỗi bấm một sơ đồ.'
+  },
+  {
+    id: 'hard-part', type: 'statement', act: 'IV', at: 113, title: 'Câu chốt Chapter IV',
+    goal: 'Thấm',
+    lines: [
+      { text: 'Agent chạy được: <em>không khó</em>.', soft: true },
+      { text: 'Cả đội agent ổn định' },
+      { text: 'sau <em>hàng trăm session</em>:' },
+      { text: 'đó mới là bài toán.' }
+    ],
+    notes: 'Nói chậm. Đây là lý do cần người dẫn đường ở Chapter VI.'
   },
 
   /* ================= V · THE NEW ROLE · 114–130 ================= */

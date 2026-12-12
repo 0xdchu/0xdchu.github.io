@@ -521,3 +521,76 @@ body.presenter #presenter { display: grid; grid-template-columns: 1.15fr 1fr; ga
 .sys-ic { grid-row: 1 / 3; }
 .sys-p b { font-size: 19px; overflow: hidden; text-overflow: ellipsis; }
 .sys-p small { font-size: 15px; margin: 0 !important; }
+
+/* Bảng màu thương hiệu: tím + xanh + trắng (free.donniechu.com: #a48be0, #3b6df0) */
+:root { --blue: #1f5bff; --blue-soft: #4f86ff; --grad: linear-gradient(100deg, #a48be0 0%, #4f86ff 55%, #1f5bff 100%); }
+.wordmark span, .kw, .statement em, .line em, h1 em, h2 em { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Agent mang màu xanh, người giữ màu trung tính */
+.org-a { border-color: rgba(31,91,255,.6); background: rgba(31,91,255,.10); }
+.org-a i { color: var(--blue-soft); }
+.org-ic.ag { background: rgba(31,91,255,.18); color: var(--blue-soft); }
+.org-ha .org-ic { background: #fff; }
+.org-host:has(.org-ha:not(.later)) { border-color: var(--blue); background: rgba(31,91,255,.12); }
+.org-ca { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tm2-ic { background: rgba(31,91,255,.14); }
+.tm2-ic svg { color: var(--blue-soft); }
+.cmp td.a { color: var(--blue-soft); }
+.sys-root { border-color: var(--blue); background: rgba(31,91,255,.10); }
+
+/* Video dọc mở chương */
+.film { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 120px; }
+.film-side { width: 620px; }
+.film-kicker { font-size: 24px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-soft); font-weight: 600; margin-bottom: 18px; }
+.film-side h2 { font-size: 96px; line-height: 1; letter-spacing: -.03em; margin: 0; }
+.film-frame { height: 900px; aspect-ratio: 9 / 16; border-radius: 36px; overflow: hidden; border: 1px solid var(--line); background: #000; box-shadow: 0 30px 120px rgba(31,91,255,.18); }
+.film-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.film-go { display: none; }
+.film { bottom: 120px; top: 40px; } .film-frame { height: 860px; }
+
+/* Chapter IV: thang chín level */
+.lad { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px 28px; }
+.lad li { display: flex; align-items: center; gap: 20px; font-size: 34px; font-weight: 600; padding: 26px 28px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.03); }
+.lad li span { flex: none; width: 54px; height: 54px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; color: #fff; background: var(--grad); }
+/* Một level */
+.lv { position: absolute; inset: 0 0 130px; display: flex; align-items: center; gap: 70px; }
+.lv-side { width: 520px; flex: none; }
+.lv-kicker { font-size: 22px; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-soft); font-weight: 600; }
+.lv-dots { display: flex; gap: 8px; margin: 22px 0 30px; }
+.lv-dots i { width: 38px; height: 6px; border-radius: 3px; background: var(--line); }
+.lv-dots i.done { background: var(--signal); }
+.lv-dots i.now { background: var(--blue); box-shadow: 0 0 14px var(--blue); }
+.lv-side h2 { font-size: 78px; line-height: 1.02; letter-spacing: -.03em; margin: 0 0 24px; }
+.lv-side p { font-size: 32px; line-height: 1.35; color: var(--mute); margin: 0; }
+.lv-stage { flex: 1; position: relative; height: 780px; }
+.lv-fig { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; gap: 18px; transition: opacity .5s ease; }
+.lv-fig.off { opacity: 0; pointer-events: none; }
+.lv-img { flex: 1; min-height: 0; background: #fff; border-radius: 24px; display: flex; align-items: center; justify-content: center; padding: 28px; overflow: hidden; }
+.lv-img img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.lv-fig figcaption { display: flex; justify-content: space-between; gap: 30px; font-size: 24px; }
+.lv-fig figcaption b { font-weight: 600; }
+.lv-fig figcaption span { color: var(--faint); white-space: nowrap; }
+.lv { left: 128px; right: 128px; top: 60px; } .lv-side { width: 470px; } .lv-side h2 { font-size: 72px; }
+
+/* Bìa mở đầu */
+#scene.title .rail, .title .cover ~ * {}
+.cover { position: absolute; inset: 90px 128px 150px; display: flex; flex-direction: column; justify-content: space-between; }
+.cv-top { display: flex; align-items: center; gap: 22px; font-size: 24px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+.cv-mark { padding: 10px 18px; border: 1px solid var(--blue); border-radius: 12px; color: #fff; background: rgba(31,91,255,.14); }
+.cv-tag { color: var(--faint); font-weight: 600; }
+.cv-main h1 { font-size: 150px; line-height: .95; letter-spacing: -.045em; font-weight: 800; margin: 0; max-width: 1500px; }
+.cv-main h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cv-main p { font-size: 46px; color: var(--mute); margin: 34px 0 0; font-weight: 500; }
+.cv-foot { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid var(--line); padding-top: 28px; }
+.cv-own { display: flex; flex-direction: column; gap: 6px; font-size: 24px; }
+.cv-own span { color: var(--blue-soft); }
+.cv-thanks { text-align: right; }
+.cv-thanks em { font-style: normal; display: block; font-size: 18px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin-bottom: 10px; }
+.cv-thanks div { display: flex; align-items: center; gap: 22px; font-size: 28px; font-weight: 700; }
+.cv-thanks i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
+.cv-own b { font-feature-settings: "calt" 0, "liga" 0; font-variant-ligatures: none; }
+.cv-main h1 { font-size: 116px; white-space: nowrap; max-width: none; }
+/* Không dùng chữ gradient: màu đặc */
+.wordmark span, .kw, .statement em, .line em, h1 em, h2 em, .org-ca, .cv-main h1 span { background: none; -webkit-background-clip: border-box; background-clip: border-box; }
+.wordmark span, .kw, .statement em, .line em, h1 em, h2 em { color: var(--signal); }
+.cv-main h1 span, .org-ca { color: var(--blue-soft); }
+.lad li span { background: var(--blue); }

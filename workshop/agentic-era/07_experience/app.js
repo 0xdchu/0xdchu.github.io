@@ -264,6 +264,36 @@
       '<div class="sys-cap" data-step="' + (n + 1) + '">' + sc.caption + '</div>';
   };
 
+  // Video mở chương: dọc 9:16 ở giữa, bước 1 thì phát. Chỉ cửa sổ khán giả có tiếng.
+  R.film = function (sc) {
+    return '<div class="film"><div class="film-side"><div class="film-kicker">' + esc(sc.kicker || '') + '</div><h2>' + esc(sc.headline) + '</h2></div>' +
+      '<div class="film-frame"><video src="' + esc(sc.src) + '" playsinline preload="auto"' + (VIEW === 'stage' ? '' : ' muted') + '></video></div>' +
+      '<i data-step="1" class="film-go"></i></div>';
+  };
+  function syncFilm() {
+    var v = $('#scene.film video');
+    if (!v) return;
+    if (state.step >= 1) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
+  }
+
+  // Chín level: thang mở khóa dần.
+  R.ladder = function (sc) {
+    return '<h2 class="g-title">' + esc(sc.headline) + '</h2><ol class="lad">' + sc.levels.map(function (l, i) {
+      return '<li data-step="' + i + '"><span>' + (i + 1) + '</span>' + esc(l) + '</li>';
+    }).join('') + '</ol>';
+  };
+  // Một level: cột trái là level và ý chính, cột phải là sơ đồ, mỗi bước một sơ đồ.
+  R.level = function (sc) {
+    var dots = '';
+    for (var i = 1; i <= sc.total; i++) dots += '<i class="' + (i < sc.n ? 'done' : i === sc.n ? 'now' : '') + '"></i>';
+    return '<div class="lv"><div class="lv-side"><div class="lv-kicker">Level ' + sc.n + ' / ' + sc.total + ' · ' + esc(sc.en) + '</div>' +
+      '<div class="lv-dots">' + dots + '</div><h2>' + esc(sc.headline) + '</h2><p>' + esc(sc.line) + '</p></div>' +
+      '<div class="lv-stage">' + sc.items.map(function (it, k) {
+        return '<figure class="lv-fig" data-only="' + k + '"><div class="lv-img"><img src="' + esc(it.src) + '" alt="' + esc(it.cap) + '"></div>' +
+          '<figcaption><b>' + esc(it.cap) + '</b><span>' + esc(it.credit) + '</span></figcaption></figure>';
+      }).join('') + '</div></div>';
+  };
+
   R.flow = function (sc) {
     function node(n) {
       return '<div class="fl-node"><div class="fl-agent">' + esc(n.agent) + '</div><div class="fl-tool"><span class="fl-logo">' + ((window.LOGOS || {})[n.logo] || '') + '</span>' + esc(n.tool) + '</div><div class="fl-out">' + esc(n.out) + '</div></div>';
@@ -302,7 +332,12 @@
   };
 
   R.title = function () {
-    return '<div class="wordmark big">THE AGENTIC <span>ERA</span></div>';
+    return '<div class="cover">' +
+      '<div class="cv-top"><span class="cv-mark">BYFAT</span></div>' +
+      '<div class="cv-main"><h1>Build Your First <span>Agents Team</span></h1><p>Xây dựng đội agent đi cày thay bạn.</p></div>' +
+      '<div class="cv-foot"><div class="cv-own"><b>© 0xdchu 2026</b><span>donniechu.com</span></div>' +
+      '<div class="cv-thanks"><em>Special thanks to</em><div><span>Hi.Events</span><i></i><span>Badger Inc.</span><i></i><span>AIPub.social</span></div></div></div>' +
+      '</div>';
   };
 
   var ICON = {
@@ -568,6 +603,7 @@
     $$('#scene [data-step]').forEach(function (n) { n.classList.toggle('later', +n.dataset.step > state.step); });
     $$('#scene [data-span]').forEach(function (n) { var r = n.dataset.span.split('-'); n.classList.toggle('off', state.step < +r[0] || state.step > +r[1]); });
     $$('#scene [data-only]').forEach(function (n) { var k = +n.dataset.only, last = $$('#scene [data-only]').length - 1; n.classList.toggle('off', k !== Math.min(state.step, last)); });
+    syncFilm();
   }
 
   function renderRail(sc) {
