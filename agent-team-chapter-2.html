@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xây dựng đội ngũ Agent đầu tiên của bạn: Chapter II: The Possibility</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Color palette from free.donniechu.com */
+      --bg-page: #f6f4fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #efeaf8;
+      --bg-dark: #0b0b10;
+      --bg-dark-card: #15151d;
+      --text-primary: #141414;
+      --text-secondary: #5f5a6e;
+      --text-muted: #8a8499;
+      --accent-purple: #6a4aa8;
+      --accent-purple-mid: #7b5eb6;
+      --accent-purple-light: #a48be0;
+      --accent-blue: #3b6df0;
+      --accent-navy: #14306f;
+      --border-light: #e1dbee;
+      --tint-blue: #dde7ff;
+      --danger: #d92d20;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding: 32px 16px 64px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .article-header {
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      margin-bottom: 8px;
+    }
+
+    .article-title {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--bg-dark);
+      margin-bottom: 14px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .meta-pill:hover {
+      border-color: var(--accent-purple);
+      color: var(--accent-purple);
+    }
+
+    /* Main Content Card */
+    .content-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 36px 36px 40px;
+      box-shadow: 0 4px 24px rgba(106, 74, 168, 0.05);
+    }
+
+    @media (max-width: 640px) {
+      .content-card {
+        padding: 24px 20px 28px;
+      }
+    }
+
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--bg-dark);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--bg-dark);
+      margin: 20px 0 10px;
+    }
+
+    p {
+      font-size: 15.5px;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--bg-dark);
+    }
+
+    ul, ol {
+      margin: 10px 0 18px 20px;
+    }
+
+    li {
+      font-size: 15.5px;
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    li::marker {
+      color: var(--accent-purple);
+    }
+
+    /* Blockquote */
+    blockquote {
+      background: var(--bg-page);
+      border-left: 4px solid var(--accent-purple);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    /* Diagram Containers */
+    .diagram-box {
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 24px 20px;
+      margin: 22px 0 10px;
+      background: #fcfbfe;
+    }
+
+    .diagram-caption {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    /* Tiered Shift */
+    .tier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tier-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .tier-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .tier-badge.dark {
+      background: var(--bg-dark);
+      color: #ffffff;
+    }
+
+    .tier-badge.purple {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .tier-badge.light {
+      background: var(--bg-subtle);
+      color: var(--accent-purple);
+      border: 1px solid var(--border-light);
+    }
+
+    .tier-card {
+      padding: 16px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+    }
+
+    .tier-card.dark {
+      background: var(--bg-dark-card);
+      color: #ffffff;
+      border-color: var(--bg-dark-card);
+    }
+
+    .tier-card.purple-tint {
+      background: var(--bg-page);
+      border-color: var(--accent-purple-light);
+    }
+
+    .tier-card.white {
+      background: #ffffff;
+    }
+
+    .tier-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tier-card.dark .tier-card-title {
+      color: #ffffff;
+    }
+
+    .tier-card-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .tier-card.dark .tier-card-desc {
+      color: #b6b2c4;
+    }
+
+    /* 2-Column Comparison */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 640px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+      .compare-arrow {
+        transform: rotate(90deg);
+        justify-self: center;
+      }
+    }
+
+    .compare-col {
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .compare-col.highlight {
+      border: 2px solid var(--accent-purple);
+    }
+
+    .compare-head {
+      padding: 14px 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .compare-head.muted {
+      background: var(--bg-page);
+      color: var(--bg-dark);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .compare-head.accent {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .compare-head.dark {
+      background: var(--bg-dark);
+      color: #ffffff;
+    }
+
+    .compare-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .compare-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      padding: 8px 10px;
+      background: var(--bg-page);
+      border-radius: 8px;
+    }
+
+    .compare-item .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+      background: var(--accent-purple);
+    }
+
+    .compare-item.muted .dot {
+      background: var(--text-muted);
+    }
+
+    .compare-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-purple);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    /* 3-Step Horizontal Flow */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 640px) {
+      .flow-grid {
+        grid-template-columns: 1fr;
+      }
+      .flow-arrow {
+        transform: rotate(90deg);
+        justify-self: center;
+      }
+    }
+
+    .flow-step {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .flow-step.active {
+      border: 2px solid var(--accent-purple);
+      background: var(--bg-page);
+    }
+
+    .flow-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+    }
+
+    .flow-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--bg-dark);
+      line-height: 1.35;
+    }
+
+    .flow-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-purple);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    /* Tool Chips Grid */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0 8px;
+    }
+
+    @media (max-width: 600px) {
+      .tool-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tool-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .tool-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--bg-dark);
+      margin-bottom: 4px;
+    }
+
+    .tool-role {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Action Box */
+    .action-box {
+      background: linear-gradient(135deg, var(--bg-dark) 0%, #1d1d27 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+
+    .action-box h3 {
+      color: #ffffff;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .action-box p {
+      color: #b6b2c4;
+      margin-bottom: 12px;
+      font-size: 14.5px;
+    }
+
+    .action-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .action-box strong {
+      color: #ffffff;
+    }
+
+    .highlight-text {
+      color: var(--accent-purple-light);
+      font-weight: 600;
+    }
+
+    /* Research Callout */
+    .research-box {
+      background: #faf8fd;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+
+    .research-label {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .research-box p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .research-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .footer a {
+      color: var(--accent-purple);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="article-header">
+      <div class="eyebrow">Chapter II · The Possibility · Build Your First Agent Team</div>
+      <h1 class="article-title">Xây dựng đội ngũ Agent đầu tiên của bạn: Những gì AI Agent đã làm được mỗi ngày</h1>
+      <div class="meta-bar">
+        <span class="meta-pill">Nguồn: TheDonnieShow</span>
+        <span class="meta-pill">Thời lượng: 20:29</span>
+        <a class="meta-pill" href="https://youtu.be/g_STmXgBG9g" target="_blank" rel="noopener">Xem video gốc ↗</a>
+        <a class="meta-pill" href="./agent-team-chapter-1.html">← Chapter I: The Shift</a>
+      </div>
+    </header>
+
+    <main class="content-card">
+      <!-- Section 1 -->
+      <section class="section">
+        <h2>1. Sáng tạo hình ảnh, video &amp; nội thất: Một thông điệp, mọi định dạng</h2>
+        <p>
+          Nếu ở Chapter I chúng ta nhìn thấy sự dịch chuyển vĩ mô sang mô hình AI-First, thì Chapter II trả lời câu hỏi thực tế nhất: <strong>AI Agent hiện nay đã thực sự làm được những gì trong công việc hằng ngày</strong> khiến các công ty phần mềm và dịch vụ truyền thống phải lo ngại?
+        </p>
+        <p>
+          Mảng chịu tác động rõ rệt và sớm nhất là <strong>sản xuất hình ảnh, thiết kế, video và nội thất</strong>:
+        </p>
+        <ul>
+          <li><strong>Chụp ảnh sản phẩm &amp; lookbook không cần studio:</strong> Không còn phải thuê đèn đóm, bối cảnh hay người mẫu (vốn chạy show căng lắm cũng chỉ được 3–4 bộ ảnh/ngày). Thậm chí bạn không cần chụp ảnh gốc: chỉ cần giao cho Agent tự lên mạng tìm đúng mã SKU, rồi dựng cả trăm ảnh đặt sản phẩm ở mọi bối cảnh (rừng rậm, thác nước, bể bơi, đến cả sao Hỏa), làm ảnh thẻ đổi trang phục, hay dịch và bản địa hóa bao bì sang mọi ngôn ngữ.</li>
+          <li><strong>Một thông điệp, mọi định dạng:</strong> Từ một ý tưởng duy nhất, các công cụ như <strong>Nano Banana Pro</strong> (infographic, ảnh sản phẩm), <strong>GPT Image</strong>, <strong>Recraft</strong> (poster ngoài trời), <strong>Ideogram</strong> (thiết kế in áo), <strong>HeyGen</strong> (video thuyết trình bằng avatar) và <strong>Google Veo 3.1</strong> (video từ ảnh tham chiếu) tạo trọn bộ tài sản truyền thông hợp logic về bố cục, phối cảnh và ánh sáng.</li>
+          <li><strong>Video &amp; phim trường 3D tái sử dụng trọn đời:</strong> Video AI đã vượt xa thời kỳ "AI slop" bị lộ độ nhựa, tái tạo chân thực đến từng chi tiết da, lỗ chân lông, tàn nhang hay lông mi. Các ekip làm phim chuyên nghiệp thậm chí không chỉ gõ prompt text-to-video rời rạc mà dựng sẵn cả <strong>phim trường 3D rộng hơn Hoành Điếm</strong> cùng kho <em>footage</em> 3D dùng trọn đời, chỉ cần thay khuôn mặt và phục trang cho vai quần chúng hoặc bối cảnh mới.</li>
+          <li><strong>Nội thất &amp; bất động sản ("Chưa xây đã thấy"):</strong> Với <strong>Interior AI</strong>, chỉ cần chụp một góc phòng gốc để thử hàng loạt phong cách nội thất tức thì, hoặc xóa sạch đồ đạc trong phòng thành phòng trống để đăng tin rao bán nhà mà không cần thuê dựng 3D lặp lại nhiều lần.</li>
+        </ul>
+
+        <blockquote>
+          "AI chỉ cướp việc của những người không có gu (taste) và không chịu thích nghi. Người đã có gu thẩm mỹ và chuyên môn đủ sâu, khi có Agent hỗ trợ, sẽ như hổ thêm cánh phản lực."
+        </blockquote>
+
+        <div class="diagram-box">
+          <div class="compare-grid">
+            <div class="compare-col">
+              <div class="compare-head muted">Không thích nghi / Thiếu gu</div>
+              <div class="compare-body">
+                <div class="compare-item muted"><span class="dot"></span><span>Chụp lookbook, ảnh sản phẩm thuần thủ công: chậm và tốn chi phí</span></div>
+                <div class="compare-item muted"><span class="dot"></span><span>Chỉ nhận được 1–2 job hoặc ~10 khách/ngày</span></div>
+                <div class="compare-item muted"><span class="dot"></span><span>Nhanh chóng bị khách hàng thay thế bằng Agent</span></div>
+              </div>
+            </div>
+            <div class="compare-arrow">→</div>
+            <div class="compare-col highlight">
+              <div class="compare-head accent">Có gu thẩm mỹ + Dùng Agent</div>
+              <div class="compare-body">
+                <div class="compare-item"><span class="dot"></span><span>Giữ vai trò đạo diễn thẩm mỹ, kiểm soát đầu ra đồng đều 100/100 ảnh</span></div>
+                <div class="compare-item"><span class="dot"></span><span>Studio nâng năng suất từ 10 lên 50–100 khách/ngày</span></div>
+                <div class="compare-item"><span class="dot"></span><span>Freelancer có thể xử lý 70–80 đầu việc/ngày</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="diagram-caption">Sự phân cực mạnh trong ngành sáng tạo: người giỏi mạnh lên rất nhanh, người yếu tụt lại nhanh hơn</p>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="section">
+        <h2>2. Website &amp; Phần mềm may đo: Tiêu chuẩn tối thiểu của năm 2027</h2>
+        <p>
+          Không chỉ dừng ở ảnh và video, Agent đã đưa việc dựng <strong>website và phần mềm nội bộ</strong> xuống còn một câu lệnh, thay thế đội thiết kế và gia công rời rạc:
+        </p>
+        <ul>
+          <li><strong>Một câu lệnh, một website:</strong> Với <strong>Lovable</strong> (nền tảng đã vươn tới định giá tỷ USD) hoặc <strong>v0</strong> (Vercel), bất kỳ chủ doanh nghiệp nào cũng có thể tự dựng và triển khai website thương hiệu, shop thời trang, cửa hàng nội thất, trang đặt lịch tiệm tóc, đặt chỗ khu nghỉ hay đặt bánh online.</li>
+          <li><strong>Phần mềm riêng cho đúng cách bạn làm:</strong> Từ những bài toán từng rất nặng như <strong>CRM</strong>, quản lý tài chính, dự báo số liệu, phân bổ ngân sách marketing, báo giá nhà thầu xây dựng, đến tuyển dụng, lịch nội dung, quản lý dự án, theo dõi kênh ra doanh số và danh mục đầu tư. Ngay trong buổi chia sẻ, 0xdchu đã giao Agent tự đọc danh sách ngành nghề học viên đăng ký để sinh demo khớp từng lĩnh vực.</li>
+          <li><strong>Họp hành rảnh tay (hands-free):</strong> Không còn cần một người ngồi làm thư ký ghi biên bản cuộc họp; chuỗi Agent tự động xử lý trọn vòng từ lúc họp đến khi ra đầu việc giao cho từng thành viên.</li>
+        </ul>
+
+        <div class="diagram-box">
+          <div class="flow-grid">
+            <div class="flow-step">
+              <div class="flow-num">Agent 01</div>
+              <div class="flow-title">Ghi âm &amp; Gỡ băng</div>
+              <p class="flow-desc">Record toàn bộ âm thanh cuộc họp và chuyển đổi chính xác sang dạng văn bản.</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+              <div class="flow-num">Agent 02</div>
+              <div class="flow-title">Take note có cấu trúc</div>
+              <p class="flow-desc">Ghi nhận đầy đủ nội dung trao đổi, quyết định và các điểm cần lưu ý.</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step active">
+              <div class="flow-num">Agent 03</div>
+              <div class="flow-title">Tóm tắt &amp; Giao task</div>
+              <p class="flow-desc">Đúc kết các ý chính và tự động chuyển thành danh sách task giao cho từng người.</p>
+            </div>
+          </div>
+          <p class="diagram-caption">Quy trình họp hành hands-free bằng đội ngũ 3 Agent phối hợp nối tiếp</p>
+        </div>
+
+        <div class="research-box">
+          <div class="research-label">Key Takeaway · Tiêu chuẩn tối thiểu, không phải mục tiêu xa vời</div>
+          <p>Toàn bộ năng lực dựng ảnh, video, slide thuyết trình, website và ứng dụng nội bộ bằng Agent <strong>không phải thứ cao siêu để đặt làm mục tiêu</strong>. Đó là <strong>điểm khởi đầu và tiêu chuẩn tối thiểu</strong> mà người đi làm cần tự vận hành được trong năm 2027.</p>
+          <p>Nếu đến lúc này vẫn chỉ mở ChatGPT hỏi từng câu rời rạc để xin làm từng việc nhỏ, bạn đang lãng phí rất nhiều thời gian so với tốc độ thị trường.</p>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="section">
+        <h2>3. Từ "làm ra" sang "làm việc": Agent vận hành trực tiếp trên máy tính</h2>
+        <p>
+          Ranh giới quan trọng nhất để phân biệt một công cụ AI đồ chơi với một nhân sự AI thực thụ nằm ở khả năng <strong>lặp lại ổn định</strong>: tạo ra được kết quả một lần chỉ là "làm ra", còn làm thường xuyên, nhiều lần và giữ đúng chuẩn chất lượng mới là <strong>"làm việc"</strong>.
+        </p>
+
+        <div class="tool-grid">
+          <div class="tool-card">
+            <div class="tool-name">Intercom Fin &amp; Zendesk (CSKH)</div>
+            <p class="tool-role">Xử lý trọn khiếu nại, tự chuyển vé, tự gửi email và tự viết quy trình đổi trả. <strong>55% hội thoại</strong> được AI tự giải quyết. Ngay cả các tổ chức tài chính phức tạp như <strong>Coinbase</strong> cũng đã agentic hóa bộ phận CSKH.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-name">HubSpot Breeze, Agentforce &amp; Clay (Sales)</div>
+            <p class="tool-role">Tự sàng lọc khách tiềm năng trước khi giao sale, phát hiện và cứu các hợp đồng sắp mất, hoặc mô tả chân dung khách hàng lý tưởng để tự xuất danh sách.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-name">Zapier Agents (Điều phối nội bộ)</div>
+            <p class="tool-role">Tự động gom dữ liệu, chuẩn bị tài liệu trước cuộc họp và gửi thẳng vào kênh Slack của đội nhóm đúng lịch.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-name">Claude for Chrome &amp; Computer Use</div>
+            <p class="tool-role">Agent bước ra khỏi khung chat máy để <strong>trực tiếp thao tác trên trình duyệt và màn hình desktop</strong> giống hệt một nhân viên ngồi làm việc.</p>
+          </div>
+        </div>
+
+        <div class="diagram-box">
+          <div class="compare-grid">
+            <div class="compare-col">
+              <div class="compare-head dark">AI chỉ "làm ra" (One-off)</div>
+              <div class="compare-body">
+                <div class="compare-item muted"><span class="dot"></span><span>Tạo được 1 bức ảnh, 1 đoạn text hay 1 demo thử nghiệm</span></div>
+                <div class="compare-item muted"><span class="dot"></span><span>Sống gọn trong khung chat, người phải copy/paste qua lại</span></div>
+                <div class="compare-item muted"><span class="dot"></span><span>Chất lượng trồi sụt, khó giữ đều khi chạy số lượng lớn</span></div>
+              </div>
+            </div>
+            <div class="compare-arrow">→</div>
+            <div class="compare-col highlight">
+              <div class="compare-head accent">Agent thực sự "làm việc"</div>
+              <div class="compare-body">
+                <div class="compare-item"><span class="dot"></span><span>Chạy lặp lại hằng ngày với đầu ra đúng chuẩn kỳ vọng</span></div>
+                <div class="compare-item"><span class="dot"></span><span>Trực tiếp thao tác trên desktop, trình duyệt và phần mềm công ty</span></div>
+                <div class="compare-item"><span class="dot"></span><span>Giải quyết trọn vẹn quy trình nghiệp vụ phức tạp (như CSKH tài chính)</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="diagram-caption">Giới hạn lớn nhất khi dùng Agent hiện tại không còn là kỹ thuật mà là khả năng tưởng tượng đầu bài</p>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="section">
+        <h2>4. Không đợi bạn ra lệnh: Agent chủ động &amp; ngưỡng Singularity</h2>
+        <p>
+          Bước nhảy lớn nhất gần đây là Agent không còn ngồi yên chờ câu lệnh từ con người. Chỉ cần cung cấp bối cảnh bạn là ai và mỗi ngày cần làm gì, Agent sẽ tự kết nối các ứng dụng doanh nghiệp, chủ động rà xem bạn còn quên việc nào không, tự nhắn tin nhắc việc mỗi sáng và thúc tiến độ như một người trợ lý kiêm <em>coach</em> cá nhân.
+        </p>
+        <p>
+          Các đại diện tiêu biểu cho làn sóng chủ động này gồm <strong>Claude Duet</strong> (mỗi sáng tự nhắn việc cần duyệt và nối với mọi app doanh nghiệp), <strong>Google CC</strong> (gửi sẵn lịch trình ngày mai qua email), <strong>ChatGPT Pulse</strong> (tự gửi bản tin hằng ngày không cần hỏi), <strong>Manus</strong> (việc tự chạy theo lịch), <strong>Gemini Spark</strong> (Agent chạy 24/7), cùng nhóm trợ lý cá nhân trên giao diện người như <strong>Grokbot</strong>, <strong>GPT Dot</strong> và <strong>Muse</strong>.
+        </p>
+
+        <div class="diagram-box">
+          <div class="tier-list">
+            <div class="tier-row">
+              <div class="tier-badge dark">Thế hệ 3</div>
+              <div class="tier-card dark">
+                <div class="tier-card-title">Agent chủ động tìm việc &amp; giục người làm</div>
+                <p class="tier-card-desc">Sống ngay trên desktop, trình duyệt và app doanh nghiệp (Claude Duet, Google CC, ChatGPT Pulse, Manus, Gemini Spark). Tự rà việc quên làm, gửi kế hoạch mỗi sáng và nhắc duyệt.</p>
+              </div>
+            </div>
+            <div class="tier-row">
+              <div class="tier-badge purple">Thế hệ 2</div>
+              <div class="tier-card purple-tint">
+                <div class="tier-card-title">Người giao việc cho Agent &amp; chờ báo cáo</div>
+                <p class="tier-card-desc">Giao trọn một mục tiêu nhiều bước để Agent tự triển khai rồi trả kết quả về để con người nghiệm thu.</p>
+              </div>
+            </div>
+            <div class="tier-row">
+              <div class="tier-badge light">Thế hệ 1</div>
+              <div class="tier-card white">
+                <div class="tier-card-title">Người sai AI làm từng lệnh lẻ</div>
+                <p class="tier-card-desc">Nhắn từng prompt thủ công trong khung chat cho từng tác vụ rời rạc.</p>
+              </div>
+            </div>
+          </div>
+          <p class="diagram-caption">Tiến hóa 3 thế hệ làm việc với AI diễn ra chỉ trong vòng 3 năm qua</p>
+        </div>
+
+        <div class="research-box">
+          <div class="research-label">Góc nhìn cá nhân · Ngưỡng Singularity &amp; Vòng lặp Dopamine</div>
+          <p>Mọi bước tiến này chỉ diễn ra trong khoảng <strong>3 năm</strong> trở lại đây, đưa chúng ta tiến gần đến ngưỡng <strong>Singularity</strong>: thời điểm mọi thứ thay đổi quá nhanh và không còn có thể quay lại cách làm cũ. Làm việc cùng Agent tạo ra cảm giác phản hồi (<em>dopamine</em>) còn cuốn hơn cả lướt TikTok, bởi mỗi ngày đều có công cụ mới và nhiều đội nhóm nhỏ dưới một bàn tay nhân sự trên thế giới đã gọi vốn hoặc bán công ty ở mức giá rất cao.</p>
+          <p>Mục tiêu của chuỗi buổi chia sẻ BYFAT là chắt lọc bức tranh toàn cảnh sau 3 năm thực chiến đó để người mới tiết kiệm được trọn 3 năm tự mò mẫm.</p>
+        </div>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="section">
+        <h2>5. Người mới bắt đầu từ đâu? Lợi thế của hệ sinh thái Google</h2>
+        <p>
+          Trước quá nhiều tên công cụ mới mỗi tuần, người mới <strong>không cần FOMO</strong> chạy theo những thiết lập phức tạp ngay lập tức. Với đường dài, 0xdchu đánh giá rất cao <strong>hệ sinh thái Google</strong> nhờ nền tảng dữ liệu Internet hàng chục năm và lợi thế hạ tầng tích hợp sẵn:
+        </p>
+        <ul>
+          <li><strong>Lợi thế "cây trồng trên đất nhà mình":</strong> Khi cần phân tích một video YouTube hay đọc, đối soát tài liệu khách hàng gửi trên Google Drive, dùng công cụ ngoài thường phải tải xuống hoặc gọi thêm skill trung gian. Với hệ sinh thái Google (Gemini và <strong>Google Antigravity</strong>), dữ liệu nằm sẵn trong cùng một hệ thống nên tổng hợp và chắt lọc (<em>distill</em>) gần như tức thì.</li>
+          <li><strong>80–90% công việc hằng ngày giải quyết gọn bằng Google:</strong> Chỉ những bài toán đặc thù hoặc khó hơn mới cần gọi thêm các mô hình chuyên sâu khác như <strong>GPT Astra</strong> hay <strong>Claude Fable</strong>.</li>
+          <li><strong>Điểm bắt đầu dễ nhất (Level 1):</strong> Vào ngay <strong>Gemini Spark</strong>, đưa danh sách đầu việc lặp lại hằng ngày và hẹn giờ để nó tự chạy đúng khung giờ. Đây là cách nhẹ nhất về kỹ thuật nhưng thấy kết quả nhanh nhất.</li>
+        </ul>
+
+        <div class="action-box">
+          <h3>Action Plan ngay hôm nay</h3>
+          <p>
+            1. Mở lại danh sách đầu việc bạn đã viết ở Chapter I, chọn ra <span class="highlight-text">1 việc lặp lại mỗi ngày</span> và thử giao ngay cho <strong>Gemini Spark</strong> (hoặc <strong>Google Antigravity</strong>) tự chạy theo lịch để có trải nghiệm đầu tiên với Agent chủ động.
+          </p>
+          <p>
+            2. Gạch chân những mảng có thể chuyển giao ngay trong danh sách của bạn (ảnh/video sản phẩm, website/app nội bộ, CSKH, ghi chép họp hành) và coi đó là <span class="highlight-text">tiêu chuẩn tối thiểu</span> cần hoàn thiện cho năm 2027.
+          </p>
+          <p>
+            3. Chuẩn bị bước sang <strong>Chapter III</strong>: cách tổ chức, đồng bộ và vận hành đội ngũ AI Agent một cách bài bản và khoa học.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Tóm tắt từ video <a href="https://youtu.be/g_STmXgBG9g" target="_blank" rel="noopener">TheDonnieShow: Chapter II: The Possibility</a> · Xem lại <a href="./agent-team-chapter-1.html">Chapter I: The Shift</a> · Palette tham chiếu <a href="https://free.donniechu.com" target="_blank" rel="noopener">free.donniechu.com</a>
+    </footer>
+  </div>
+</body>
+</html>

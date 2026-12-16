@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xây dựng đội ngũ Agent đầu tiên của bạn: Chapter I: The Shift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Color palette from free.donniechu.com */
+      --bg-page: #f6f4fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #efeaf8;
+      --bg-dark: #0b0b10;
+      --bg-dark-card: #15151d;
+      --text-primary: #141414;
+      --text-secondary: #5f5a6e;
+      --text-muted: #8a8499;
+      --accent-purple: #6a4aa8;
+      --accent-purple-mid: #7b5eb6;
+      --accent-purple-light: #a48be0;
+      --accent-blue: #3b6df0;
+      --accent-navy: #14306f;
+      --border-light: #e1dbee;
+      --tint-blue: #dde7ff;
+      --danger: #d92d20;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding: 32px 16px 64px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .article-header {
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      margin-bottom: 8px;
+    }
+
+    .article-title {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--bg-dark);
+      margin-bottom: 14px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .meta-pill:hover {
+      border-color: var(--accent-purple);
+      color: var(--accent-purple);
+    }
+
+    /* Main Content Card */
+    .content-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 36px 36px 40px;
+      box-shadow: 0 4px 24px rgba(106, 74, 168, 0.05);
+    }
+
+    @media (max-width: 640px) {
+      .content-card {
+        padding: 24px 20px 28px;
+      }
+    }
+
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--bg-dark);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--bg-dark);
+      margin: 20px 0 10px;
+    }
+
+    p {
+      font-size: 15.5px;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--bg-dark);
+    }
+
+    ul {
+      margin: 10px 0 18px 20px;
+    }
+
+    li {
+      font-size: 15.5px;
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    li::marker {
+      color: var(--accent-purple);
+    }
+
+    /* Blockquote */
+    blockquote {
+      background: var(--bg-page);
+      border-left: 4px solid var(--accent-purple);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    /* Diagram Containers */
+    .diagram-box {
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 24px 20px;
+      margin: 22px 0 10px;
+      background: #fcfbfe;
+    }
+
+    .diagram-caption {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    /* Diagram 1: Pyramid / Tiered Shift */
+    .tier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tier-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .tier-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .tier-badge.dark {
+      background: var(--bg-dark);
+      color: #ffffff;
+    }
+
+    .tier-badge.purple {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .tier-badge.light {
+      background: var(--bg-subtle);
+      color: var(--accent-purple);
+      border: 1px solid var(--border-light);
+    }
+
+    .tier-card {
+      padding: 16px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+    }
+
+    .tier-card.dark {
+      background: var(--bg-dark-card);
+      color: #ffffff;
+      border-color: var(--bg-dark-card);
+    }
+
+    .tier-card.purple-tint {
+      background: var(--bg-page);
+      border-color: var(--accent-purple-light);
+    }
+
+    .tier-card.white {
+      background: #ffffff;
+    }
+
+    .tier-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tier-card.dark .tier-card-title {
+      color: #ffffff;
+    }
+
+    .tier-card-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .tier-card.dark .tier-card-desc {
+      color: #b6b2c4;
+    }
+
+    /* Diagram 2 & 3: 2-Column Comparison */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 640px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+      .compare-arrow {
+        transform: rotate(90deg);
+        justify-self: center;
+      }
+    }
+
+    .compare-col {
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .compare-col.highlight {
+      border: 2px solid var(--accent-purple);
+    }
+
+    .compare-head {
+      padding: 14px 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .compare-head.muted {
+      background: var(--bg-page);
+      color: var(--bg-dark);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .compare-head.accent {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .compare-head.dark {
+      background: var(--bg-dark);
+      color: #ffffff;
+    }
+
+    .compare-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .compare-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      padding: 8px 10px;
+      background: var(--bg-page);
+      border-radius: 8px;
+    }
+
+    .compare-item .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+      background: var(--accent-purple);
+    }
+
+    .compare-item.muted .dot {
+      background: var(--text-muted);
+    }
+
+    .compare-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-purple);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    /* Action Box */
+    .action-box {
+      background: linear-gradient(135deg, var(--bg-dark) 0%, #1d1d27 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+
+    .action-box h3 {
+      color: #ffffff;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .action-box p {
+      color: #b6b2c4;
+      margin-bottom: 12px;
+      font-size: 14.5px;
+    }
+
+    .action-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-text {
+      color: var(--accent-purple-light);
+      font-weight: 600;
+    }
+
+    /* Research Callout */
+    .research-box {
+      background: #faf8fd;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+
+    .research-label {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .research-box p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .research-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .footer a {
+      color: var(--accent-purple);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="article-header">
+      <div class="eyebrow">Chapter I · The Shift · Build Your First Agent Team</div>
+      <h1 class="article-title">Xây dựng đội ngũ Agent đầu tiên của bạn: Sự dịch chuyển sang AI-First</h1>
+      <div class="meta-bar">
+        <span class="meta-pill">Nguồn: TheDonnieShow</span>
+        <span class="meta-pill">Thời lượng: 11:37</span>
+        <a class="meta-pill" href="https://youtu.be/v4oIZEMGYp0" target="_blank" rel="noopener">Xem video gốc ↗</a>
+      </div>
+    </header>
+
+    <main class="content-card">
+      <!-- Section 1 -->
+      <section class="section">
+        <h2>1. Bức tranh thị trường: Từ nhân sự truyền thống sang AI-First</h2>
+        <p>
+          Trong khoảng 2 năm trở lại đây (từ 2025 đến cuối 2026), cách vận hành doanh nghiệp đã thay đổi căn bản. Thay vì chủ doanh nghiệp phải tuyển một đội ngũ nhân sự đông đảo để triển khai từ <strong>Research</strong>, <strong>Operation</strong> đến <strong>QA</strong>, phần lớn các đầu việc này đang được chuyển sang mô hình <strong>AI-First</strong>: giao cho các <strong>AI Agent</strong> thực thi dưới sự giám sát của con người.
+        </p>
+        <p>
+          Sự dịch chuyển này thể hiện rõ qua tốc độ tạo ra giá trị trên mỗi đầu người trong giới khởi nghiệp:
+        </p>
+        <ul>
+          <li><strong>Năm 2012 (Instagram):</strong> Bán cho Facebook với giá <strong>1 tỷ USD</strong> khi chỉ có <strong>13 nhân sự</strong> (~70 triệu USD/người): từng là hiện tượng cực hiếm.</li>
+          <li><strong>Năm 2025 (Base44):</strong> Khởi đầu hoàn toàn là <strong>Solo Founder</strong> bằng <em>vibe coding</em>. Chỉ sau nửa năm với đội ngũ 8 người, công ty đã bán cho Wix với giá <strong>80 triệu USD</strong>.</li>
+          <li><strong>Tỷ lệ Solo Founder:</strong> Tăng từ <strong>23%</strong> (năm 2019) lên <strong>36%</strong> hiện nay: cứ 3 startup thì có 1 công ty chỉ có một nhà sáng lập duy nhất tự tay làm hết.</li>
+        </ul>
+
+        <div class="research-box">
+          <div class="research-label">Research Insight · Dữ liệu thực tế</div>
+          <p><strong>Case Base44 (tháng 6/2025):</strong> Được sáng lập bởi Maor Shlomo (solo founder, không gọi vốn lớn), Base44 là nền tảng <em>vibe coding</em> cho phép người dùng tạo ứng dụng full-stack chỉ bằng ngôn ngữ tự nhiên. Nhờ chiến lược "build in public" trên LinkedIn &amp; X, sản phẩm đạt tăng trưởng bùng nổ và được <strong>Wix mua lại với giá 80 triệu USD tiền mặt</strong> chỉ sau 4–6 tháng từ dòng code đầu tiên.</p>
+          <p><strong>Báo cáo Carta (Solo Founders Report):</strong> Tỷ lệ startup mới thành lập chỉ có 1 nhà sáng lập đã tăng từ <strong>23,7% (2019)</strong> lên <strong>36,3% (2025)</strong>: mức tăng hơn 50% nhờ đòn bẩy công cụ AI giúp một cá nhân có thể tự dựng sản phẩm và vận hành.</p>
+        </div>
+
+        <div class="diagram-box">
+          <div class="tier-list">
+            <div class="tier-row">
+              <div class="tier-badge dark">2025 – 2026</div>
+              <div class="tier-card dark">
+                <div class="tier-card-title">Kỷ nguyên AI-First &amp; Vibe Coding</div>
+                <p class="tier-card-desc">Base44 (Solo Founder → 8 người) exit 80 triệu USD sau 6 tháng. 36% startup hiện nay là Solo Founder.</p>
+              </div>
+            </div>
+            <div class="tier-row">
+              <div class="tier-badge purple">2019</div>
+              <div class="tier-card purple-tint">
+                <div class="tier-card-title">Giai đoạn chuyển giao</div>
+                <p class="tier-card-desc">Chỉ 23% startup có một nhà sáng lập; phần lớn vẫn phụ thuộc vào đội ngũ nhân sự truyền thống.</p>
+              </div>
+            </div>
+            <div class="tier-row">
+              <div class="tier-badge light">2012</div>
+              <div class="tier-card white">
+                <div class="tier-card-title">Hiện tượng hiếm hoi</div>
+                <p class="tier-card-desc">Instagram (13 người) bán cho Facebook 1 tỷ USD: ngoại lệ hiếm gặp của kỷ nguyên Web/Mobile.</p>
+              </div>
+            </div>
+          </div>
+          <p class="diagram-caption">Sự gia tăng đòn bẩy tạo giá trị trên mỗi nhân sự qua các giai đoạn</p>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="section">
+        <h2>2. Chỉ số cốt lõi: ARPE và cái bẫy "One-Person Company"</h2>
+        <p>
+          Từ khóa quan trọng nhất của chương này là <strong>ARPE (Average Revenue Per Employee)</strong>: doanh thu trung bình tạo ra trên mỗi nhân viên trong 1 năm. Khi công ty càng tinh gọn (ít nhân sự thật), giá trị tạo ra trên mỗi người càng lớn và chi phí vận hành càng giảm mạnh.
+        </p>
+        <p>
+          Theo số liệu tính đến tháng 3/2026, sự chênh lệch giữa hai mô hình là rất lớn:
+        </p>
+        <ul>
+          <li><strong>Công ty phần mềm thông thường:</strong> Doanh thu trung bình khoảng <strong>300.000 USD / người / năm</strong>.</li>
+          <li><strong>Công ty AI-Native:</strong> Đạt từ <strong>2 đến 4 triệu USD / người / năm</strong> (gấp khoảng <strong>10 lần</strong>).</li>
+        </ul>
+
+        <div class="research-box">
+          <div class="research-label">Research Insight · Benchmark ngành AI-Native</div>
+          <p><strong>Cursor (Anysphere):</strong> Đạt mức doanh thu bình quân từ <strong>3,3 triệu đến hơn 13 triệu USD/nhân viên</strong> với đội ngũ tinh gọn (~150–300 người) nhờ mô hình Product-Led Growth (PLG) lan truyền tự nhiên trong giới lập trình viên.</p>
+          <p><strong>Midjourney:</strong> Đạt khoảng <strong>4,7 – 5 triệu USD/nhân viên</strong> (~60–100+ nhân sự, từng vượt 18 triệu USD/người ở giai đoạn đầu 11 người) mà không cần đội ngũ sales hay marketing truyền thống.</p>
+          <p><em>Lưu ý tài chính:</em> Dù hiệu suất nhân sự cực cao, biên lợi nhuận gộp (gross margin) của công ty AI-Native khác với SaaS truyền thống vì phải trả chi phí compute/inference liên tục cho các nhà cung cấp mô hình (OpenAI, Anthropic, GPU cloud).</p>
+        </div>
+
+        <blockquote>
+          "Đừng vội vàng đuổi theo những khái niệm fancy kiểu One-Person Company. Hãy loại bỏ thiên kiến kẻ sống sót (survivorship bias): người khác làm được là việc của họ, việc của mình là tập trung tăng doanh thu trên mỗi nhân sự mà mình đang có."
+        </blockquote>
+
+        <div class="diagram-box">
+          <div class="compare-grid">
+            <div class="compare-col">
+              <div class="compare-head muted">Công ty Phần mềm thông thường</div>
+              <div class="compare-body">
+                <div class="compare-item muted"><span class="dot"></span><span>Doanh thu ~300.000 USD / người / năm</span></div>
+                <div class="compare-item muted"><span class="dot"></span><span>Phụ thuộc nhiều vào sức người</span></div>
+                <div class="compare-item muted"><span class="dot"></span><span>Chi phí nhân sự tăng theo quy mô</span></div>
+              </div>
+            </div>
+            <div class="compare-arrow">→</div>
+            <div class="compare-col highlight">
+              <div class="compare-head accent">Công ty AI-Native</div>
+              <div class="compare-body">
+                <div class="compare-item"><span class="dot"></span><span>Doanh thu 2 – 4 triệu USD / người / năm</span></div>
+                <div class="compare-item"><span class="dot"></span><span>Đòn bẩy thực thi bằng AI Agent</span></div>
+                <div class="compare-item"><span class="dot"></span><span>Tối ưu chi phí, tăng tốc độ ra thị trường</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="diagram-caption">So sánh hiệu suất doanh thu trên mỗi nhân sự (ARPE) tính đến 03/2026</p>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="section">
+        <h2>3. Sự thoái trào của SaaS truyền thống &amp; Kỷ nguyên AI Agent</h2>
+        <p>
+          Trước đây, <strong>SaaS</strong> (như Zoom) được xem là "vua của các mô hình kinh doanh": xây dựng phần mềm một lần, thu phí thuê bao (subscription) mãi mãi với chi phí biên tiệm cận 0.
+        </p>
+        <p>
+          Tuy nhiên, từ tháng 2/2026, vốn hóa ngành phần mềm đã bốc hơi <strong>285 tỷ USD chỉ trong một đêm</strong> khi khái niệm AI Agent trở nên phổ biến. Lý do nằm ở sự thay đổi cách con người làm việc:
+        </p>
+
+        <div class="research-box">
+          <div class="research-label">Research Insight · Sự kiện "SaaSpocalypse" (03/02/2026)</div>
+          <p>Cú bán tháo <strong>285 tỷ USD</strong> trong 48 giờ đầu tháng 2/2026 bùng phát sau khi <strong>Anthropic tung ra bản cập nhật &amp; plugin cho Claude Cowork</strong>, cho phép AI Agent tự động hóa các quy trình doanh nghiệp đa bước (rà soát pháp lý, phân tích dữ liệu, hành chính).</p>
+          <p>Phố Wall lập tức định giá lại rủi ro của mô hình thu phí <strong>per-seat (theo đầu người)</strong>: nếu 10 AI Agent làm được khối lượng việc của 100 nhân viên, doanh nghiệp chỉ cần mua 10 license phần mềm thay vì 100: khiến cổ phiếu các hãng dữ liệu và phần mềm chuyên ngành như Thomson Reuters (-16%) hay LegalZoom (-20%) lao dốc kỷ lục.</p>
+        </div>
+
+        <div class="diagram-box">
+          <div class="compare-grid">
+            <div class="compare-col">
+              <div class="compare-head dark">Kỷ nguyên Công cụ (SaaS)</div>
+              <div class="compare-body">
+                <div class="compare-item muted"><span class="dot"></span><span>Phải dùng 7 – 15 công cụ rời rạc (Excel, ManyChat, Photoshop...)</span></div>
+                <div class="compare-item muted"><span class="dot"></span><span>Con người phải học cách thao tác, nhập liệu, xuất báo cáo</span></div>
+                <div class="compare-item muted"><span class="dot"></span><span>Tốn thời gian chuyển đổi giữa các phần mềm</span></div>
+              </div>
+            </div>
+            <div class="compare-arrow">→</div>
+            <div class="compare-col highlight">
+              <div class="compare-head accent">Kỷ nguyên AI Agent</div>
+              <div class="compare-body">
+                <div class="compare-item"><span class="dot"></span><span>Ra lệnh trực tiếp bằng ngôn ngữ tự nhiên</span></div>
+                <div class="compare-item"><span class="dot"></span><span>Agent tự vào kho lấy báo cáo xuất nhập tồn &amp; đề xuất đẩy hàng</span></div>
+                <div class="compare-item"><span class="dot"></span><span>Làm việc 24/7, không nghỉ, không tăng lương</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="diagram-caption">Chuyển dịch từ việc "học cách dùng công cụ" sang "ra lệnh cho AI Agent thực thi"</p>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="section">
+        <h2>4. Bài tập thực hành trước khi bước vào Chapter II: The Possibility</h2>
+        <p>
+          Hiểu về ARPE và sự dịch chuyển sang AI Agent là điều kiện bắt buộc để tồn tại trong giai đoạn hiện nay. Trước khi bước sang <strong>Chapter II: The Possibility</strong> (chia sẻ các use case thực tế về cách AI Agent đã đi vào công việc hàng ngày như thế nào), hãy thực hiện ngay một bước đơn giản:
+        </p>
+
+        <div class="action-box">
+          <h3>Action Plan ngay hôm nay</h3>
+          <p>
+            Hãy lấy sổ tay và <span class="highlight-text">viết xuống toàn bộ những kết quả</span> mà bạn muốn giao cho AI Agent làm thay mình (ví dụ: research thị trường, tổng hợp báo cáo kho, chăm sóc khách hàng, QA...).
+          </p>
+          <p>
+            Từ danh sách đầu việc này, ở <strong>Chapter II: The Possibility</strong> chúng ta sẽ cùng xem các use case thực tế về cách Agent đã đi vào công việc hàng ngày như thế nào.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Tóm tắt từ video <a href="https://youtu.be/v4oIZEMGYp0" target="_blank" rel="noopener">TheDonnieShow: Chapter I: The Shift</a> · Palette tham chiếu <a href="https://free.donniechu.com" target="_blank" rel="noopener">free.donniechu.com</a>
+    </footer>
+  </div>
+</body>
+</html>
