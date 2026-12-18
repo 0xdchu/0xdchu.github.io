@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xây dựng đội ngũ Agent đầu tiên của bạn: Chapter IV: The Gap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Color palette from free.donniechu.com */
+      --bg-page: #f6f4fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #efeaf8;
+      --bg-dark: #0b0b10;
+      --bg-dark-card: #15151d;
+      --text-primary: #141414;
+      --text-secondary: #5f5a6e;
+      --text-muted: #8a8499;
+      --accent-purple: #6a4aa8;
+      --accent-purple-mid: #7b5eb6;
+      --accent-purple-light: #a48be0;
+      --accent-blue: #3b6df0;
+      --accent-navy: #14306f;
+      --border-light: #e1dbee;
+      --tint-blue: #dde7ff;
+      --success: #12805c;
+      --danger: #d92d20;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding: 32px 16px 64px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .article-header {
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+      margin-bottom: 8px;
+    }
+
+    .article-title {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--bg-dark);
+      margin-bottom: 14px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .meta-pill:hover {
+      border-color: var(--accent-purple);
+      color: var(--accent-purple);
+    }
+
+    /* Main Content Card */
+    .content-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 36px 36px 40px;
+      box-shadow: 0 4px 24px rgba(106, 74, 168, 0.05);
+    }
+
+    @media (max-width: 640px) {
+      .content-card {
+        padding: 24px 20px 28px;
+      }
+    }
+
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--bg-dark);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--bg-dark);
+      margin: 20px 0 10px;
+    }
+
+    p {
+      font-size: 15.5px;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--bg-dark);
+    }
+
+    ul, ol {
+      margin: 10px 0 18px 20px;
+    }
+
+    li {
+      font-size: 15.5px;
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    li::marker {
+      color: var(--accent-purple);
+    }
+
+    /* Blockquote */
+    blockquote {
+      background: var(--bg-page);
+      border-left: 4px solid var(--accent-purple);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    /* Diagram Containers */
+    .diagram-box {
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 24px 20px;
+      margin: 22px 0 14px;
+      background: #fcfbfe;
+    }
+
+    .diagram-caption {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    /* 9-Level Ladder Grid */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .levels-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .level-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .level-card.stage-high {
+      border-color: var(--accent-purple-mid);
+      background: var(--bg-page);
+    }
+
+    .level-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+    }
+
+    .level-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--bg-dark);
+      line-height: 1.3;
+    }
+
+    .level-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* 3-Step Flow */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 640px) {
+      .flow-grid {
+        grid-template-columns: 1fr;
+      }
+      .flow-arrow {
+        transform: rotate(90deg);
+        justify-self: center;
+      }
+    }
+
+    .flow-step {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .flow-step.active {
+      border: 2px solid var(--accent-purple);
+      background: var(--bg-page);
+    }
+
+    .flow-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+    }
+
+    .flow-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--bg-dark);
+      line-height: 1.35;
+    }
+
+    .flow-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-purple);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    /* 4-Pill Context Strip */
+    .quad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .quad-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .quad-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .quad-en {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-purple);
+    }
+
+    .quad-vi {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--bg-dark);
+      margin: 2px 0 4px;
+    }
+
+    .quad-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* 2-Column Comparison */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 640px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compare-col {
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .compare-col.highlight {
+      border: 2px solid var(--accent-purple);
+    }
+
+    .compare-head {
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .compare-head.dark {
+      background: var(--bg-dark);
+      color: #ffffff;
+    }
+
+    .compare-head.accent {
+      background: var(--accent-purple);
+      color: #ffffff;
+    }
+
+    .compare-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .compare-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      padding: 8px 10px;
+      background: var(--bg-page);
+      border-radius: 8px;
+    }
+
+    .compare-item .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+      background: var(--accent-purple);
+    }
+
+    /* Proof Table */
+    .proof-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    .proof-table th {
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .proof-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-primary);
+      vertical-align: top;
+    }
+
+    .proof-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .proof-table .new-agent {
+      color: var(--accent-purple);
+      font-weight: 600;
+    }
+
+    .proof-table .cost-cell {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .proof-table tr.summary-row td {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--bg-dark);
+    }
+
+    @media (max-width: 560px) {
+      .proof-table {
+        font-size: 12.5px;
+      }
+      .proof-table th,
+      .proof-table td {
+        padding: 8px 8px;
+      }
+    }
+
+    /* Research Callout */
+    .research-box {
+      background: #faf8fd;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+
+    .research-label {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .research-box p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .research-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Action Box */
+    .action-box {
+      background: linear-gradient(135deg, var(--bg-dark) 0%, #1d1d27 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+
+    .action-box h3 {
+      color: #ffffff;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .action-box p {
+      color: #b6b2c4;
+      margin-bottom: 12px;
+      font-size: 14.5px;
+    }
+
+    .action-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .action-box strong {
+      color: #ffffff;
+    }
+
+    .highlight-text {
+      color: var(--accent-purple-light);
+      font-weight: 600;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .footer a {
+      color: var(--accent-purple);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="article-header">
+      <div class="eyebrow">Chapter IV · The Gap · Build Your First Agent Team</div>
+      <h1 class="article-title">Xây dựng đội ngũ Agent đầu tiên của bạn: Giải phẫu 9 Level &amp; Demo Đội 26 Agent Chạy 24/7</h1>
+      <div class="meta-bar">
+        <span class="meta-pill">Nguồn: TheDonnieShow</span>
+        <span class="meta-pill">Thời lượng: 1:08:47</span>
+        <a class="meta-pill" href="https://youtu.be/PxRliuE2F7c" target="_blank" rel="noopener">Xem video gốc ↗</a>
+        <a class="meta-pill" href="./agent-team-chapter-3.html">← Chapter III: The Proof</a>
+      </div>
+    </header>
+
+    <main class="content-card">
+      <!-- Section 1 -->
+      <section class="section">
+        <h2>1. Khoảng trống thực thi (The Gap) &amp; Bản đồ 9 Level giải phẫu Agent</h2>
+        <p>
+          Thấy rõ tiềm năng của Agent nhưng vẫn hoang mang vì khoảng cách từ hiện tại tới lúc tự dựng được hệ thống quá xa là cảm giác hoàn toàn bình thường. Trong thời đại thông tin miễn phí ở khắp nơi, ranh giới thật sự không nằm ở <strong>"dễ hay khó"</strong> mà chỉ nằm ở <strong>"biết hay chưa biết con đường"</strong>. Nếu thấy quá sức, luôn có Plan B là thuê người làm; còn nếu muốn tiết kiệm 3 năm tự dò dẫm, bạn cần nhìn thẳng vào giải phẫu 9 tầng từ cơ bản tới vận hành thật.
+        </p>
+
+        <div class="diagram-box">
+          <div class="levels-grid">
+            <div class="level-card">
+              <div class="level-tag">Level 1 · LLM</div>
+              <div class="level-name">Mô hình ngôn ngữ lớn</div>
+              <div class="level-desc">Bộ não của Agent. Chọn model đúng việc quan trọng hơn chọn model mạnh nhất.</div>
+            </div>
+            <div class="level-card">
+              <div class="level-tag">Level 2 · Augmented LLM</div>
+              <div class="level-name">Gắn thêm tay chân</div>
+              <div class="level-desc">Nối công cụ (Tools), tra cứu, cào dữ liệu (Crawl) và bộ nhớ vào bộ não.</div>
+            </div>
+            <div class="level-card">
+              <div class="level-tag">Level 3 · Agent Loop</div>
+              <div class="level-name">Vòng lặp xoắn ốc</div>
+              <div class="level-desc">Nghĩ, làm, quan sát, sửa tới khi đạt kết quả và đóng gói lại thành kỹ năng.</div>
+            </div>
+            <div class="level-card">
+              <div class="level-tag">Level 4 · Core Components</div>
+              <div class="level-name">Cấu phần cốt lõi</div>
+              <div class="level-desc">Lập kế hoạch, 3 lớp bộ nhớ, Graph, Loop, Harness và khâu Observe &amp; Verify.</div>
+            </div>
+            <div class="level-card">
+              <div class="level-tag">Level 5 · Context Eng.</div>
+              <div class="level-name">Quản lý ngữ cảnh</div>
+              <div class="level-desc">Đưa đúng dữ liệu vào cửa sổ nhớ, đúng lúc, vừa đủ: Ghi, Chọn, Nén, Tách.</div>
+            </div>
+            <div class="level-card">
+              <div class="level-tag">Level 6 · Workflows</div>
+              <div class="level-name">Mẫu luồng việc</div>
+              <div class="level-desc">Chuỗi nối tiếp, định tuyến, chạy song song, điều phối và một làm, một chấm.</div>
+            </div>
+            <div class="level-card stage-high">
+              <div class="level-tag">Level 7 · Multi-Agent</div>
+              <div class="level-name">Một đội Agent</div>
+              <div class="level-desc">Một Agent điều phối (Main / Lead) gọi nhiều Subagent hoặc bầy Worker chuyên môn.</div>
+            </div>
+            <div class="level-card stage-high">
+              <div class="level-tag">Level 8 · MCP &amp; Skills</div>
+              <div class="level-name">Kết nối &amp; Kỹ năng</div>
+              <div class="level-desc">MCP nối công cụ bên thứ ba; Skill đóng gói quy trình 4 phần để tái sử dụng.</div>
+            </div>
+            <div class="level-card stage-high">
+              <div class="level-tag">Level 9 · Production</div>
+              <div class="level-name">Vận hành thật</div>
+              <div class="level-desc">Chạy ổn định hàng trăm phiên với Evals, Guardrails, phân quyền và người duyệt.</div>
+            </div>
+          </div>
+          <p class="diagram-caption">Lộ trình 9 bậc thang mở khóa một đội Agent hoàn chỉnh: không thể đốt cháy giai đoạn</p>
+        </div>
+
+        <div class="research-box">
+          <div class="research-label">Cảnh báo thực tế · Đừng xây nhà từ nóc</div>
+          <p><strong>MCP và Skills đứng ở Level 8</strong>, tức là bạn không thể dùng hiệu quả nếu 7 tầng nền móng phía trước bị bỏ trống. Việc đi mua lẻ các file Skill hay MCP trôi nổi trên mạng về gắn vào khi chưa có ngữ cảnh, luồng việc và vòng kiểm chứng chỉ khiến hệ thống rối loạn hơn.</p>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="section">
+        <h2>2. Từ Bộ não (Level 1 - 2) tới Vòng lặp xoắn ốc (Level 3)</h2>
+        <p>
+          <strong>Bài toán kinh tế khi chọn Model (Level 1):</strong> 90% tác vụ doanh nghiệp không cần model khủng nhất lúc chạy hằng ngày, nhưng giai đoạn <strong>đốt nhiều token và tốn tiền nhất chính là lúc thử và sai (trial &amp; error)</strong> khi mới dựng hệ thống. Khi các hãng AI vẫn đang bán gói thuê bao rẻ (~$20/tháng) để thu hút người dùng, hãy tranh thủ dựng xong Agent ngay theo lộ trình 3 pha tối ưu chi phí (tuyệt đối không đi ngược từ model rẻ lên model đắt):
+        </p>
+
+        <div class="diagram-box">
+          <div class="flow-grid">
+            <div class="flow-step active">
+              <div class="flow-num">Pha 1 · Dựng &amp; Thử sai</div>
+              <div class="flow-title">Frontier Models</div>
+              <p class="flow-desc">Dùng model thông minh nhất (hoặc hệ sinh thái đa năng như Gemini: code, ảnh, video, nhạc, sẵn cloud 24/7) để rút ngắn thời gian thử sai.</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+              <div class="flow-num">Pha 2 · Chạy ổn định</div>
+              <div class="flow-title">Mid-tier / Value Models</div>
+              <p class="flow-desc">Khi khung và quy trình đã chạy chuẩn, hạ các tác vụ lặp lại xuống nhóm model tầm trung giá rẻ (DeepSeek, Qwen, Kimi, GLM, MiniMax...).</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+              <div class="flow-num">Pha 3 · Dài hạn</div>
+              <div class="flow-title">Local Models</div>
+              <p class="flow-desc">Đưa những đầu việc đã định hình hoàn chỉnh về chạy trực tiếp trên máy cá nhân để tối ưu triệt để chi phí vận hành.</p>
+            </div>
+          </div>
+          <p class="diagram-caption">Ba tiêu chí ưu tiên khi vận hành: Ổn định -> Tốc độ -> Chi phí rẻ</p>
+        </div>
+
+        <p>
+          <strong>Gắn tay chân &amp; Bỏ tư duy câu lệnh màu mè (Level 2):</strong> Thời phải học viết prompt nhập vai dài dòng (<em>"hãy đóng vai chuyên gia..."</em>) đã qua. Với các model hiện nay, giao việc càng ngắn gọn, đúng mục tiêu càng hiệu quả; phần tạo sự khác biệt là gắn thêm công cụ tìm kiếm, cào dữ liệu vượt tường chặn (Crawl) và bộ nhớ để AI bước từ trả lời sang thực thi.
+        </p>
+
+        <p>
+          <strong>Sự khác biệt giữa AI và Agent nằm ở Vòng lặp (Level 3):</strong> AI thông thường chỉ sinh ra câu trả lời một chiều (generate output), còn Agent chạy vòng lặp <strong>Plan -> Research -> Draft -> Review -> Revise</strong> để tạo ra kết quả.
+        </p>
+
+        <blockquote>
+          "A loop can fix the work, it can't fix the question. Vòng lặp giải quyết được công việc, nhưng không thể thay bạn sửa câu hỏi và chuyên môn gốc. Đưa kiến thức đầu vào sai thì vòng lặp có chuẩn đến mấy kết quả vẫn là Garbage in, garbage out."
+        </blockquote>
+
+        <div class="research-box">
+          <div class="research-label">Phá bỏ ngộ nhận · Cái bẫy "Second Brain" nhồi nhét</div>
+          <p><strong>Đừng biến Agent thành thùng rác tài liệu:</strong> Gom đủ tài liệu trên mạng nhét chung vào một "bộ não thứ hai" rồi bắt Agent mỗi lần làm việc phải đọc lại toàn bộ quy chế công ty chỉ gây tràn cửa sổ ngữ cảnh, đốt sạch token và làm Agent ngày càng lú lẫn.</p>
+          <p><strong>Mô hình xoắn ốc đúng chuẩn:</strong> Dạy Agent y như kèm nhân sự mới: hoàn thành 1 nhiệm vụ chuẩn -> đóng gói thành 1 <strong>Skill</strong> -> lần sau giao việc tương tự chỉ gọi đúng Skill đó ra -> gặp lỗi thì vá và tinh chỉnh Skill liên tục theo thời gian.</p>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="section">
+        <h2>3. Tảng băng chìm kiến trúc (Level 4 - 7): Graph, Loop, Harness &amp; Context</h2>
+        <p>
+          Khi dùng AI để code nhanh (Vibe Coding), cảm giác hưng phấn (dopamine) thường đến rất sớm lúc bản mẫu MVP hiện ra. Nhưng bản năng của AI là <strong>tìm mọi đường tắt để làm người hỏi hài lòng nhanh nhất</strong> và bỏ qua các nguyên tắc nền móng, khiến phần mềm càng sửa lỗi về sau càng sập. Để đi từ bản chạy thử 1 phiên lên hệ thống sống sót qua 1.000 phiên, người xây buộc phải nắm 3 trụ cột <strong>Graph · Loop · Harness</strong>, đặt rào chắn (Guardrails) và thực hiện khâu đa số người trái ngành bỏ quên: <strong>Observe &amp; Verify (Quan sát và Kiểm chứng)</strong>.
+        </p>
+
+        <h3>Quản lý ngữ cảnh (Context Engineering · Level 5)</h3>
+        <p>
+          Mỗi doanh nghiệp có bối cảnh riêng nên không bao giờ tồn tại một con Agent dùng chung biến mọi công ty thành triệu đô. Thay vì nhồi nhét chung một chỗ, bộ nhớ phải tách theo giai đoạn (ngắn hạn, đang làm việc, dài hạn), kết hợp nền tảng dữ liệu có cấu trúc (tiến từ Excel/Sheets lên SQL, Postgres, Vector DB khi quy mô lớn) và xử lý ngữ cảnh theo <strong>4 thao tác cốt lõi</strong>:
+        </p>
+
+        <div class="diagram-box">
+          <div class="quad-grid">
+            <div class="quad-card">
+              <div class="quad-en">Write</div>
+              <div class="quad-vi">Ghi</div>
+              <div class="quad-note">Lưu lại trạng thái, sự kiện và kết quả quan trọng ra ngoài phiên chạy</div>
+            </div>
+            <div class="quad-card">
+              <div class="quad-en">Select</div>
+              <div class="quad-vi">Chọn</div>
+              <div class="quad-note">Chỉ nạp đúng tài liệu, công cụ và Skill vào ngữ cảnh ngay lúc cần dùng</div>
+            </div>
+            <div class="quad-card">
+              <div class="quad-en">Compress</div>
+              <div class="quad-vi">Nén</div>
+              <div class="quad-note">Tóm lược lịch sử dài để giữ cửa sổ nhớ gọn nhẹ, tiết kiệm token</div>
+            </div>
+            <div class="quad-card">
+              <div class="quad-en">Isolate</div>
+              <div class="quad-vi">Tách</div>
+              <div class="quad-note">Cô lập ngữ cảnh từng tác vụ con để lỗi và nhiễu không lan chéo</div>
+            </div>
+          </div>
+          <p class="diagram-caption">Bốn thao tác giữ cửa sổ ngữ cảnh của Agent luôn sạch, chính xác và không phình to theo thời gian</p>
+        </div>
+
+        <h3>Hai mô hình ghép Đội ngũ Agent (Level 6 - 7)</h3>
+        <p>
+          Khi nâng cấp từ 1 Agent lẻ lên cả một bầy Agent (Swarm) làm việc chung mà không xung đột, hạ tầng thường chia thành hai hướng kiến trúc tùy độ phức tạp của nghiệp vụ:
+        </p>
+
+        <div class="diagram-box">
+          <div class="compare-grid">
+            <div class="compare-col">
+              <div class="compare-head dark"><span>Mô hình 1 · Main Agent + Subagents</span></div>
+              <div class="compare-body">
+                <div class="compare-item"><span class="dot"></span><span>Chạy tập trung trong cùng một môi trường duy nhất (ví dụ ngay bên trong Claude Code).</span></div>
+                <div class="compare-item"><span class="dot"></span><span>Agent chính tự sinh (spawn) các Subagent chạy song song rồi gom báo cáo về một mối.</span></div>
+                <div class="compare-item"><span class="dot"></span><span><strong>Thực tế:</strong> Gọi 3 Subagent quét hơn 200 đơn vị đào tạo AI tại Việt Nam ra báo cáo nghiên cứu chỉ trong 45 phút.</span></div>
+              </div>
+            </div>
+            <div class="compare-col highlight">
+              <div class="compare-head accent"><span>Mô hình 2 · Team Lead + Worker Swarm</span></div>
+              <div class="compare-body">
+                <div class="compare-item"><span class="dot"></span><span>Một Agent đóng vai Trưởng nhóm (Orchestrator / Lead) phân việc qua bảng việc chung.</span></div>
+                <div class="compare-item"><span class="dot"></span><span>Điều phối cả đội Worker chuyên trách từng nghiệp vụ kèm Agent chấm điểm và tổng hợp.</span></div>
+                <div class="compare-item"><span class="dot"></span><span><strong>Thực tế:</strong> Phù hợp cho vận hành doanh nghiệp nhiều luồng phức tạp như bán hàng, đơn hàng, CSKH, truyền thông.</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="diagram-caption">Không có kiến trúc nào tuyệt đối đúng hay sai: bài toán gọn dùng Subagents, nghiệp vụ lớn dùng Team Lead điều phối</p>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="section">
+        <h2>4. Demo thực chiến: Phòng Social Media 26 đầu việc/ngày với $200/tháng</h2>
+        <p>
+          Để chứng minh một hệ thống chạy qua <strong>2.000 đến 3.000 phiên</strong> trông như thế nào, chương trình demo trực tiếp tổ hợp <strong>26 đến 27 Agent</strong> đang vận hành thật hằng ngày. Riêng phòng Social Media xử lý tối thiểu <strong>26 đầu việc lặp lại mỗi ngày</strong> được chia về cho <strong>9 nhân sự AI chuyên trách + 1 Ông chủ người thật</strong>:
+        </p>
+
+        <div class="diagram-box">
+          <table class="proof-table">
+            <thead>
+              <tr>
+                <th>Trạm công việc</th>
+                <th>Nhân sự AI đảm nhận</th>
+                <th>Chi phí / tháng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Săn tin nóng &amp; kiểm chứng nguồn</strong></td>
+                <td class="new-agent">Grok Bot</td>
+                <td class="cost-cell">$30</td>
+              </tr>
+              <tr>
+                <td><strong>Viết bài, hook &amp; caption từng nền tảng</strong></td>
+                <td class="new-agent">GG (Gemini)</td>
+                <td class="cost-cell">$20</td>
+              </tr>
+              <tr>
+                <td><strong>Thiết kế minh họa, ảnh bìa &amp; carousel đúng màu brand</strong></td>
+                <td class="new-agent">GPT Doc</td>
+                <td class="cost-cell">$20</td>
+              </tr>
+              <tr>
+                <td><strong>Tự sáng tác nhạc nền riêng không lo bản quyền</strong></td>
+                <td class="new-agent">Lyria</td>
+                <td class="cost-cell">$0</td>
+              </tr>
+              <tr>
+                <td><strong>Lồng tiếng thuyết minh đa giọng nam / nữ</strong></td>
+                <td class="new-agent">Omni</td>
+                <td class="cost-cell">$0</td>
+              </tr>
+              <tr>
+                <td><strong>Dựng &amp; ghép video hoàn chỉnh tự động qua API</strong></td>
+                <td class="new-agent">Claude Duet</td>
+                <td class="cost-cell">$100</td>
+              </tr>
+              <tr>
+                <td><strong>Lên lịch đăng đa kênh đúng khung giờ vàng</strong></td>
+                <td class="new-agent">Meta Muse</td>
+                <td class="cost-cell">$20</td>
+              </tr>
+              <tr>
+                <td><strong>Đo lường bài nổi / bài chìm &amp; gửi báo cáo cuối tuần</strong></td>
+                <td class="new-agent">DeepSeek</td>
+                <td class="cost-cell">$10</td>
+              </tr>
+              <tr>
+                <td><strong>Trưởng phòng cầm nhịp dây chuyền, nhắc việc khi kẹt</strong></td>
+                <td class="new-agent">Hermes Girl</td>
+                <td class="cost-cell">$0</td>
+              </tr>
+              <tr class="summary-row">
+                <td><strong>Tổng vận hành 24/7 × 365 ngày (so với ~100 triệu thuê ekip 8h/ngày)</strong></td>
+                <td>9 Agent + 1 Người bấm nút Xanh / Đỏ</td>
+                <td class="cost-cell">$200 (~5 triệu)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="diagram-caption">Con người duy nhất chỉ ngồi ở chiếc bàn hai nút: Xanh (Duyệt đăng đa kênh) hoặc Đỏ (Làm lại tới khi đạt)</p>
+        </div>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="section">
+        <h2>5. Sự thật về MCP &amp; Skills (Level 8) và Vị thế nghề nghiệp mới (Level 9)</h2>
+        <p>
+          Sự ra đời của chuẩn <strong>MCP (Model Context Protocol)</strong> và <strong>Agent Skills</strong> đã xoay chuyển cuộc chơi 180 độ: toàn bộ hệ thống tự động hóa bên trên chạy thẳng qua Web, API và Telegram bằng công cụ miễn phí mà <strong>không cần bất kỳ một node kéo thả n8n hay Zapier nào</strong>. Tuy nhiên, một Agent Skill dùng được trong thực tế không phải một đoạn chữ mua sẵn, mà bắt buộc hội đủ <strong>4 cấu phần</strong>:
+        </p>
+        <ul>
+          <li><strong>1. Prompting &amp; Quy tắc nghiệp vụ:</strong> Chỉ dẫn mục tiêu, từ khóa tìm kiếm, tiêu chí lọc tin và phương án xử lý khi nguồn bị chặn.</li>
+          <li><strong>2. Knowledge Base (Nền tảng tri thức):</strong> Các tệp tài liệu chuyên môn và dữ liệu bối cảnh riêng nằm ngay trong thư mục dự án.</li>
+          <li><strong>3. MCP / API Integration:</strong> Cổng kết nối tới công cụ bên thứ ba (gọi Resend để gửi email, gọi HiEvent tạo vé sự kiện, đọc nội dung YouTube, cào web...).</li>
+          <li><strong>4. Subagents &amp; Chu trình tinh chỉnh:</strong> Khả năng gọi các tác vụ con chạy song song và liên tục vá lỗi, cập nhật Skill theo môi trường mới mỗi năm.</li>
+        </ul>
+
+        <blockquote>
+          "Tạo một Agent chạy được thì không khó. Tạo một đội Agent cũng không quá khó. Nhưng giữ cả một đội Agent chạy ổn định sau hàng trăm session mới là bài toán thật sự cần giải quyết."
+        </blockquote>
+
+        <p>
+          Giải được bài toán vận hành ổn định sau hàng trăm phiên chính là tấm vé miễn nhiễm trước làn sóng cắt giảm nhân sự. Thị trường đang hình thành một nghề mới với mức đãi ngộ rất cao: <strong>"người thông dịch" đứng giữa Doanh nghiệp và thế giới AI Agent</strong> (hiểu cả bài toán kinh doanh đời thực lẫn kiến trúc triển khai Agent, tương ứng vai trò <em>Forward Deployed Engineer</em>). Mục tiêu thiết thực nhất của chương trình không phải thúc bạn mở công ty một người hào nhoáng, mà là giúp bạn tự xây một <strong>phương án dự phòng (backup) vững chắc</strong> ngay trong cửa sổ 6 đến 12 tháng tới trước khi mọi lợi thế đi sớm khép lại.
+        </p>
+
+        <div class="action-box">
+          <h3>Kế hoạch hành động ngay sau Chapter IV</h3>
+          <p>
+            1. Gom toàn bộ từ khóa trụ cột vừa mở khóa (<span class="highlight-text">9 Levels, Agent Loop, Context Engineering: Ghi · Chọn · Nén · Tách, Graph · Loop · Harness, Observe &amp; Verify, MCP, 4 cấu phần Agent Skill</span>) đưa vào Gemini, ChatGPT hoặc Claude để yêu cầu thiết kế lộ trình thực hành 3 đến 6 tháng sát với chuyên môn của riêng bạn.
+          </p>
+          <p>
+            2. Lấy đúng <strong>1 nút thắt công việc</strong> bạn đã chọn ở Chapter III để dựng vòng lặp đầu tiên: dùng <strong>Frontier Model</strong> lúc thử sai -> kiểm chứng kỹ dữ liệu đầu vào -> đóng gói quy trình chạy thành công thành <strong>Skill nội bộ</strong> và tinh chỉnh dần qua từng lần chạy.
+          </p>
+          <p>
+            3. Trước khi ghép nhiều Agent thành một đội chạy dài hạn, hãy tự viết ra câu trả lời cho 3 câu hỏi kiểm tra nền móng: <strong>Graph</strong> (luồng phối hợp đi thế nào), <strong>Loop</strong> (vòng tự kiểm và sửa lỗi nằm ở đâu) và <strong>Harness</strong> (rào chắn cùng điểm duyệt Xanh / Đỏ của con người đặt tại khâu nào).
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Tóm tắt từ video <a href="https://youtu.be/PxRliuE2F7c" target="_blank" rel="noopener">TheDonnieShow: Chapter IV: The Gap</a> · Xem lại <a href="./agent-team-chapter-3.html">Chapter III: The Proof</a> · Palette tham chiếu <a href="https://free.donniechu.com" target="_blank" rel="noopener">free.donniechu.com</a>
+    </footer>
+  </div>
+</body>
+</html>
